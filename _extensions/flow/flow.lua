@@ -78,15 +78,42 @@ end
 
 local function splitOptions(src)
   local opts, body, header = {}, {}, true
+  -- a value spread over several `#|` lines: a YAML block scalar (`>`, `>-`,
+  -- `|`, `|-`, ...) or a plain scalar continued on more-indented lines
+  local cur  -- { key, style ("folded" | "literal" | "plain"), indent, lines }
+  local function finish()
+    if not cur then return end
+    local sep = cur.style == "literal" and "\n" or " "
+    local v = table.concat(cur.lines, sep):gsub("^%s+", ""):gsub("%s+$", "")
+    opts[cur.key] = F.parse.unquote(v)
+    cur = nil
+  end
   for line in (src .. "\n"):gmatch("(.-)\r?\n") do
     if header and line:match("^%s*#|") then
-      local k, v = line:match("^%s*#|%s*([%w%-_]+)%s*:%s*(.-)%s*$")
-      if k then opts[k] = F.parse.unquote(v) end
+      local rest = line:match("^%s*#|(.*)$")
+      local ind = #(rest:match("^(%s*)"))
+      if cur and (rest:match("^%s*$") or ind > cur.indent) then
+        cur.lines[#cur.lines + 1] = (rest:gsub("^%s+", ""):gsub("%s+$", ""))
+      else
+        finish()
+        local k, v = rest:match("^%s*([%w%-_]+)%s*:%s*(.-)%s*$")
+        if k then
+          if v:match("^[>|][%-+]?%d*$") then
+            cur = { key = k, indent = ind, lines = {},
+                    style = v:sub(1, 1) == "|" and "literal" or "folded" }
+          else
+            opts[k] = F.parse.unquote(v)
+            cur = { key = k, indent = ind, lines = { v }, style = "plain" }
+          end
+        end
+      end
     else
+      finish()
       if header and line:match("%S") then header = false end
       if not header then body[#body + 1] = line end
     end
   end
+  finish()
   return opts, table.concat(body, "\n")
 end
 
