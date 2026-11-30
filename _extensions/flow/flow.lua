@@ -27,6 +27,11 @@ function F.warn(msg)
   if quarto and quarto.log then quarto.log.warning("[flow] " .. msg) else io.stderr:write("[flow] " .. msg .. "\n") end
 end
 
+-- the extension's folder, captured at load time (later calls to resolve_path
+-- would resolve relative to whichever script is running then)
+F.dir = pandoc.path.directory(quarto.utils.resolve_path("flow.lua"))
+function F.resolve(rel) return pandoc.path.join({ F.dir, rel }) end
+
 local function use(name)
   local path = quarto.utils.resolve_path(name .. ".lua")
   local chunk = assert(loadfile(path))
@@ -37,13 +42,14 @@ F.text = use("text")
 F.theme = use("theme")
 F.parse = use("parse")
 F.layout = use("layout")
+F.icons = use("icons")
 F.build = use("build")
 F.backends = { latex = use("backend-tikz"), typst = use("backend-typst"), svg = use("backend-svg") }
 
 -- ── options ────────────────────────────────────────────────────────────────
 local DEFAULTS = {
   direction = "TB", theme = "default", ["font-size"] = "10", ranksep = "44", nodesep = "26",
-  routing = "spline", padding = "6", interactive = "true", ["group-padding"] = "14",
+  routing = "spline", padding = "6", interactive = "true", toolbar = "true", ["group-padding"] = "14",
 }
 local ALIASES = {
   rankdir = "direction", ["rank-sep"] = "ranksep", ["node-sep"] = "nodesep",
@@ -134,62 +140,18 @@ end
 
 -- ── per-format assets ──────────────────────────────────────────────────────
 local included = {}
-local CSS = [[
-<style>
-.flow-diagram{text-align:center;margin:0.5rem 0 1rem;overflow-x:auto}
-.flow-diagram svg{max-width:100%;height:auto;overflow:visible}
-.flow-label{display:flex;align-items:center;width:100%;height:100%;line-height:1.25;white-space:nowrap;text-align:center;font-family:inherit}
-.flow-label p{margin:0}
-.flow-label code{font-size:0.9em;padding:0 .15em;background:transparent}
-.flow-interactive .flow-node,.flow-interactive .flow-edge{transition:opacity .15s ease}
-.flow-interactive svg.flow-focus .flow-node,.flow-interactive svg.flow-focus .flow-edge{opacity:.22}
-.flow-interactive svg.flow-focus .flow-on{opacity:1}
-.flow-interactive .flow-node{cursor:default}
-.flow-diagram a .flow-node{cursor:pointer}
-.flow-diagram a:hover .flow-node path:first-child{filter:brightness(0.95)}
-.flow-animate{stroke-dasharray:6 4;animation:flow-dash 0.9s linear infinite}
-@keyframes flow-dash{to{stroke-dashoffset:-10}}
-@media (prefers-reduced-motion: reduce){.flow-animate{animation:none}}
-@media print{.flow-animate{animation:none}}
-</style>
-]]
-local JS = [[
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll(".flow-interactive svg").forEach(function (svg) {
-    var edges = svg.querySelectorAll(".flow-edge");
-    svg.querySelectorAll(".flow-node").forEach(function (node) {
-      var id = node.getAttribute("data-id");
-      node.addEventListener("mouseenter", function () {
-        svg.classList.add("flow-focus");
-        node.classList.add("flow-on");
-        edges.forEach(function (e) {
-          var f = e.getAttribute("data-from"), t = e.getAttribute("data-to");
-          if (f === id || t === id) {
-            e.classList.add("flow-on");
-            var other = f === id ? t : f;
-            svg.querySelectorAll(".flow-node").forEach(function (n) {
-              if (n.getAttribute("data-id") === other) n.classList.add("flow-on");
-            });
-          }
-        });
-      });
-      node.addEventListener("mouseleave", function () {
-        svg.classList.remove("flow-focus");
-        svg.querySelectorAll(".flow-on").forEach(function (x) { x.classList.remove("flow-on"); });
-      });
-    });
-  });
-});
-</script>
-]]
-
 local function ensureAssets(fmt)
   if included[fmt] then return end
   included[fmt] = true
   if fmt == "html" then
-    quarto.doc.include_text("in-header", CSS)
-    quarto.doc.include_text("after-body", JS)
+    -- interactivity is HTML-only: styles and script ship as a normal Quarto
+    -- dependency (copied once into site_libs/ on websites)
+    quarto.doc.add_html_dependency({
+      name = "quarto-flow",
+      version = "0.2.0",
+      stylesheets = { "assets/flow.css" },
+      scripts = { { path = "assets/flow.js", afterBody = true } },
+    })
   elseif fmt == "latex" then
     quarto.doc.include_text("in-header", "\\usepackage{tikz}\n\\newsavebox{\\flowbox}")
   end
@@ -416,7 +378,9 @@ local function render(el)
 
   local fmt = outputFormat()
   local ctx = { inFigure = isFig, id = "flow-" .. counter, alt = alt,
-    title = cap and pandoc.utils.stringify(capInl) or "Diagram", interactive = o.interactive ~= "false" }
+    title = cap and pandoc.utils.stringify(capInl) or "Diagram",
+    interactive = o.interactive ~= "false",
+    toolbar = o.interactive ~= "false" and o.toolbar ~= "false" }
   local block
   if fmt == "latex" then
     ensureAssets("latex")

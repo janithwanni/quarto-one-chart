@@ -26,15 +26,32 @@ local function curveArgs(cmds)
   return table.concat(out, ", ")
 end
 
+local TYPST_IMAGES = { png = true, jpg = true, jpeg = true, gif = true, svg = true, webp = true, pdf = true }
+
+local function image(it)
+  local img = it.img
+  if not TYPST_IMAGES[img.ext] then
+    F.warn("Typst cannot include ." .. img.ext .. " images ('" .. img.src .. "')")
+    return nil
+  end
+  local path = F.icons.localCopy(img)
+  if not path then return nil end
+  return string.format('place(top + left, dx: %spt, dy: %spt, image("%s", width: %spt, height: %spt, fit: "contain"))',
+    fmt(it.x - it.w / 2), fmt(it.y - it.h / 2), path:gsub("\\", "/"):gsub('"', '\\"'), fmt(it.w), fmt(it.h))
+end
+
 local function item(it, pal)
+  if it.type == "image" then return image(it) end
   if it.type == "path" then
     local fill, stroke = col(it.fill, pal), col(it.stroke, pal)
     if not fill and not stroke then return nil end
     local s = "none"
     if stroke then
       local dash = ""
-      if it.dash == "dashed" or it.animate then dash = ', dash: (4pt, 3pt)'
+      -- `animate` is HTML-only: in PDF the edge keeps its own (solid/dashed) style
+      if it.dash == "dashed" then dash = ', dash: (4pt, 3pt)'
       elseif it.dash == "dotted" then dash = ', dash: (1pt, 2pt)' end
+      if it.cap == "round" then dash = dash .. ', cap: "round"' end
       s = string.format('(paint: %s, thickness: %spt, join: "round"%s)', stroke, fmt(it.width or 1), dash)
     end
     return string.format("place(top + left, curve(fill: %s, stroke: %s, %s))", fill or "none", s, curveArgs(it.cmds))

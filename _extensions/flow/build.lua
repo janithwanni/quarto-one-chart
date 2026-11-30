@@ -75,12 +75,46 @@ function B.build(G, opts)
     local inl = (not shape.nolabel) and text.parse(labelText) or nil
     if inl and truthy(a.bold or (a["font-weight"] == "bold" and "true")) then inl = pandoc.Inlines({ pandoc.Strong(inl) }) end
     local tw, th = text.measure(inl, fs)
-    local w, h = shape.size(tw, th, px, py)
+
+    -- media: an icon or an image, above (default) or left of the label
+    local media
+    if a.icon and a.icon ~= "" and not shape.nolabel then
+      local ic = F.icons.resolve(a.icon)
+      if ic then
+        local sz = num(a["icon-size"], (inl and 20 or 28) * scale)
+        local ic_col = a["icon-color"]
+        local color = (ic_col and ic_col:lower() == "brand") and ic.hex or nil
+        if ic_col and ic_col:lower() == "brand" and not ic.hex then
+          F.warn("icon '" .. a.icon .. "' has no brand colour")
+        end
+        color = color or theme.color(ic_col ~= "brand" and ic_col or nil) or "@node-stroke"
+        media = { kind = "icon", icon = ic, w = sz, h = sz, color = color }
+      end
+    elseif a.image and a.image ~= "" and not shape.nolabel then
+      local img = F.icons.image(a.image)
+      if img then
+        local iw, ih = num(a["image-width"]), num(a["image-height"])
+        if not iw and not ih then iw = (inl and 56 or 72) * scale end
+        iw = iw or ih / img.aspect
+        ih = ih or iw * img.aspect
+        media = { kind = "image", img = img, w = iw, h = ih }
+      end
+    end
+    local mpos = tostring(a["icon-position"] or a["image-position"] or "top"):lower()
+    local gap = 4 * scale
+    local cw, ch = tw, th
+    if media then
+      if not inl then cw, ch = media.w, media.h
+      elseif mpos == "left" then cw, ch = media.w + gap + tw, math.max(media.h, th)
+      else cw, ch = math.max(media.w, tw), media.h + gap + th end
+    end
+    local w, h = shape.size(cw, ch, px, py)
     w = num(a.width, math.max(w, shape.nolabel and w or 36 * scale))
     h = num(a.height, h)
     local n = {
       id = id, w = w, h = h, shape = shapeName, shapeDef = shape, boundary = shape.boundary,
       inl = inl, tw = tw, th = th, chain = raw.chain or {},
+      media = media, mpos = mpos, cw = cw, ch = ch,
       fill = theme.color(a.fill or a.background or a.bg) or "@node-fill",
       stroke = theme.color(a.stroke or a["border-color"]) or "@node-stroke",
       textColor = theme.color(a.text or a.color or a["font-color"] or a.fontcolor) or "@node-text",
@@ -119,6 +153,7 @@ function B.build(G, opts)
       animate = truthy(a.animate),
       invisible = truthy(a.invisible) or truthy(a.invis),
       label = inl and text.plain(inl) or nil,
+      tooltip = a.tooltip,
     }
     if e.fromPort then e.fromPort = tostring(e.fromPort):lower() end
     if e.toPort then e.toPort = tostring(e.toPort):lower() end
@@ -325,7 +360,7 @@ function B.build(G, opts)
       local items = { { type = "path", cmds = cmds, stroke = e.color, width = e.width, dash = e.dash, animate = e.animate } }
       for _, it in ipairs(headItems) do items[#items + 1] = it end
       for _, it in ipairs(tailItems) do items[#items + 1] = it end
-      edgeEls[#edgeEls + 1] = { kind = "edge", from = e.u.id, to = e.v.id, items = items }
+      edgeEls[#edgeEls + 1] = { kind = "edge", from = e.u.id, to = e.v.id, items = items, tooltip = e.tooltip }
       if e.inl then routed[#routed + 1] = { e = e, cmds = cmds, mid = mid } end
     end
   end
@@ -344,11 +379,32 @@ function B.build(G, opts)
       elseif part.fill then fill = n.fill end
       items[#items + 1] = { type = "path", cmds = part[1], fill = fill, stroke = n.stroke, width = n.strokeWidth, dash = n.dash }
     end
+    local cx, cy = n.x, n.y + (n.shapeDef.dy or 0)
+    local tx, ty = cx, cy
+    local m = n.media
+    if m then
+      local mx, my = cx, cy
+      if n.inl and n.mpos == "left" then
+        mx, tx = cx - n.cw / 2 + m.w / 2, cx + n.cw / 2 - n.tw / 2
+      elseif n.inl then
+        my, ty = cy - n.ch / 2 + m.h / 2, cy + n.ch / 2 - n.th / 2
+      end
+      if m.kind == "icon" then
+        local cmds, sw = F.icons.place(m.icon, mx - m.w / 2, my - m.h / 2, m.w)
+        if m.icon.mode == "stroke" then
+          items[#items + 1] = { type = "path", cmds = cmds, stroke = m.color, width = sw, cap = "round", icon = true }
+        else
+          items[#items + 1] = { type = "path", cmds = cmds, fill = m.color, icon = true }
+        end
+      else
+        items[#items + 1] = { type = "image", x = mx, y = my, w = m.w, h = m.h, img = m.img }
+      end
+    end
     if n.inl then
-      items[#items + 1] = { type = "text", x = n.x, y = n.y + (n.shapeDef.dy or 0), w = n.tw, h = n.th,
+      items[#items + 1] = { type = "text", x = tx, y = ty, w = n.tw, h = n.th,
         inl = n.inl, color = n.textColor, size = fs }
     end
-    nodeEls[#nodeEls + 1] = { kind = "node", id = n.id, items = items, link = n.link, tooltip = n.tooltip }
+    nodeEls[#nodeEls + 1] = { kind = "node", id = n.id, items = items, link = n.link, tooltip = n.tooltip, label = n.label }
   end
 
   -- groups: boxes computed bottom-up around members and child groups

@@ -1,0 +1,77 @@
+/* flow — styles for diagrams in HTML output. PDF output never uses this file. */
+
+.flow-diagram { position: relative; text-align: center; margin: 0.5rem 0 1rem; }
+.flow-stage { overflow-x: auto; }
+.flow-diagram svg.flow-svg { max-width: 100%; height: auto; overflow: visible; }
+.flow-zoomed svg.flow-svg { overflow: hidden; }
+
+/* labels (Markdown rendered inside <foreignObject>) */
+.flow-label { display: flex; align-items: center; width: 100%; height: 100%; line-height: 1.25;
+  white-space: nowrap; text-align: center; font-family: inherit; }
+.flow-label p { margin: 0; }
+.flow-label code { font-size: 0.9em; padding: 0 0.15em; background: transparent; }
+
+/* hover: a node and its direct neighbours */
+.flow-interactive .flow-node, .flow-interactive .flow-edge { transition: opacity 0.15s ease; }
+.flow-interactive svg.flow-focus .flow-node,
+.flow-interactive svg.flow-focus .flow-edge { opacity: 0.22; }
+.flow-interactive svg.flow-focus .flow-on { opacity: 1; }
+
+/* click: the node's whole upstream and downstream path */
+.flow-interactive svg.flow-trace .flow-node,
+.flow-interactive svg.flow-trace .flow-edge { opacity: 0.12; }
+.flow-interactive svg.flow-trace .flow-on { opacity: 1; }
+.flow-interactive svg.flow-trace .flow-origin { filter: drop-shadow(0 0 3px var(--flow-node-stroke)); }
+
+.flow-interactive .flow-node[role="button"] { cursor: pointer; }
+.flow-interactive .flow-node:focus { outline: none; }
+.flow-interactive .flow-node:focus-visible {
+  filter: drop-shadow(0 0 1.5px var(--bs-primary, #2563eb)) drop-shadow(0 0 1.5px var(--bs-primary, #2563eb)); }
+.flow-diagram a .flow-node { cursor: pointer; }
+.flow-diagram a:hover .flow-node > path:first-of-type { filter: brightness(0.95); }
+
+/* wide invisible copies of edges that carry a tooltip, so thin lines are easy to hover */
+.flow-hit { fill: none; stroke: transparent; stroke-width: 10px; pointer-events: stroke; }
+
+/* animated edges */
+.flow-animate { stroke-dasharray: 6 4; animation: flow-dash 0.9s linear infinite; }
+@keyframes flow-dash { to { stroke-dashoffset: -10; } }
+@media (prefers-reduced-motion: reduce) { .flow-animate { animation: none; } }
+
+/* tooltips */
+.flow-tooltip { position: fixed; z-index: 1080; max-width: 22rem; padding: 0.4rem 0.6rem;
+  border-radius: 6px; background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529);
+  border: 1px solid var(--bs-border-color, #dee2e6); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  font-size: 0.85rem; line-height: 1.35; text-align: left; pointer-events: none;
+  opacity: 0; transition: opacity 0.1s ease; }
+.flow-tooltip.flow-show { opacity: 1; }
+.flow-tooltip p { margin: 0 0 0.3rem; }
+.flow-tooltip p:last-child { margin-bottom: 0; }
+
+/* toolbar: shown on hover / keyboard focus, always on touch screens */
+.flow-toolbar { position: absolute; top: 0.25rem; right: 0.25rem; z-index: 2; display: flex; gap: 2px;
+  padding: 2px; border-radius: 6px; background: var(--bs-body-bg, #fff);
+  border: 1px solid var(--bs-border-color, #dee2e6); opacity: 0; transition: opacity 0.15s ease; }
+.flow-diagram:hover .flow-toolbar, .flow-diagram:focus-within .flow-toolbar { opacity: 1; }
+@media (hover: none) { .flow-toolbar { opacity: 1; } }
+.flow-toolbar button { width: 28px; height: 28px; padding: 5px; line-height: 0; border: 0; border-radius: 4px;
+  background: transparent; color: var(--bs-body-color, #333); cursor: pointer; }
+.flow-toolbar button:hover, .flow-toolbar button:focus-visible { background: var(--bs-tertiary-bg, #f1f3f5); }
+.flow-toolbar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; }
+
+/* panning when zoomed in */
+.flow-zoomed svg.flow-svg { cursor: grab; }
+.flow-panning svg.flow-svg { cursor: grabbing; }
+
+/* full screen */
+.flow-diagram:fullscreen { display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+  background: var(--bs-body-bg, #fff); }
+.flow-diagram:fullscreen .flow-stage { width: 100%; height: 100%; display: flex;
+  align-items: center; justify-content: center; overflow: hidden; }
+.flow-diagram:fullscreen svg.flow-svg { width: 100%; height: 100%; max-width: none; }
+
+@media print {
+  .flow-toolbar, .flow-tooltip { display: none !important; }
+  .flow-animate { animation: none; }
+}

@@ -2,3 +2,6 @@
 
 /.quarto/
 **/*.quarto_ipynb
+
+# images downloaded by flow for PDF output
+.flow-cache/

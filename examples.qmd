@@ -464,25 +464,88 @@ digraph G {
 }
 ```
 
+# Icons and images
+
+Icons are drawn as vector paths in every format, from 2,151 bundled
+[Lucide](https://lucide.dev/icons) icons and 92 brand logos. Images can be PNG,
+JPEG or SVG files (and GIF, WebP or PDF where the format allows).
+
+```{flow}
+#| echo: fenced
+#| label: fig-icons
+#| fig-cap: "Lucide icons, brand logos in their own colours, and an icon placed beside its label."
+direction: LR
+style brandnode [icon-color=brand, shape=rounded]
+analyst [icon=user, label="Analyst"]
+r [icon=si:r, label="R", style=brandnode]
+py [icon=si:python, label="Python", style=brandnode]
+duck [icon=si:duckdb, label="DuckDB", style=brandnode]
+quarto [icon=si:quarto, label="Quarto report", style=brandnode]
+mail [icon=mail, label="Email digest", icon-position=left, icon-color=teal]
+gh [icon=si:github, label="", shape=circle]
+analyst -> r & py -> duck -> quarto
+quarto -> mail
+quarto -> gh
+```
+
+An R chunk in this document saves a plot, and a diagram then shows it in a node.
+Because `flow` runs after the code has executed, the picture is always current:
+
+```{r}
+#| echo: true
+dir.create("media", showWarnings = FALSE)
+png("media/eruptions-scatter.png", width = 420, height = 300, res = 100)
+par(mar = c(2.4, 2.4, 0.6, 0.6), mgp = c(1.3, 0.3, 0), tcl = -0.2, cex.axis = 0.8)
+plot(faithful, pch = 19, col = "#2563eb66", xlab = "eruption (min)", ylab = "wait (min)")
+invisible(dev.off())
+```
+
+```{flow}
+#| echo: fenced
+#| label: fig-images
+#| fig-cap: "A plot made by the R chunk above, a PNG saved earlier, and an SVG badge."
+direction: LR
+data [icon=sheet, label="`faithful`"]
+scatter [image=media/eruptions-scatter.png, label="Wait vs eruption", shape=rounded, image-width=84]
+hist [image=media/histogram.png, label="Eruption times", shape=rounded, image-width=84]
+badge [image=media/badge.svg, label="Checks passed", shape=none]
+data -> scatter & hist -> badge
+```
+
 # Interactivity (HTML)
 
-In HTML, hovering over a node highlights its connections. Nodes can link somewhere
-(`link=` or Mermaid `click`) and show a `tooltip=`. Edges can be animated with
-`animate=true`. In PDF the same diagram is static, and animated edges are drawn
-dashed.
+The HTML version of a diagram is interactive. The PDF versions of this page show
+the same diagrams, static: tooltips, links, the toolbar and edge animation exist
+only in HTML.
+
+- **Hover** over a node or **Tab** to it: its neighbours are highlighted and its
+  tooltip appears. Tooltips can contain Markdown and math.
+- **Click** a node or press **Enter** on it: its whole upstream and downstream
+  path is traced. Click again or press **Esc** to clear.
+- **Toolbar** (top right, on hover): zoom in, zoom out, reset, full screen and
+  download as SVG. **Ctrl/⌘ + scroll** zooms at the pointer; drag to pan while
+  zoomed in.
+- **Links** (`link=` or Mermaid `click`) open when clicked. **Animated edges**
+  (`animate=true`) show a moving dash.
 
 ```{flow}
 #| echo: fenced
 #| label: fig-interactive
-#| fig-cap: "Hover a node, click *Quarto docs*, and watch the animated edges (HTML)."
+#| fig-cap: "Try it: hover over *Load balancer*, click *Database*, then use the toolbar."
 direction: LR
 user((User)) -> lb[Load balancer] [animate=true]
-lb -> w1[Web 1] [animate=true]
-lb -> w2[Web 2] [animate=true]
+lb -> w1[Web 1] [animate=true, tooltip="Round-robin, weight 1"]
+lb -> w2[Web 2] [animate=true, tooltip="Round-robin, weight 1"]
 w1 & w2 -> db[(Database)]
 lb -> docs[Quarto docs]
-docs [link="https://quarto.org", tooltip="Opens quarto.org", fill=#ecfeff, stroke=#0891b2]
+lb [icon=split, tooltip="**nginx** load balancer<br>keeps p99 latency under 120 ms"]
+db [tooltip="Postgres primary with a read replica"]
+docs [icon=book-open, link="https://quarto.org", tooltip="Opens quarto.org",
+      fill=#ecfeff, stroke=#0891b2]
 ```
+
+To turn the interactions off, set `#| interactive: false`. To hide only the
+toolbar, set `#| toolbar: false`.
 
 # Diagrams from files, plain fences and attributes
 
@@ -532,18 +595,20 @@ draft → review; review → publish; review → draft (revise)."*
 | `font-size` | points | `10` |
 | `ranksep` / `nodesep` | spacing between layers / within a layer (pt) | `44` / `26` |
 | `group-padding` | padding inside groups (pt) | `14` |
-| `interactive` | hover highlighting in HTML | `true` |
+| `interactive` | interactivity in HTML (hover, tracing, tooltips, toolbar) | `true` |
+| `toolbar` | the zoom / full screen / download toolbar in HTML | `true` |
 | `file` | read the diagram from a file | |
 | `echo` | `true` (source) or `fenced` (source with fences) | `false` |
 | `label`, `fig-cap`, `fig-alt` | Quarto figure options | |
 
 **Node attributes:** `label`, `shape`, `fill`, `stroke`, `text` (or `color`),
 `stroke-width`, `dash` (`dashed`/`dotted`), `style` (named styles), `width`,
-`height`, `link`, `tooltip`, `bold`.
+`height`, `bold`, `icon`, `icon-size`, `icon-color`, `icon-position`, `image`,
+`image-width`, `image-height`, `image-position`, `link`, `tooltip`.
 
 **Edge attributes:** `label`, `color`, `stroke-width`, `dash`, `head`/`tail`
 (`normal`, `open`, `circle`, `dot`, `cross`, `diamond`, `odiamond`, `tee`, `none`),
 `dir` (`both`/`back`/`none`), `from`/`to` (ports), `route`, `minlen`, `animate`,
-`style=invis`.
+`tooltip`, `style=invis`.
 
 **Group attributes:** `fill`, `stroke`, `text`, `dash`, `stroke-width`.

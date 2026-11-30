@@ -40,10 +40,10 @@ every output format.
 | PDF via LaTeX | **native TikZ**: vector, in the document's fonts | in Quarto: PNG from headless Chrome | in Quarto: PNG from headless Chrome; outside Quarto: PDF from `dot`, or TikZ via the separate `dot2tex` tool | none (browser only) |
 | PDF via Typst | **native Typst drawing** | in Quarto: PNG from headless Chrome | in Quarto: PNG from headless Chrome | none |
 | Needs installing | nothing beyond Quarto | Chrome for Quarto's PDF output; Node.js + mermaid-cli outside Quarto | Chrome for Quarto's PDF output; the Graphviz program outside Quarto | a JavaScript build in your page |
-| Labels | Markdown; math typeset by LaTeX, Typst or MathJax | Markdown strings; math via KaTeX | plain text, or HTML-like tables | whatever you code |
+| Labels and pictures | Markdown and math; 2,151 bundled icons and 92 brand logos as vector paths; PNG / JPEG / SVG images | Markdown strings; math via KaTeX; Font Awesome and registered icon packs; image nodes (recent versions) | plain text or HTML-like tables; images via the `image` attribute | SVG markup and images you add in code |
 | Quarto figures | numbered, `@fig-` references, sub-figures, generated alt text | yes (built-in cell) | yes (built-in cell) | no, manual embedding |
 | Theming | 6 themes, `_brand.yml` colours, follows light/dark mode | themes and theme variables | per-graph attributes | CSS and code |
-| Interactivity | hover highlighting, links, tooltips, animated edges (HTML) | click links and callbacks | links and tooltips in SVG | full: drag, connect and edit shapes; editors and undo in the commercial JointJS+ |
+| Interactivity | HTML only: hover highlighting, click-to-trace paths, Markdown tooltips, zoom / full screen / SVG download, links, animated edges | click links and callbacks | links and tooltips in SVG | full: drag, connect and edit shapes; editors and undo in the commercial JointJS+ |
 
 ### What only flow gives you
 

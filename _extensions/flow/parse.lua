@@ -440,11 +440,37 @@ function P.parse(src)
     if opens then table.insert(stack, false) end
   end
 
+  -- a statement continues onto the next line while an attribute list `[` is open
+  local function openBrackets(s)
+    local depth, quote = 0, nil
+    for i = 1, #s do
+      local c = s:sub(i, i)
+      if quote then
+        if c == quote then quote = nil end
+      elseif c == '"' then quote = c
+      elseif c == "[" then depth = depth + 1
+      elseif c == "]" then depth = depth - 1 end
+    end
+    return depth > 0
+  end
+  local pending
   for line in (src .. "\n"):gmatch("(.-)\r?\n") do
     local l = trim(line)
-    if l ~= "" and not l:match("^%%%%") and not l:match("^//") and not l:match("^#") then
-      for _, st in ipairs(splitStatements(l)) do statement(st) end
+    if pending then
+      l = pending .. " " .. l
+      pending = nil
     end
+    if l ~= "" and not l:match("^%%%%") and not l:match("^//") and not l:match("^#") then
+      if openBrackets(l) then
+        pending = l
+      else
+        for _, st in ipairs(splitStatements(l)) do statement(st) end
+      end
+    end
+  end
+  if pending then
+    F.warn("unclosed '[' in: " .. pending)
+    for _, st in ipairs(splitStatements(pending)) do statement(st) end
   end
 
   -- group membership & nesting chains (outer → inner)

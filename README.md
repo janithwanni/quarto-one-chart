@@ -47,10 +47,10 @@ every output format.
 | PDF via LaTeX | **native TikZ**: vector, in the document's fonts | in Quarto: PNG from headless Chrome | in Quarto: PNG from headless Chrome; outside Quarto: PDF from `dot`, or TikZ via the separate `dot2tex` tool | none (browser only) |
 | PDF via Typst | **native Typst drawing** | in Quarto: PNG from headless Chrome | in Quarto: PNG from headless Chrome | none |
 | Needs installing | nothing beyond Quarto | Chrome for Quarto's PDF output; Node.js + mermaid-cli outside Quarto | Chrome for Quarto's PDF output; the Graphviz program outside Quarto | a JavaScript build in your page |
-| Labels | Markdown; math typeset by LaTeX, Typst or MathJax | Markdown strings; math via KaTeX | plain text, or HTML-like tables | whatever you code |
+| Labels and pictures | Markdown and math; 2,151 bundled icons and 92 brand logos as vector paths; PNG / JPEG / SVG images | Markdown strings; math via KaTeX; Font Awesome and registered icon packs; image nodes (recent versions) | plain text or HTML-like tables; images via the `image` attribute | SVG markup and images you add in code |
 | Quarto figures | numbered, `@fig-` references, sub-figures, generated alt text | yes (built-in cell) | yes (built-in cell) | no, manual embedding |
 | Theming | 6 themes, `_brand.yml` colours, follows light/dark mode | themes and theme variables | per-graph attributes | CSS and code |
-| Interactivity | hover highlighting, links, tooltips, animated edges (HTML) | click links and callbacks | links and tooltips in SVG | full: drag, connect and edit shapes; editors and undo in the commercial JointJS+ |
+| Interactivity | HTML only: hover highlighting, click-to-trace paths, Markdown tooltips, zoom / full screen / SVG download, links, animated edges | click links and callbacks | links and tooltips in SVG | full: drag, connect and edit shapes; editors and undo in the commercial JointJS+ |
 
 ### What only flow gives you
 
@@ -239,12 +239,98 @@ defaults and `subgraph cluster_* { label="…" }`.
 Labels can use **bold**, *italics*, `code`, links, `<br>` line breaks and math
 such as `$y = X\beta$`. Math is typeset by LaTeX, by Typst, or by MathJax in HTML.
 
+### Icons: 2,151 outline icons and 92 brand logos, bundled
+
+Icons are drawn as vector paths in every format, so they stay sharp in PDFs and
+need no fonts or downloads. `icon=name` uses [Lucide](https://lucide.dev/icons)
+(ISC licence), `icon=si:name` uses a brand logo from
+[Simple Icons](https://simpleicons.org) (CC0), and `icon=file.svg` uses your own
+single-colour SVG.
+
+````markdown
+```{flow}
+direction: LR
+analyst [icon=user, label="Analyst"]
+lake [icon=database, label="Data lake"]
+model [icon=brain-circuit, label="Model"]
+report [icon=file-chart-column, label="Report"]
+alert [icon=bell, label="Alert", icon-position=left, icon-color=crimson]
+analyst -> lake -> model -> report
+model -> alert
+```
+````
+
+![Analyst, data lake, model and report nodes, each with an outline icon above its label, and a red bell icon beside 'Alert'.](images/icons.svg)
+
+````markdown
+```{flow}
+direction: LR
+node [icon-color=brand]
+r [icon=si:r, label="R"]
+py [icon=si:python, label="Python"]
+duck [icon=si:duckdb, label="DuckDB"]
+quarto [icon=si:quarto, label="Quarto"]
+gh [icon=si:github, label="", shape=circle, icon-color=#24292f]
+r & py -> duck -> quarto -> gh
+```
+````
+
+![R and Python logos feeding DuckDB, then Quarto, then an icon-only GitHub node, each logo in its brand colour.](images/brands.svg)
+
+Icon attributes: `icon-size` (pt), `icon-color` (a colour, or `brand` for the
+logo's official colour) and `icon-position` (`top` or `left`).
+
+### Images
+
+`image=` puts a picture in a node: a photo, a screenshot, or a plot saved by R or
+Python earlier in the same document.
+
+````markdown
+```{flow}
+direction: LR
+raw [icon=sheet, label="faithful.csv"]
+plot [image=media/histogram.png, label="Eruption times", shape=rounded]
+badge [image=media/badge.svg, label="Checks passed", shape=none]
+raw -> plot -> badge
+```
+````
+
+![A spreadsheet icon leads to a node showing a histogram, then to an SVG 'checks passed' badge.](images/images.svg)
+
+| Image type | HTML | PDF via LaTeX | PDF via Typst |
+|---|---|---|---|
+| PNG, JPEG | ✓ | ✓ | ✓ |
+| SVG | ✓ | ✓ drawn as TikZ paths | ✓ |
+| GIF, WebP | ✓ | – | ✓ |
+| PDF | – | ✓ | ✓ |
+
+### Interactivity, in HTML only
+
+In HTML pages:
+- **hovering over** or tabbing to a node highlights its neighbours and shows its
+  Markdown tooltip;
+- **clicking** a node (or pressing Enter) traces its whole upstream and downstream
+  path;
+- a **toolbar** zooms, resets, goes full screen and downloads the diagram as SVG;
+- Ctrl/⌘ + scroll zooms, and you can drag to pan;
+- `link=` makes a node a link, and `animate=true` makes an edge move.
+
+PDF and Word output get the same diagram as a static picture, with none of this.
+Try it on the [Examples page](https://janithwanni.github.io/quarto-one-chart/examples.html#interactivity-html).
+
+```text
+node [tooltip="**Markdown** and $math$", link="https://…"]
+a -> b [animate=true, tooltip="shown on hover"]
+#| interactive: false     ← static SVG
+#| toolbar: false         ← keep hover and tracing, hide the toolbar
+```
+
 ### More
 
 The [Guide](https://janithwanni.github.io/quarto-one-chart/guide.html) covers
 themes (`default`, `neutral`, `forest`, `sunset`, `mono`, and `brand` from
-`_brand.yml`), colours, ports, self-loops, sub-figure layouts, links, tooltips,
-hover highlighting, animated edges, dark mode and accessibility.
+`_brand.yml`), colours, ports, self-loops, sub-figure layouts, the full icon and
+image reference, every interaction, dark mode and accessibility.
 
 ## Using flow with R and Python
 
@@ -313,7 +399,8 @@ header.
 | `font-size` | points | `10` |
 | `ranksep` / `nodesep` | spacing between layers / between nodes in a layer (pt) | `44` / `26` |
 | `group-padding` | padding inside groups (pt) | `14` |
-| `interactive` | hover highlighting in HTML | `true` |
+| `interactive` | interactivity in HTML: hover, tracing, tooltips, toolbar | `true` |
+| `toolbar` | the zoom / full screen / download toolbar in HTML | `true` |
 | `label`, `fig-cap`, `fig-alt` | Quarto figure options | |
 | `echo` | `true` (show source) or `fenced` (source with fences) | `false` |
 | `file` | read the diagram from a file | |
@@ -352,6 +439,7 @@ index.qmd             home page
 guide.qmd             user guide
 examples.qmd          every feature (HTML + LaTeX PDF + Typst PDF); uses R and Python
 diagrams/             an external .flow file used by the examples
+media/                images used in the examples (one is made by an R chunk)
 images/               SVGs exported for this README
 _extensions/flow/     the filter
 docs/                 the rendered site, served by GitHub Pages
@@ -407,5 +495,7 @@ Labels are parsed by Pandoc and written out in each format's own markup.
 - **Unsupported syntax:** only Mermaid *flowcharts* are understood (not sequence,
   Gantt and other diagram types). From Graphviz, HTML labels, records and
   `rank=same` aren't supported.
+- **Brand logos** are trademarks of their owners. Simple Icons provides the
+  artwork under CC0, not permission to use the marks.
 - **Word:** the SVG is embedded. Install `rsvg-convert` if you also want PNG
   copies for older versions of Word.

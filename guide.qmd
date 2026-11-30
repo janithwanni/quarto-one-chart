@@ -148,6 +148,113 @@ m[Model<br>$y = X\beta + \varepsilon$] -->|**fit**| r["`coef()` and *CIs*"]
 
 Math is typeset by LaTeX, by Typst (which converts the TeX), or by MathJax in HTML.
 
+# Icons and images
+
+A node can show an **icon** or an **image** above its label, or to the left of it
+with `icon-position=left` / `image-position=left`.
+
+## Icons
+
+Icons are vector graphics. `flow` ships the icon data itself and draws each icon as
+paths in every format: TikZ in LaTeX, Typst drawing commands, and SVG in HTML. So
+icons stay sharp, take any colour, and need no fonts or downloads at render time.
+
+```{flow}
+#| echo: fenced
+#| flow-export: images/icons.svg
+direction: LR
+analyst [icon=user, label="Analyst"]
+lake [icon=database, label="Data lake"]
+model [icon=brain-circuit, label="Model"]
+report [icon=file-chart-column, label="Report"]
+alert [icon=bell, label="Alert", icon-position=left, icon-color=crimson]
+analyst -> lake -> model -> report
+model -> alert
+```
+
+| `icon=` value | Icons |
+|---|---|
+| `database` or `lucide:database` | [Lucide](https://lucide.dev/icons): 2,151 outline icons (ISC licence). Use the name shown on lucide.dev. |
+| `si:python` | 92 brand logos from [Simple Icons](https://simpleicons.org) (CC0), listed below |
+| `path/to/icon.svg` | your own single-colour SVG icon. Paths and basic shapes are supported; transforms are ignored. |
+
+| Attribute | Effect | Default |
+|---|---|---|
+| `icon-size` | width and height in pt | `20` (`28` without a label) |
+| `icon-color` | any colour, or `brand` for a logo's official colour | the node's outline colour |
+| `icon-position` | `top` or `left` | `top` |
+
+Brand logos look best in their own colours. Set `label=""` for an icon-only node:
+
+```{flow}
+#| echo: fenced
+#| flow-export: images/brands.svg
+direction: LR
+node [icon-color=brand]
+r [icon=si:r, label="R"]
+py [icon=si:python, label="Python"]
+duck [icon=si:duckdb, label="DuckDB"]
+quarto [icon=si:quarto, label="Quarto"]
+gh [icon=si:github, label="", shape=circle, icon-color=#24292f]
+r & py -> duck -> quarto -> gh
+```
+
+::: {.callout-note collapse="true"}
+## The 92 bundled brand logos
+
+`r`, `python`, `julia`, `posit`, `rstudioide`, `quarto`, `jupyter`, `github`,
+`gitlab`, `git`, `docker`, `kubernetes`, `postgresql`, `mysql`, `sqlite`, `mongodb`,
+`redis`, `apachespark`, `apachekafka`, `apacheairflow`, `databricks`, `snowflake`,
+`duckdb`, `pandas`, `numpy`, `scipy`, `scikitlearn`, `pytorch`, `tensorflow`,
+`keras`, `plotly`, `d3`, `javascript`, `typescript`, `nodedotjs`, `react`, `html5`,
+`css`, `latex`, `typst`, `markdown`, `linux`, `ubuntu`, `apple`, `googlecloud`,
+`rust`, `go`, `cplusplus`, `anaconda`, `pypi`, `githubactions`, `dask`, `polars`,
+`streamlit`, `fastapi`, `flask`, `django`, `huggingface`, `anthropic`, `claude`,
+`mlflow`, `dvc`, `apacheparquet`, `apachearrow`, `grafana`, `prometheus`,
+`elasticsearch`, `googlebigquery`, `graphql`, `nginx`, `terraform`, `ansible`,
+`jenkins`, `circleci`, `vercel`, `netlify`, `cloudflare`, `zotero`, `overleaf`,
+`orcid`, `arxiv`, `kaggle`, `googlecolab`, `wordpress`, `youtube`, `x`, `mastodon`,
+`bluesky`, `discord`, `zoom`, `notion`, `obsidian`.
+
+For any other logo, download its SVG from [simpleicons.org](https://simpleicons.org)
+and use `icon=path/to/logo.svg`. Brand names and logos are trademarks of their
+owners. Simple Icons provides the artwork, not permission to use the marks.
+:::
+
+## Images
+
+`image=` places a picture in a node: a photo, a screenshot, or a plot saved by R or
+Python.
+
+```{flow}
+#| echo: fenced
+#| flow-export: images/images.svg
+direction: LR
+raw [icon=sheet, label="faithful.csv"]
+plot [image=media/histogram.png, label="Eruption times", shape=rounded]
+badge [image=media/badge.svg, label="Checks passed", shape=none]
+raw -> plot -> badge
+```
+
+| Attribute | Effect | Default |
+|---|---|---|
+| `image` | a file path relative to the document, or an `https://` URL | |
+| `image-width`, `image-height` | size in pt. Give one and the other follows the image's aspect ratio. | width `56` (`72` without a label) |
+| `image-position` | `top` or `left` | `top` |
+
+Use `shape=none` to show the image without a box around it.
+
+| Image type | HTML | PDF via LaTeX | PDF via Typst |
+|---|---|---|---|
+| PNG, JPEG | ✓ | ✓ | ✓ |
+| SVG | ✓ | ✓ drawn as TikZ paths (no gradients, text or transforms) | ✓ |
+| GIF, WebP | ✓ | – | ✓ |
+| PDF | – | ✓ | ✓ |
+
+In HTML, images are embedded in the page, so a website needs no extra files. An
+image given as a URL is downloaded while rendering and cached in `.flow-cache/`
+for the PDF formats.
+
 # Groups
 
 `group id "Label" { … }` draws a box around its members. Groups can be nested
@@ -193,7 +300,9 @@ ok -->|no| impute[Impute] --> analyse
 | `node [attrs]`, `edge [attrs]` | defaults for later nodes and edges |
 
 Node attributes: `label`, `shape`, `fill`, `stroke`, `text` (or `color`),
-`stroke-width`, `dash`, `width`, `height`, `bold`, `link`, `tooltip`, `style`.
+`stroke-width`, `dash`, `width`, `height`, `bold`, `style`, `icon`, `icon-size`,
+`icon-color`, `icon-position`, `image`, `image-width`, `image-height`,
+`image-position`, `link`, `tooltip`.
 
 # Layout
 
@@ -258,6 +367,57 @@ The palette entries are `node-fill`, `node-stroke`, `node-text`, `edge`,
 | `flow-export: path.svg` | also save a standalone SVG, e.g. for a README |
 
 Diagrams also work as sub-figures inside a `::: {#fig-x layout-ncol=2}` block.
+
+# Interactivity (HTML only)
+
+In HTML pages, diagrams respond to the reader. None of this reaches PDF or Word
+output: those formats get the same diagram as a static picture, and animated edges
+are drawn in their normal style.
+
+```{flow}
+#| echo: fenced
+#| label: fig-interactive-guide
+#| fig-cap: "Hover over a node, click one to trace its path, and try the toolbar in the top right."
+direction: LR
+src [icon=si:postgresql, icon-color=brand, label="Postgres",
+     tooltip="**Source database**<br>Nightly snapshot, about 2 GB"]
+etl [icon=workflow, label="ETL", tooltip="Cleans and joins tables with *dbt*"]
+lake [icon=database, label="Lake"]
+dash [icon=chart-line, label="Dashboard", link="https://quarto.org/docs/dashboards/",
+      tooltip="Opens the Quarto dashboards guide"]
+ml [icon=brain-circuit, label="Model", tooltip="Gradient boosting: $\hat y = \sum_k f_k(x)$"]
+api [icon=server, label="API"]
+src -> etl [animate=true]
+etl -> lake [animate=true, tooltip="Parquet files, partitioned by day"]
+lake -> dash
+lake -> ml -> api
+```
+
+| Reader does | What happens |
+|---|---|
+| hovers over or tabs to a node | highlights its direct neighbours and shows its tooltip |
+| clicks a node, or presses Enter on it | traces everything upstream and downstream of it. Click again or press Esc to clear. |
+| hovers over an edge that has a tooltip | shows the edge's tooltip |
+| clicks a node that has a `link=` | opens the link |
+| uses the toolbar (appears on hover, top right) | zoom in, zoom out, reset, full screen, download as SVG |
+| presses Ctrl or ⌘ and scrolls | zooms at the pointer. Drag to pan while zoomed in. |
+
+| Attribute | On | Effect |
+|---|---|---|
+| `tooltip` | nodes, edges | tooltip text. Markdown and math work. |
+| `link` | nodes | URL to open when the node is clicked |
+| `animate=true` | edges | a moving dashed line |
+
+| Option | Effect | Default |
+|---|---|---|
+| `interactive: false` | a static SVG: no hover, tracing, tooltips or toolbar | `true` |
+| `toolbar: false` | keep hover and tracing, but hide the toolbar | `true` |
+
+The interactions work without a mouse: nodes can be reached with Tab and have
+screen-reader labels. Animation stops for readers who have reduced motion turned
+on in their system settings. The script and styles are a normal Quarto HTML
+dependency, so on a website they're stored once in `site_libs/` and shared by
+every page.
 
 # R and Python
 

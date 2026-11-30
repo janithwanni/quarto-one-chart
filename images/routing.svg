@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 144.4" width="570.66" height="192.53" role="img" aria-labelledby="flow-export-7-t flow-export-7-d">
-<title id="flow-export-7-t">Diagram</title><desc id="flow-export-7-d">Diagram, left to right, with 6 nodes and 7 connections: Request → Load balancer; Load balancer → Server A; Load balancer → Server B; Load balancer → Server C; Server A → Database; Server B → Database; Server C → Database.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 144.4" width="570.66" height="192.53" role="img" aria-labelledby="flow-export-10-t flow-export-10-d">
+<title id="flow-export-10-t">Diagram</title><desc id="flow-export-10-d">Diagram, left to right, with 6 nodes and 7 connections: Request → Load balancer; Load balancer → Server A; Load balancer → Server B; Load balancer → Server C; Server A → Database; Server B → Database; Server C → Database.</desc>
 <rect width="428" height="144.4" rx="6" fill="#ffffff"/>
 <g class="flow-edge" data-from="req" data-to="lb"><path d="M69.47 72.2 L104.75 72.2" style="fill:none;stroke:#475569;stroke-width:1.2;stroke-linejoin:round"/><path d="M113.47 72.2 L103.66 76.12 L103.66 68.28 Z" style="fill:#475569;stroke:#475569;stroke-width:0.8;stroke-linejoin:round"/></g>
 <g class="flow-edge" data-from="lb" data-to="a"><path d="M199.98 72.2 L215.12 72.2 C218.97 72.2 222.12 69.05 222.12 65.2 L222.12 26.11 C222.12 22.42 225.14 19.4 228.84 19.4 L235.55 19.4" style="fill:none;stroke:#475569;stroke-width:1.2;stroke-linejoin:round"/><path d="M244.27 19.4 L234.46 23.32 L234.46 15.48 Z" style="fill:#475569;stroke:#475569;stroke-width:0.8;stroke-linejoin:round"/></g>

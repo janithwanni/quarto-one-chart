@@ -26,7 +26,47 @@ local function pathSpec(cmds)
   return table.concat(out, " ")
 end
 
-local function item(it, pal)
+local LATEX_IMAGES = { png = true, jpg = true, jpeg = true, pdf = true }
+
+local item
+
+-- SVG images become native TikZ paths (LaTeX cannot include SVG files)
+local function svgImage(it, pal)
+  local svg = F.icons.svgParts(it.img.data, it.img.src)
+  if not svg or #svg.parts == 0 then return nil end
+  local vb = svg.vb
+  local s = math.min(it.w / vb[3], it.h / vb[4])
+  local ox = it.x - vb[3] * s / 2 - vb[1] * s
+  local oy = it.y - vb[4] * s / 2 - vb[2] * s
+  local out = {}
+  for _, p in ipairs(svg.parts) do
+    local cmds = {}
+    for _, c in ipairs(p.cmds) do
+      local t = { c[1] }
+      for k = 2, #c, 2 do t[k], t[k + 1] = c[k] * s + ox, c[k + 1] * s + oy end
+      cmds[#cmds + 1] = t
+    end
+    local line = item({ type = "path", cmds = cmds, fill = p.fill, stroke = p.stroke, width = p.width * s }, pal)
+    if line then out[#out + 1] = line end
+  end
+  return table.concat(out, "\n")
+end
+
+local function image(it, pal)
+  local img = it.img
+  if img.ext == "svg" then return svgImage(it, pal) end
+  if not LATEX_IMAGES[img.ext] then
+    F.warn("LaTeX cannot include ." .. img.ext .. " images ('" .. img.src .. "'); use PNG, JPEG, PDF or SVG")
+    return nil
+  end
+  local path = F.icons.localCopy(img)
+  if not path then return nil end
+  return string.format("\\node[inner sep=0pt,anchor=center] at (%s,%s) {\\includegraphics[width=%spt,height=%spt]{%s}};",
+    fmt(it.x), fmt(it.y), fmt(it.w), fmt(it.h), path)
+end
+
+function item(it, pal)
+  if it.type == "image" then return image(it, pal) end
   if it.type == "path" then
     local o = {}
     local fill, stroke = col(it.fill, pal), col(it.stroke, pal)
@@ -34,7 +74,9 @@ local function item(it, pal)
     if stroke then
       o[#o + 1] = "draw=" .. stroke
       o[#o + 1] = "line width=" .. fmt(it.width or 1) .. "pt"
-      if it.dash == "dashed" or it.animate then o[#o + 1] = "dash pattern=on 4pt off 3pt"
+      if it.cap == "round" then o[#o + 1] = "line cap=round" end
+      -- `animate` is HTML-only: in PDF the edge keeps its own (solid/dashed) style
+      if it.dash == "dashed" then o[#o + 1] = "dash pattern=on 4pt off 3pt"
       elseif it.dash == "dotted" then o[#o + 1] = "dash pattern=on 1pt off 2pt" end
     end
     if #o == 0 then return nil end
