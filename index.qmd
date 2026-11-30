@@ -22,17 +22,59 @@ ok -->|no| fix[Fix records] -> clean
 group modelling "Modelling" { model; report }
 ```
 
-## Why flow?
+## How flow compares
 
-|  | `flow` | Quarto's built-in Mermaid / Graphviz |
-|---|---|---|
-| HTML | inline SVG, interactive | JavaScript rendering |
-| PDF (LaTeX and Typst) | **vector** drawing, real text | **PNG screenshot** from a headless browser |
-| Extra software | none | Chrome / Chrome Headless Shell |
-| Fonts and math in labels | your document's fonts; math typeset by LaTeX, Typst or MathJax | browser fonts in an image |
-| Same picture in every format | yes, layout is computed once | depends on the renderer |
-| Works next to R and Python chunks | yes: knitr, Jupyter, `engine: markdown` | yes |
-| Syntax | its own short syntax, **plus** most Mermaid flowcharts and Graphviz `digraph`s | Mermaid or DOT |
+Mermaid, Graphviz and JointJS are excellent tools, each built for a different job.
+Mermaid makes quick diagrams in Markdown and web pages. Graphviz lays out graphs of
+any size automatically. JointJS builds interactive diagramming applications in the
+browser. `flow` does one job: diagrams **in Quarto documents** that look native in
+every output format.
+
+|  | **flow** | **Mermaid** | **Graphviz** | **JointJS** |
+|---|---|---|---|---|
+| What it is | Quarto filter (pure Lua) | JavaScript library with a text syntax | C toolkit with the DOT language | JavaScript library for interactive diagram apps |
+| How you write a diagram | short text syntax; also reads Mermaid flowcharts and DOT graphs | text | DOT text | JavaScript code |
+| Diagram types | flowcharts and node-and-edge diagrams | many: flowchart, sequence, class, state, ER, Gantt, … | any graph | anything you build |
+| Layout | layered (like Graphviz `dot`) | layered (dagre, or ELK) | several engines: `dot`, `neato`, `fdp`, `circo`, `twopi`, … | manual, or the DirectedGraph plugin |
+| HTML | inline SVG | SVG drawn in the browser | SVG | interactive SVG in the browser |
+| PDF via LaTeX | **native TikZ**: vector, in the document's fonts | in Quarto: PNG from headless Chrome | in Quarto: PNG from headless Chrome; outside Quarto: PDF from `dot`, or TikZ via the separate `dot2tex` tool | none (browser only) |
+| PDF via Typst | **native Typst drawing** | in Quarto: PNG from headless Chrome | in Quarto: PNG from headless Chrome | none |
+| Needs installing | nothing beyond Quarto | Chrome for Quarto's PDF output; Node.js + mermaid-cli outside Quarto | Chrome for Quarto's PDF output; the Graphviz program outside Quarto | a JavaScript build in your page |
+| Labels | Markdown; math typeset by LaTeX, Typst or MathJax | Markdown strings; math via KaTeX | plain text, or HTML-like tables | whatever you code |
+| Quarto figures | numbered, `@fig-` references, sub-figures, generated alt text | yes (built-in cell) | yes (built-in cell) | no, manual embedding |
+| Theming | 6 themes, `_brand.yml` colours, follows light/dark mode | themes and theme variables | per-graph attributes | CSS and code |
+| Interactivity | hover highlighting, links, tooltips, animated edges (HTML) | click links and callbacks | links and tooltips in SVG | full: drag, connect and edit shapes; editors and undo in the commercial JointJS+ |
+
+### What only flow gives you
+
+- **Native vector diagrams in LaTeX *and* Typst PDFs.** Diagrams are drawn by the
+  same engine as your text. Labels are real, selectable text in your document's
+  fonts, sharp at any zoom, and math in a label is typeset like math in the body.
+  In Quarto, Mermaid and Graphviz cells reach PDF as PNG screenshots; JointJS has
+  no PDF route.
+- **Nothing to install.** It's pure Lua running inside Quarto: no Chrome, Node.js,
+  Graphviz program or network. It works offline and in CI as-is.
+- **The same picture in every format.** The layout is computed once, so the HTML
+  page, the LaTeX PDF and the Typst PDF show the same diagram.
+- **Several syntaxes in one.** Write `flow`'s short syntax, or paste a Mermaid
+  flowchart or a Graphviz `digraph`. Reusable named styles work much like JointJS
+  shape definitions.
+- **Diagrams that behave like Quarto figures.** They get numbers, `@fig-`
+  cross-references, captions, sub-figure layouts, generated alt text, `_brand.yml`
+  colours and dark mode.
+- **Code can write diagrams.** `flow` runs after R and Python have executed, so a
+  chunk with `output: asis` can generate a diagram from your data.
+
+### When another tool is the better choice
+
+- **Mermaid:** for sequence diagrams, Gantt charts, class, ER and state diagrams,
+  mind maps and other non-flowchart types, or when the diagram must display
+  directly in GitHub Markdown, which renders Mermaid natively.
+- **Graphviz:** for very large or dense graphs, non-hierarchical layouts
+  (force-directed, circular, radial), fine control over ranks (`rank=same`), and
+  record or HTML-table labels.
+- **JointJS:** for interactive applications where readers drag, connect and edit
+  shapes in the browser.
 
 ## Install
 
@@ -63,6 +105,63 @@ review -> draft [label="revise", dash=dashed]
 As @fig-first shows, a `flow` diagram is an ordinary Quarto figure: `label`,
 `fig-cap`, `fig-alt` and `@fig-` cross-references work as they do for R or Python
 plots.
+
+## See it in PDF
+
+The [Examples](examples.qmd) page is also rendered to PDF in two ways: with
+LaTeX, where `flow` writes TikZ, and with Typst, where it writes Typst's own
+drawing commands. Both come from the same source. Scroll through them below and
+zoom in: the diagrams are vector graphics with real, selectable text, not
+screenshots.
+
+```{=html}
+<style>
+.pdf-viewer { width: 100%; height: 78vh; min-height: 420px; border: 1px solid var(--bs-border-color, #dee2e6); border-radius: 6px; background: #f8f9fa; }
+.pdf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.pdf-pair figure { margin: 0; }
+.pdf-pair figcaption { font-size: 0.875rem; margin-bottom: 0.35rem; font-weight: 600; }
+@media (max-width: 900px) { .pdf-pair { grid-template-columns: 1fr; } }
+.pdf-links { font-size: 0.875rem; margin-top: 0.4rem; }
+</style>
+```
+
+::: {.panel-tabset}
+
+## Side by side
+
+```{=html}
+<div class="pdf-pair">
+  <figure>
+    <figcaption>PDF via LaTeX (TikZ)</figcaption>
+    <iframe class="pdf-viewer" src="examples-latex.pdf#page=2&view=FitH" title="Examples rendered to PDF with LaTeX" loading="lazy"></iframe>
+  </figure>
+  <figure>
+    <figcaption>PDF via Typst</figcaption>
+    <iframe class="pdf-viewer" src="examples-typst.pdf#page=2&view=FitH" title="Examples rendered to PDF with Typst" loading="lazy"></iframe>
+  </figure>
+</div>
+```
+
+## LaTeX (TikZ)
+
+```{=html}
+<iframe class="pdf-viewer" src="examples-latex.pdf#page=2&view=FitH" title="Examples rendered to PDF with LaTeX" loading="lazy"></iframe>
+```
+
+## Typst
+
+```{=html}
+<iframe class="pdf-viewer" src="examples-typst.pdf#page=2&view=FitH" title="Examples rendered to PDF with Typst" loading="lazy"></iframe>
+```
+
+:::
+
+::: {.pdf-links}
+Can't see the PDFs? Some browsers, including most phone browsers, don't show PDFs
+inline. Open them directly instead:
+[LaTeX PDF](examples-latex.pdf){target="_blank"} ·
+[Typst PDF](examples-typst.pdf){target="_blank"}
+:::
 
 ## Next steps
 

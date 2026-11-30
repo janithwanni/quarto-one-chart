@@ -19,7 +19,7 @@ and with [Typst](https://janithwanni.github.io/quarto-one-chart/examples-typst.p
 
 ## Contents
 
-- [Why flow?](#why-flow)
+- [How flow compares](#how-flow-compares)
 - [Install](#install)
 - [Quick start](#quick-start)
 - [A short tour](#a-short-tour)
@@ -29,19 +29,59 @@ and with [Typst](https://janithwanni.github.io/quarto-one-chart/examples-typst.p
 - [Building and hosting these docs](#building-and-hosting-these-docs)
 - [Limitations](#limitations)
 
-## Why flow?
+## How flow compares
 
-Quarto's built-in `{mermaid}` and `{dot}` cells look great in HTML. In PDF, though,
-they become **PNG screenshots** taken with a headless Chrome browser. `flow` takes
-a different approach:
+Mermaid, Graphviz and JointJS are excellent tools, each built for a different job.
+Mermaid makes quick diagrams in Markdown and web pages. Graphviz lays out graphs of
+any size automatically. JointJS builds interactive diagramming applications in the
+browser. `flow` does one job: diagrams **in Quarto documents** that look native in
+every output format.
 
-|  | `flow` | Built-in Mermaid / Graphviz |
-|---|---|---|
-| PDF via LaTeX or Typst | vector drawing with real, selectable text | PNG screenshot |
-| Extra software | none | Chrome or Chrome Headless Shell |
-| Fonts and math in labels | your document's fonts; LaTeX, Typst or MathJax math | browser fonts in an image |
-| Same picture in every format | yes, the layout is computed once | depends on the renderer |
-| Syntax | short syntax of its own, plus most Mermaid flowcharts and Graphviz `digraph`s | Mermaid or DOT |
+|  | **flow** | **Mermaid** | **Graphviz** | **JointJS** |
+|---|---|---|---|---|
+| What it is | Quarto filter (pure Lua) | JavaScript library with a text syntax | C toolkit with the DOT language | JavaScript library for interactive diagram apps |
+| How you write a diagram | short text syntax; also reads Mermaid flowcharts and DOT graphs | text | DOT text | JavaScript code |
+| Diagram types | flowcharts and node-and-edge diagrams | many: flowchart, sequence, class, state, ER, Gantt, … | any graph | anything you build |
+| Layout | layered (like Graphviz `dot`) | layered (dagre, or ELK) | several engines: `dot`, `neato`, `fdp`, `circo`, `twopi`, … | manual, or the DirectedGraph plugin |
+| HTML | inline SVG | SVG drawn in the browser | SVG | interactive SVG in the browser |
+| PDF via LaTeX | **native TikZ**: vector, in the document's fonts | in Quarto: PNG from headless Chrome | in Quarto: PNG from headless Chrome; outside Quarto: PDF from `dot`, or TikZ via the separate `dot2tex` tool | none (browser only) |
+| PDF via Typst | **native Typst drawing** | in Quarto: PNG from headless Chrome | in Quarto: PNG from headless Chrome | none |
+| Needs installing | nothing beyond Quarto | Chrome for Quarto's PDF output; Node.js + mermaid-cli outside Quarto | Chrome for Quarto's PDF output; the Graphviz program outside Quarto | a JavaScript build in your page |
+| Labels | Markdown; math typeset by LaTeX, Typst or MathJax | Markdown strings; math via KaTeX | plain text, or HTML-like tables | whatever you code |
+| Quarto figures | numbered, `@fig-` references, sub-figures, generated alt text | yes (built-in cell) | yes (built-in cell) | no, manual embedding |
+| Theming | 6 themes, `_brand.yml` colours, follows light/dark mode | themes and theme variables | per-graph attributes | CSS and code |
+| Interactivity | hover highlighting, links, tooltips, animated edges (HTML) | click links and callbacks | links and tooltips in SVG | full: drag, connect and edit shapes; editors and undo in the commercial JointJS+ |
+
+### What only flow gives you
+
+- **Native vector diagrams in LaTeX *and* Typst PDFs.** Diagrams are drawn by the
+  same engine as your text. Labels are real, selectable text in your document's
+  fonts, sharp at any zoom, and math in a label is typeset like math in the body.
+  In Quarto, Mermaid and Graphviz cells reach PDF as PNG screenshots; JointJS has
+  no PDF route.
+- **Nothing to install.** It's pure Lua running inside Quarto: no Chrome, Node.js,
+  Graphviz program or network. It works offline and in CI as-is.
+- **The same picture in every format.** The layout is computed once, so the HTML
+  page, the LaTeX PDF and the Typst PDF show the same diagram.
+- **Several syntaxes in one.** Write `flow`'s short syntax, or paste a Mermaid
+  flowchart or a Graphviz `digraph`. Reusable named styles work much like JointJS
+  shape definitions.
+- **Diagrams that behave like Quarto figures.** They get numbers, `@fig-`
+  cross-references, captions, sub-figure layouts, generated alt text, `_brand.yml`
+  colours and dark mode.
+- **Code can write diagrams.** `flow` runs after R and Python have executed, so a
+  chunk with `output: asis` can generate a diagram from your data.
+
+### When another tool is the better choice
+
+- **Mermaid:** for sequence diagrams, Gantt charts, class, ER and state diagrams,
+  mind maps and other non-flowchart types, or when the diagram must display
+  directly in GitHub Markdown, which renders Mermaid natively.
+- **Graphviz:** for very large or dense graphs, non-hierarchical layouts
+  (force-directed, circular, radial), fine control over ranks (`rank=same`), and
+  record or HTML-table labels.
+- **JointJS:** for interactive applications where readers drag, connect and edit
+  shapes in the browser.
 
 ## Install
 

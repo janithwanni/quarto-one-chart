@@ -409,59 +409,132 @@ Figure&nbsp;1: A small pipeline. Hover over a node to highlight its connections.
 </figcaption>
 </figure>
 </div>
-<section id="why-flow" class="level2">
-<h2 class="anchored" data-anchor-id="why-flow">Why flow?</h2>
+<section id="how-flow-compares" class="level2">
+<h2 class="anchored" data-anchor-id="how-flow-compares">How flow compares</h2>
+<p>Mermaid, Graphviz and JointJS are excellent tools, each built for a different job. Mermaid makes quick diagrams in Markdown and web pages. Graphviz lays out graphs of any size automatically. JointJS builds interactive diagramming applications in the browser. <code>flow</code> does one job: diagrams <strong>in Quarto documents</strong> that look native in every output format.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
 </colgroup>
 <thead>
 <tr class="header">
 <th></th>
-<th><code>flow</code></th>
-<th>Quarto’s built-in Mermaid / Graphviz</th>
+<th><strong>flow</strong></th>
+<th><strong>Mermaid</strong></th>
+<th><strong>Graphviz</strong></th>
+<th><strong>JointJS</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
+<td>What it is</td>
+<td>Quarto filter (pure Lua)</td>
+<td>JavaScript library with a text syntax</td>
+<td>C toolkit with the DOT language</td>
+<td>JavaScript library for interactive diagram apps</td>
+</tr>
+<tr class="even">
+<td>How you write a diagram</td>
+<td>short text syntax; also reads Mermaid flowcharts and DOT graphs</td>
+<td>text</td>
+<td>DOT text</td>
+<td>JavaScript code</td>
+</tr>
+<tr class="odd">
+<td>Diagram types</td>
+<td>flowcharts and node-and-edge diagrams</td>
+<td>many: flowchart, sequence, class, state, ER, Gantt, …</td>
+<td>any graph</td>
+<td>anything you build</td>
+</tr>
+<tr class="even">
+<td>Layout</td>
+<td>layered (like Graphviz <code>dot</code>)</td>
+<td>layered (dagre, or ELK)</td>
+<td>several engines: <code>dot</code>, <code>neato</code>, <code>fdp</code>, <code>circo</code>, <code>twopi</code>, …</td>
+<td>manual, or the DirectedGraph plugin</td>
+</tr>
+<tr class="odd">
 <td>HTML</td>
-<td>inline SVG, interactive</td>
-<td>JavaScript rendering</td>
+<td>inline SVG</td>
+<td>SVG drawn in the browser</td>
+<td>SVG</td>
+<td>interactive SVG in the browser</td>
 </tr>
 <tr class="even">
-<td>PDF (LaTeX and Typst)</td>
-<td><strong>vector</strong> drawing, real text</td>
-<td><strong>PNG screenshot</strong> from a headless browser</td>
+<td>PDF via LaTeX</td>
+<td><strong>native TikZ</strong>: vector, in the document’s fonts</td>
+<td>in Quarto: PNG from headless Chrome</td>
+<td>in Quarto: PNG from headless Chrome; outside Quarto: PDF from <code>dot</code>, or TikZ via the separate <code>dot2tex</code> tool</td>
+<td>none (browser only)</td>
 </tr>
 <tr class="odd">
-<td>Extra software</td>
+<td>PDF via Typst</td>
+<td><strong>native Typst drawing</strong></td>
+<td>in Quarto: PNG from headless Chrome</td>
+<td>in Quarto: PNG from headless Chrome</td>
 <td>none</td>
-<td>Chrome / Chrome Headless Shell</td>
 </tr>
 <tr class="even">
-<td>Fonts and math in labels</td>
-<td>your document’s fonts; math typeset by LaTeX, Typst or MathJax</td>
-<td>browser fonts in an image</td>
+<td>Needs installing</td>
+<td>nothing beyond Quarto</td>
+<td>Chrome for Quarto’s PDF output; Node.js + mermaid-cli outside Quarto</td>
+<td>Chrome for Quarto’s PDF output; the Graphviz program outside Quarto</td>
+<td>a JavaScript build in your page</td>
 </tr>
 <tr class="odd">
-<td>Same picture in every format</td>
-<td>yes, layout is computed once</td>
-<td>depends on the renderer</td>
+<td>Labels</td>
+<td>Markdown; math typeset by LaTeX, Typst or MathJax</td>
+<td>Markdown strings; math via KaTeX</td>
+<td>plain text, or HTML-like tables</td>
+<td>whatever you code</td>
 </tr>
 <tr class="even">
-<td>Works next to R and Python chunks</td>
-<td>yes: knitr, Jupyter, <code>engine: markdown</code></td>
-<td>yes</td>
+<td>Quarto figures</td>
+<td>numbered, <code>@fig-</code> references, sub-figures, generated alt text</td>
+<td>yes (built-in cell)</td>
+<td>yes (built-in cell)</td>
+<td>no, manual embedding</td>
 </tr>
 <tr class="odd">
-<td>Syntax</td>
-<td>its own short syntax, <strong>plus</strong> most Mermaid flowcharts and Graphviz <code>digraph</code>s</td>
-<td>Mermaid or DOT</td>
+<td>Theming</td>
+<td>6 themes, <code>_brand.yml</code> colours, follows light/dark mode</td>
+<td>themes and theme variables</td>
+<td>per-graph attributes</td>
+<td>CSS and code</td>
+</tr>
+<tr class="even">
+<td>Interactivity</td>
+<td>hover highlighting, links, tooltips, animated edges (HTML)</td>
+<td>click links and callbacks</td>
+<td>links and tooltips in SVG</td>
+<td>full: drag, connect and edit shapes; editors and undo in the commercial JointJS+</td>
 </tr>
 </tbody>
 </table>
+<section id="what-only-flow-gives-you" class="level3">
+<h3 class="anchored" data-anchor-id="what-only-flow-gives-you">What only flow gives you</h3>
+<ul>
+<li><strong>Native vector diagrams in LaTeX <em>and</em> Typst PDFs.</strong> Diagrams are drawn by the same engine as your text. Labels are real, selectable text in your document’s fonts, sharp at any zoom, and math in a label is typeset like math in the body. In Quarto, Mermaid and Graphviz cells reach PDF as PNG screenshots; JointJS has no PDF route.</li>
+<li><strong>Nothing to install.</strong> It’s pure Lua running inside Quarto: no Chrome, Node.js, Graphviz program or network. It works offline and in CI as-is.</li>
+<li><strong>The same picture in every format.</strong> The layout is computed once, so the HTML page, the LaTeX PDF and the Typst PDF show the same diagram.</li>
+<li><strong>Several syntaxes in one.</strong> Write <code>flow</code>’s short syntax, or paste a Mermaid flowchart or a Graphviz <code>digraph</code>. Reusable named styles work much like JointJS shape definitions.</li>
+<li><strong>Diagrams that behave like Quarto figures.</strong> They get numbers, <code>@fig-</code> cross-references, captions, sub-figure layouts, generated alt text, <code>_brand.yml</code> colours and dark mode.</li>
+<li><strong>Code can write diagrams.</strong> <code>flow</code> runs after R and Python have executed, so a chunk with <code>output: asis</code> can generate a diagram from your data.</li>
+</ul>
+</section>
+<section id="when-another-tool-is-the-better-choice" class="level3">
+<h3 class="anchored" data-anchor-id="when-another-tool-is-the-better-choice">When another tool is the better choice</h3>
+<ul>
+<li><strong>Mermaid:</strong> for sequence diagrams, Gantt charts, class, ER and state diagrams, mind maps and other non-flowchart types, or when the diagram must display directly in GitHub Markdown, which renders Mermaid natively.</li>
+<li><strong>Graphviz:</strong> for very large or dense graphs, non-hierarchical layouts (force-directed, circular, radial), fine control over ranks (<code>rank=same</code>), and record or HTML-table labels.</li>
+<li><strong>JointJS:</strong> for interactive applications where readers drag, connect and edit shapes in the browser.</li>
+</ul>
+</section>
 </section>
 <section id="install" class="level2">
 <h2 class="anchored" data-anchor-id="install">Install</h2>
@@ -505,6 +578,44 @@ Figure&nbsp;2: Three lines of text become a numbered, captioned figure.
 </figure>
 </div>
 <p>As <a href="#fig-first" class="quarto-xref">Figure&nbsp;2</a> shows, a <code>flow</code> diagram is an ordinary Quarto figure: <code>label</code>, <code>fig-cap</code>, <code>fig-alt</code> and <code>@fig-</code> cross-references work as they do for R or Python plots.</p>
+</section>
+<section id="see-it-in-pdf" class="level2">
+<h2 class="anchored" data-anchor-id="see-it-in-pdf">See it in PDF</h2>
+<p>The <a href="./examples.html">Examples</a> page is also rendered to PDF in two ways: with LaTeX, where <code>flow</code> writes TikZ, and with Typst, where it writes Typst’s own drawing commands. Both come from the same source. Scroll through them below and zoom in: the diagrams are vector graphics with real, selectable text, not screenshots.</p>
+<style>
+.pdf-viewer { width: 100%; height: 78vh; min-height: 420px; border: 1px solid var(--bs-border-color, #dee2e6); border-radius: 6px; background: #f8f9fa; }
+.pdf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.pdf-pair figure { margin: 0; }
+.pdf-pair figcaption { font-size: 0.875rem; margin-bottom: 0.35rem; font-weight: 600; }
+@media (max-width: 900px) { .pdf-pair { grid-template-columns: 1fr; } }
+.pdf-links { font-size: 0.875rem; margin-top: 0.4rem; }
+</style>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Side by side</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">LaTeX (TikZ)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Typst</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="pdf-pair">
+  <figure class="figure">
+    <figcaption>PDF via LaTeX (TikZ)</figcaption>
+    <iframe class="pdf-viewer" src="examples-latex.pdf#page=2&amp;view=FitH" title="Examples rendered to PDF with LaTeX" loading="lazy"></iframe>
+  </figure>
+  <figure class="figure">
+    <figcaption>PDF via Typst</figcaption>
+    <iframe class="pdf-viewer" src="examples-typst.pdf#page=2&amp;view=FitH" title="Examples rendered to PDF with Typst" loading="lazy"></iframe>
+  </figure>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<iframe class="pdf-viewer" src="examples-latex.pdf#page=2&amp;view=FitH" title="Examples rendered to PDF with LaTeX" loading="lazy"></iframe>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<iframe class="pdf-viewer" src="examples-typst.pdf#page=2&amp;view=FitH" title="Examples rendered to PDF with Typst" loading="lazy"></iframe>
+</div>
+</div>
+</div>
+<div class="pdf-links">
+<p>Can’t see the PDFs? Some browsers, including most phone browsers, don’t show PDFs inline. Open them directly instead: <a href="examples-latex.pdf" target="_blank">LaTeX PDF</a> · <a href="examples-typst.pdf" target="_blank">Typst PDF</a></p>
+</div>
 </section>
 <section id="next-steps" class="level2">
 <h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
