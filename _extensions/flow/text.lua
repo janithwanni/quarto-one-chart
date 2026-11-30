@@ -95,9 +95,30 @@ function T.measure(inl, fs)
   return w * fs * 1.06, #lines * fs * 1.28
 end
 
+-- The document's own HTML math method (mathjax, katex, ...), so label math is
+-- written as TeX for the page's math library to typeset, like math in the body.
+-- With pandoc's default ("plain") a label's math becomes HTML such as
+-- <span class="math inline"><em>f̂</em></span>, which the page's KaTeX loader
+-- cannot read: it throws and leaves every later equation on the page untypeset.
+local function htmlMathMethod()
+  local wo = PANDOC_WRITER_OPTIONS
+  local m = wo and wo.html_math_method
+  if m == nil then return nil end
+  local name = type(m) == "table" and (m.method or m[1]) or m
+  if name == "plain" then return nil end
+  return m
+end
+
 function T.render(inl, fmt)
   if not inl then return "" end
-  local out = pandoc.write(pandoc.Pandoc({ pandoc.Plain(inl) }), fmt)
+  local doc = pandoc.Pandoc({ pandoc.Plain(inl) })
+  local out
+  local method = fmt == "html" and htmlMathMethod() or nil
+  if method then
+    local ok, res = pcall(pandoc.write, doc, fmt, { html_math_method = method })
+    if ok then out = res end
+  end
+  out = out or pandoc.write(doc, fmt)
   return (out:gsub("%s+$", ""))
 end
 

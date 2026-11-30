@@ -427,9 +427,12 @@ local function render(el)
     ensureAssets("html")
     block = pandoc.RawBlock("html", F.backends.svg(scene, ctx))
     if src:find("%$") and not included.math then
-      -- labels with math live inside raw HTML; a hidden Math node makes Quarto load MathJax
+      -- labels with math live inside raw HTML; a hidden Math node makes Quarto load
+      -- MathJax/KaTeX. It must not be empty: pandoc's KaTeX loader reads
+      -- `span.math.firstChild.data` without a null check, so an empty span throws
+      -- and stops every later equation on the page from being typeset.
       included.math = true
-      block = pandoc.Div({ block, pandoc.Plain({ pandoc.Span({ pandoc.Math("InlineMath", "") },
+      block = pandoc.Div({ block, pandoc.Plain({ pandoc.Span({ pandoc.Math("InlineMath", "{}") },
         pandoc.Attr("", {}, { { "style", "display:none" } })) }) })
     end
   else
