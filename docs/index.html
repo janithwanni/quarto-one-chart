@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>flow</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-34d704568bd93f9a3fbf2e55ae9d1bf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d6f272dbc2868ec668b5219bdec03b8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-34d704568bd93f9a3fbf2e55ae9d1bf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+.flow-diagram{text-align:center;margin:0.5rem 0 1rem;overflow-x:auto}
+.flow-diagram svg{max-width:100%;height:auto;overflow:visible}
+.flow-label{display:flex;align-items:center;width:100%;height:100%;line-height:1.25;white-space:nowrap;text-align:center;font-family:inherit}
+.flow-label p{margin:0}
+.flow-label code{font-size:0.9em;padding:0 .15em;background:transparent}
+.flow-interactive .flow-node,.flow-interactive .flow-edge{transition:opacity .15s ease}
+.flow-interactive svg.flow-focus .flow-node,.flow-interactive svg.flow-focus .flow-edge{opacity:.22}
+.flow-interactive svg.flow-focus .flow-on{opacity:1}
+.flow-interactive .flow-node{cursor:default}
+.flow-diagram a .flow-node{cursor:pointer}
+.flow-diagram a:hover .flow-node path:first-child{filter:brightness(0.95)}
+.flow-animate{stroke-dasharray:6 4;animation:flow-dash 0.9s linear infinite}
+@keyframes flow-dash{to{stroke-dashoffset:-10}}
+@media (prefers-reduced-motion: reduce){.flow-animate{animation:none}}
+@media print{.flow-animate{animation:none}}
+</style>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">flow</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./guide.html"> 
+<span class="menu-text">Guide</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./examples.html"> 
+<span class="menu-text">Examples</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/janithwanni/quarto-one-chart"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">flow</h1>
+<p class="subtitle lead">Flowcharts and diagrams that are native in every Quarto format: HTML, PDF via LaTeX, and PDF via Typst.</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><code>flow</code> is a Quarto filter. Describe a diagram in a few lines of text and it is drawn <strong>natively</strong> in each output format: TikZ for LaTeX, Typst’s own drawing commands for Typst, inline SVG for HTML. The layout is identical everywhere, text is set in your document’s fonts, and nothing else needs to be installed. There is no Chrome, Node.js, Graphviz or internet connection involved.</p>
+<div id="fig-hero" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram, left to right, with 6 nodes and 6 connections: Raw data → Clean; Clean → Valid?; Valid? → Fit model (yes); Fit model → Report; Valid? → Fix records (no); Fix records → Clean.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<style>#flow-1{--flow-node-fill:#eef4ff;--flow-node-stroke:#4a6fa5;--flow-node-text:#1e293b;--flow-edge:#475569;--flow-edge-text:#334155;--flow-label-bg:#ffffff;--flow-group-fill:#f8fafc;--flow-group-stroke:#cbd5e1;--flow-group-text:#475569}body.quarto-dark #flow-1{--flow-node-fill:#1e293b;--flow-node-stroke:#7aa2e3;--flow-node-text:#e2e8f0;--flow-edge:#94a3b8;--flow-edge-text:#cbd5e1;--flow-label-bg:#1b1f24;--flow-group-fill:#161b22;--flow-group-stroke:#334155;--flow-group-text:#94a3b8}</style>
+<div id="flow-1" class="flow-diagram flow-interactive">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 545.84 134.32" width="727.79" height="179.09" role="img" aria-labelledby="flow-1-t flow-1-d" class="flow-svg">
+<title id="flow-1-t">A small pipeline. Hover over a node to highlight its connections.</title><desc id="flow-1-d">Diagram, left to right, with 6 nodes and 6 connections: Raw data → Clean; Clean → Valid?; Valid? → Fit model (yes); Fit model → Report; Valid? → Fix records (no); Fix records → Clean.</desc>
+<g class="flow-group" data-id="modelling"><path d="M328.38 6 L531.84 6 C536.26 6 539.84 9.58 539.84 14 L539.84 64.72 C539.84 69.14 536.26 72.72 531.84 72.72 L328.38 72.72 C323.96 72.72 320.38 69.14 320.38 64.72 L320.38 14 C320.38 9.58 323.96 6 328.38 6 Z" style="fill:var(--flow-group-fill);stroke:var(--flow-group-stroke);stroke-width:1;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="raw" data-to="clean"><path d="M74.77 104.48 C92.84 104.48 92.84 102.7 110.9 102.7" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M119.62 102.7 L109.81 106.62 L109.81 98.77 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="clean" data-to="ok"><path d="M171.31 102.7 C189.37 102.7 189.37 75.36 207.43 75.36" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M216.15 75.36 L206.34 79.29 L206.34 71.44 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="ok" data-to="model"><path d="M286.74 75.36 C304.8 75.36 304.8 48.12 322.86 48.12" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M331.58 48.12 L321.77 52.04 L321.77 44.2 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="model" data-to="report"><path d="M412.57 48.12 C430.63 48.12 430.63 48.12 448.69 48.12" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M457.41 48.12 L447.6 52.04 L447.6 44.2 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="ok" data-to="fix"><path d="M286.74 75.36 C306.23 75.36 306.23 114.92 325.73 114.92" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M334.45 114.92 L324.64 118.84 L324.64 111 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="fix" data-to="clean"><path d="M334.45 114.92 C292.95 114.92 292.95 113.12 251.44 113.12 C215.73 113.12 215.73 102.7 180.03 102.7" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M171.31 102.7 L181.12 98.77 L181.12 106.62 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-group-label" data-id="modelling"><path d="M328.38 8 L369.2 8 C370.86 8 372.2 9.34 372.2 11 L372.2 20.52 C372.2 22.18 370.86 23.52 369.2 23.52 L328.38 23.52 C326.72 23.52 325.38 22.18 325.38 20.52 L325.38 11 C325.38 9.34 326.72 8 328.38 8 Z" style="fill:var(--flow-group-fill)"></path><foreignobject x="328.38" y="8" width="80.82" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:flex-start;font-size:9px;color:var(--flow-group-text)"><span>Modelling</span></div></foreignobject></g>
+<g class="flow-node" data-id="raw"><path d="M6 91.08 L6 117.88 C6 120.92 21.4 123.38 40.39 123.38 C59.38 123.38 74.77 120.92 74.77 117.88 L74.77 91.08 C74.77 88.04 59.38 85.58 40.39 85.58 C21.4 85.58 6 88.04 6 91.08 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><path d="M6 91.08 C6 94.12 21.4 96.58 40.39 96.58 C59.38 96.58 74.77 94.12 74.77 91.08" style="fill:none;stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="-2" y="99.08" width="84.77" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Raw data</span></div></foreignobject></g>
+<g class="flow-node" data-id="clean"><path d="M119.62 89.3 L171.31 89.3 L171.31 116.1 L119.62 116.1 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="111.62" y="94.3" width="67.69" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Clean</span></div></foreignobject></g>
+<g class="flow-node" data-id="ok"><path d="M251.44 56.2 L286.74 75.36 L251.44 94.52 L216.15 75.36 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="216.71" y="66.96" width="69.46" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Valid?</span></div></foreignobject></g>
+<g class="flow-node" data-id="model"><path d="M344.98 34.72 L399.17 34.72 C406.57 34.72 412.57 40.72 412.57 48.12 L412.57 48.12 C412.57 55.52 406.57 61.52 399.17 61.52 L344.98 61.52 C337.58 61.52 331.58 55.52 331.58 48.12 L331.58 48.12 C331.58 40.72 337.58 34.72 344.98 34.72 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="330.28" y="39.72" width="83.59" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Fit model</span></div></foreignobject></g>
+<g class="flow-node" data-id="report"><path d="M457.41 34.72 L528.64 34.72 L528.64 61.52 L457.41 61.52 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><path d="M464.41 34.72 L464.41 61.52 M521.64 34.72 L521.64 61.52" style="fill:none;stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="457.41" y="39.72" width="71.23" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Report</span></div></foreignobject></g>
+<g class="flow-node" data-id="fix"><path d="M334.45 101.52 L409.7 101.52 L409.7 128.32 L334.45 128.32 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="326.45" y="106.52" width="91.25" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Fix records</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="ok" data-to="model"><path d="M296.38 54.98 L313.22 54.98 C314.88 54.98 316.22 56.33 316.22 57.98 L316.22 65.5 C316.22 67.16 314.88 68.5 313.22 68.5 L296.38 68.5 C294.72 68.5 293.38 67.16 293.38 65.5 L293.38 57.98 C293.38 56.33 294.72 54.98 296.38 54.98 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="277.38" y="53.98" width="54.84" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>yes</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="ok" data-to="fix"><path d="M299.93 88.38 L312.54 88.38 C314.19 88.38 315.54 89.73 315.54 91.38 L315.54 98.9 C315.54 100.56 314.19 101.9 312.54 101.9 L299.93 101.9 C298.27 101.9 296.93 100.56 296.93 98.9 L296.93 91.38 C296.93 89.73 298.27 88.38 299.93 88.38 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="280.93" y="87.38" width="50.61" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>no</span></div></foreignobject></g>
+</svg>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: A small pipeline. Hover over a node to highlight its connections.
+</figcaption>
+</figure>
+</div>
+<section id="why-flow" class="level2">
+<h2 class="anchored" data-anchor-id="why-flow">Why flow?</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><code>flow</code></th>
+<th>Quarto’s built-in Mermaid / Graphviz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HTML</td>
+<td>inline SVG, interactive</td>
+<td>JavaScript rendering</td>
+</tr>
+<tr class="even">
+<td>PDF (LaTeX and Typst)</td>
+<td><strong>vector</strong> drawing, real text</td>
+<td><strong>PNG screenshot</strong> from a headless browser</td>
+</tr>
+<tr class="odd">
+<td>Extra software</td>
+<td>none</td>
+<td>Chrome / Chrome Headless Shell</td>
+</tr>
+<tr class="even">
+<td>Fonts and math in labels</td>
+<td>your document’s fonts; math typeset by LaTeX, Typst or MathJax</td>
+<td>browser fonts in an image</td>
+</tr>
+<tr class="odd">
+<td>Same picture in every format</td>
+<td>yes, layout is computed once</td>
+<td>depends on the renderer</td>
+</tr>
+<tr class="even">
+<td>Works next to R and Python chunks</td>
+<td>yes: knitr, Jupyter, <code>engine: markdown</code></td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td>Syntax</td>
+<td>its own short syntax, <strong>plus</strong> most Mermaid flowcharts and Graphviz <code>digraph</code>s</td>
+<td>Mermaid or DOT</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="install" class="level2">
+<h2 class="anchored" data-anchor-id="install">Install</h2>
+<p>In your project folder, run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add janithwanni/quarto-one-chart</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then turn the filter on in your document or <code>_quarto.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">filters</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> flow</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="your-first-diagram" class="level2">
+<h2 class="anchored" data-anchor-id="your-first-diagram">Your first diagram</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{flow}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="in">#| echo: fenced</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="in">#| label: fig-first</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-cap: "Three lines of text become a numbered, captioned figure."</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="in">idea -&gt; draft -&gt; review -&gt; publish</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="in">review -&gt; draft [label="revise", dash=dashed]</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-first" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram, top to bottom, with 4 nodes and 4 connections: idea → draft; draft → review; review → publish; review → draft (revise).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-first-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<style>#flow-2{--flow-node-fill:#eef4ff;--flow-node-stroke:#4a6fa5;--flow-node-text:#1e293b;--flow-edge:#475569;--flow-edge-text:#334155;--flow-label-bg:#ffffff;--flow-group-fill:#f8fafc;--flow-group-stroke:#cbd5e1;--flow-group-text:#475569}body.quarto-dark #flow-2{--flow-node-fill:#1e293b;--flow-node-stroke:#7aa2e3;--flow-node-text:#e2e8f0;--flow-edge:#94a3b8;--flow-edge-text:#cbd5e1;--flow-label-bg:#1b1f24;--flow-group-fill:#161b22;--flow-group-stroke:#334155;--flow-group-text:#94a3b8}</style>
+<div id="flow-2" class="flow-diagram flow-interactive">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 69.58 251.2" width="92.77" height="334.93" role="img" aria-labelledby="flow-2-t flow-2-d" class="flow-svg">
+<title id="flow-2-t">Three lines of text become a numbered, captioned figure.</title><desc id="flow-2-d">Diagram, top to bottom, with 4 nodes and 4 connections: idea → draft; draft → review; review → publish; review → draft (revise).</desc>
+<g class="flow-edge" data-from="idea" data-to="draft"><path d="M34.79 32.8 C34.79 50.44 34.79 50.44 34.79 68.08" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M34.79 76.8 L30.87 66.99 L38.71 66.99 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="draft" data-to="review"><path d="M27.79 103.6 C27.79 121.24 27.79 121.24 27.79 138.88" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M27.79 147.6 L23.87 137.79 L31.71 137.79 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="review" data-to="publish"><path d="M34.79 174.4 C34.79 192.04 34.79 192.04 34.79 209.68" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M34.79 218.4 L30.87 208.59 L38.71 208.59 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="review" data-to="draft"><path d="M41.79 147.6 C41.79 129.96 41.79 129.96 41.79 112.32" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round;stroke-dasharray:4 3"></path><path d="M41.79 103.6 L45.71 113.41 L37.87 113.41 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-node" data-id="idea"><path d="M12.77 6 L56.81 6 L56.81 32.8 L12.77 32.8 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="4.77" y="11" width="60.03" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>idea</span></div></foreignobject></g>
+<g class="flow-node" data-id="draft"><path d="M12.48 76.8 L57.1 76.8 L57.1 103.6 L12.48 103.6 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="4.48" y="81.8" width="60.63" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>draft</span></div></foreignobject></g>
+<g class="flow-node" data-id="review"><path d="M7.77 147.6 L61.81 147.6 L61.81 174.4 L7.77 174.4 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="-0.23" y="152.6" width="70.04" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>review</span></div></foreignobject></g>
+<g class="flow-node" data-id="publish"><path d="M6 218.4 L63.58 218.4 L63.58 245.2 L6 245.2 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="-2" y="223.4" width="73.58" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>publish</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="review" data-to="draft"><path d="M28.33 123.2 L55.25 123.2 C56.91 123.2 58.25 124.54 58.25 126.2 L58.25 133.72 C58.25 135.38 56.91 136.72 55.25 136.72 L28.33 136.72 C26.67 136.72 25.33 135.38 25.33 133.72 L25.33 126.2 C25.33 124.54 26.67 123.2 28.33 123.2 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="9.33" y="122.2" width="64.92" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>revise</span></div></foreignobject></g>
+</svg>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-first-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Three lines of text become a numbered, captioned figure.
+</figcaption>
+</figure>
+</div>
+<p>As <a href="#fig-first" class="quarto-xref">Figure&nbsp;2</a> shows, a <code>flow</code> diagram is an ordinary Quarto figure: <code>label</code>, <code>fig-cap</code>, <code>fig-alt</code> and <code>@fig-</code> cross-references work as they do for R or Python plots.</p>
+</section>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
+<ul>
+<li>The <a href="./guide.html">Guide</a> explains the syntax and every option, with examples.</li>
+<li><a href="./examples.html">Examples</a> shows every feature, with PDF versions made with LaTeX and with Typst for comparison.</li>
+</ul>
+</section>
+<section id="how-it-works" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-works">How it works</h2>
+<p><code>flow</code> does all the geometry once, in Lua, and then translates the result into each format’s own drawing language:</p>
+<div id="fig-how" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram, left to right, with 7 nodes and 6 connections: Your text flow · Mermaid · DOT → Parse; Parse → Layered layout; Layered layout → Route edges &amp; place labels; Route edges &amp; place labels → TikZ; Route edges &amp; place labels → Typst; Route edges &amp; place labels → SVG.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-how-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<style>#flow-3{--flow-node-fill:#eef4ff;--flow-node-stroke:#4a6fa5;--flow-node-text:#1e293b;--flow-edge:#475569;--flow-edge-text:#334155;--flow-label-bg:#ffffff;--flow-group-fill:#f8fafc;--flow-group-stroke:#cbd5e1;--flow-group-text:#475569}body.quarto-dark #flow-3{--flow-node-fill:#1e293b;--flow-node-stroke:#7aa2e3;--flow-node-text:#e2e8f0;--flow-edge:#94a3b8;--flow-edge-text:#cbd5e1;--flow-label-bg:#1b1f24;--flow-group-fill:#161b22;--flow-group-stroke:#334155;--flow-group-text:#94a3b8}</style>
+<div id="flow-3" class="flow-diagram flow-interactive">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 582.29 184.32" width="776.39" height="245.76" role="img" aria-labelledby="flow-3-t flow-3-d" class="flow-svg">
+<title id="flow-3-t">The filter pipeline, drawn by the filter.</title><desc id="flow-3-d">Diagram, left to right, with 7 nodes and 6 connections: Your text flow · Mermaid · DOT → Parse; Parse → Layered layout; Layered layout → Route edges &amp; place labels; Route edges &amp; place labels → TikZ; Route edges &amp; place labels → Typst; Route edges &amp; place labels → SVG.</desc>
+<g class="flow-group" data-id="backends"><path d="M511.97 6 L568.29 6 C572.71 6 576.29 9.58 576.29 14 L576.29 170.32 C576.29 174.74 572.71 178.32 568.29 178.32 L511.97 178.32 C507.56 178.32 503.97 174.74 503.97 170.32 L503.97 14 C503.97 9.58 507.56 6 511.97 6 Z" style="fill:var(--flow-group-fill);stroke:var(--flow-group-stroke);stroke-width:1;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="src" data-to="parse"><path d="M136.37 100.92 L171.65 100.92" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M180.37 100.92 L170.56 104.84 L170.56 97 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="parse" data-to="layout"><path d="M231.48 100.92 L266.76 100.92" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M275.48 100.92 L265.67 104.84 L265.67 97 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="layout" data-to="route"><path d="M337.19 100.92 L372.47 100.92" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M381.19 100.92 L371.38 104.84 L371.38 97 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="route" data-to="tikz"><path d="M471.17 100.92 L487.5 100.92 C491.35 100.92 494.5 97.77 494.5 93.92 L494.5 55.12 C494.5 51.27 497.65 48.12 501.5 48.12 L509.11 48.12" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M517.83 48.12 L508.02 52.04 L508.02 44.2 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="route" data-to="typst"><path d="M471.17 100.92 L506.45 100.92" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M515.17 100.92 L505.36 104.84 L505.36 97 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="route" data-to="svg"><path d="M471.17 100.92 L487.06 100.92 C490.91 100.92 494.06 104.07 494.06 107.92 L494.06 146.72 C494.06 150.57 497.21 153.72 501.06 153.72 L508.22 153.72" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M516.94 153.72 L507.13 157.64 L507.13 149.8 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-group-label" data-id="backends"><path d="M511.97 8 L568.18 8 C569.84 8 571.18 9.34 571.18 11 L571.18 20.52 C571.18 22.18 569.84 23.52 568.18 23.52 L511.97 23.52 C510.32 23.52 508.97 22.18 508.97 20.52 L508.97 11 C508.97 9.34 510.32 8 511.97 8 Z" style="fill:var(--flow-group-fill)"></path><foreignobject x="511.97" y="8" width="96.21" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:flex-start;font-size:9px;color:var(--flow-group-text)"><span>Native output</span></div></foreignobject></g>
+<g class="flow-node" data-id="src"><path d="M6 81.12 L136.37 81.12 L136.37 120.72 L6 120.72 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="-2" y="86.12" width="146.37" height="29.6"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Your text<br>
+flow · Mermaid · DOT</span></div></foreignobject></g>
+<g class="flow-node" data-id="parse"><path d="M180.37 87.52 L231.48 87.52 L231.48 114.32 L180.37 114.32 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="172.37" y="92.52" width="67.1" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Parse</span></div></foreignobject></g>
+<g class="flow-node" data-id="layout"><path d="M275.48 81.12 L337.19 81.12 L337.19 120.72 L275.48 120.72 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="267.48" y="86.12" width="77.71" height="29.6"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Layered<br>
+layout</span></div></foreignobject></g>
+<g class="flow-node" data-id="route"><path d="M381.19 81.12 L471.17 81.12 L471.17 120.72 L381.19 120.72 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="373.19" y="86.12" width="105.98" height="29.6"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Route edges<br>
+&amp; place labels</span></div></foreignobject></g>
+<g class="flow-node" data-id="tikz"><path d="M517.83 34.72 L562.44 34.72 L562.44 61.52 L517.83 61.52 Z" style="fill:#f0fdf4;stroke:#16a34a;stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="509.83" y="39.72" width="60.61" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>TikZ</span></div></foreignobject></g>
+<g class="flow-node" data-id="typst"><path d="M515.17 87.52 L565.09 87.52 L565.09 114.32 L515.17 114.32 Z" style="fill:#f0fdf4;stroke:#16a34a;stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="507.17" y="92.52" width="65.92" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Typst</span></div></foreignobject></g>
+<g class="flow-node" data-id="svg"><path d="M516.94 140.32 L563.33 140.32 L563.33 167.12 L516.94 167.12 Z" style="fill:#f0fdf4;stroke:#16a34a;stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="508.94" y="145.32" width="62.39" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>SVG</span></div></foreignobject></g>
+</svg>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-how-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The filter pipeline, drawn by the filter.
+</figcaption>
+</figure>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Diagrams on this site are drawn by the <code>flow</code> filter itself.</p>
+<div class="toc-actions"><ul><li><a href="https://github.com/janithwanni/quarto-one-chart/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/janithwanni/quarto-one-chart/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".flow-interactive svg").forEach(function (svg) {
+    var edges = svg.querySelectorAll(".flow-edge");
+    svg.querySelectorAll(".flow-node").forEach(function (node) {
+      var id = node.getAttribute("data-id");
+      node.addEventListener("mouseenter", function () {
+        svg.classList.add("flow-focus");
+        node.classList.add("flow-on");
+        edges.forEach(function (e) {
+          var f = e.getAttribute("data-from"), t = e.getAttribute("data-to");
+          if (f === id || t === id) {
+            e.classList.add("flow-on");
+            var other = f === id ? t : f;
+            svg.querySelectorAll(".flow-node").forEach(function (n) {
+              if (n.getAttribute("data-id") === other) n.classList.add("flow-on");
+            });
+          }
+        });
+      });
+      node.addEventListener("mouseleave", function () {
+        svg.classList.remove("flow-focus");
+        svg.querySelectorAll(".flow-on").forEach(function (x) { x.classList.remove("flow-on"); });
+      });
+    });
+  });
+});
+</script>
+
+
+
+
+</body></html>

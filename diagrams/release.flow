@@ -1,0 +1,9 @@
+// A diagram kept in its own file and included with `#| file:`
+direction: LR
+style gate [shape=diamond, fill=#fef3c7, stroke=#d97706]
+
+pr([Pull request]) -> ci[CI checks] -> review{Review} [route=spline]
+review -> merge[(main)] [label="approve"]
+review:s -> pr:s [label="changes", dash=dashed, route=spline]
+merge -> tag[Tag release] -> publish[[Publish]]
+review [style=gate]

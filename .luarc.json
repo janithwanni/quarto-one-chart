@@ -1,0 +1,3 @@
+{
+  "diagnostics.globals": ["pandoc", "quarto", "PANDOC_VERSION", "PANDOC_SCRIPT_FILE"]
+}

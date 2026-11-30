@@ -1,0 +1,93 @@
+---
+title: "flow"
+subtitle: "Flowcharts and diagrams that are native in every Quarto format: HTML, PDF via LaTeX, and PDF via Typst."
+toc: false
+engine: markdown
+---
+
+`flow` is a Quarto filter. Describe a diagram in a few lines of text and it is
+drawn **natively** in each output format: TikZ for LaTeX, Typst's own drawing
+commands for Typst, inline SVG for HTML. The layout is identical everywhere, text
+is set in your document's fonts, and nothing else needs to be installed. There is
+no Chrome, Node.js, Graphviz or internet connection involved.
+
+```{flow}
+#| label: fig-hero
+#| fig-cap: "A small pipeline. Hover over a node to highlight its connections."
+#| flow-export: images/hero.svg
+direction: LR
+raw[(Raw data)] -> clean[Clean] -> ok{Valid?}
+ok -->|yes| model([Fit model]) -> report[[Report]]
+ok -->|no| fix[Fix records] -> clean
+group modelling "Modelling" { model; report }
+```
+
+## Why flow?
+
+|  | `flow` | Quarto's built-in Mermaid / Graphviz |
+|---|---|---|
+| HTML | inline SVG, interactive | JavaScript rendering |
+| PDF (LaTeX and Typst) | **vector** drawing, real text | **PNG screenshot** from a headless browser |
+| Extra software | none | Chrome / Chrome Headless Shell |
+| Fonts and math in labels | your document's fonts; math typeset by LaTeX, Typst or MathJax | browser fonts in an image |
+| Same picture in every format | yes, layout is computed once | depends on the renderer |
+| Works next to R and Python chunks | yes: knitr, Jupyter, `engine: markdown` | yes |
+| Syntax | its own short syntax, **plus** most Mermaid flowcharts and Graphviz `digraph`s | Mermaid or DOT |
+
+## Install
+
+In your project folder, run:
+
+```bash
+quarto add janithwanni/quarto-one-chart
+```
+
+Then turn the filter on in your document or `_quarto.yml`:
+
+```yaml
+filters:
+  - flow
+```
+
+## Your first diagram
+
+```{flow}
+#| echo: fenced
+#| label: fig-first
+#| fig-cap: "Three lines of text become a numbered, captioned figure."
+#| flow-export: images/quickstart.svg
+idea -> draft -> review -> publish
+review -> draft [label="revise", dash=dashed]
+```
+
+As @fig-first shows, a `flow` diagram is an ordinary Quarto figure: `label`,
+`fig-cap`, `fig-alt` and `@fig-` cross-references work as they do for R or Python
+plots.
+
+## Next steps
+
+- The [Guide](guide.qmd) explains the syntax and every option, with examples.
+- [Examples](examples.qmd) shows every feature, with PDF versions made with
+  LaTeX and with Typst for comparison.
+
+## How it works
+
+`flow` does all the geometry once, in Lua, and then translates the result
+into each format's own drawing language:
+
+```{flow}
+#| label: fig-how
+#| fig-cap: "The filter pipeline, drawn by the filter."
+#| flow-export: images/how-it-works.svg
+direction: LR
+routing: ortho
+style stage [shape=rounded]
+style out [shape=document, fill=#f0fdf4, stroke=#16a34a]
+
+src[Your text<br>flow · Mermaid · DOT] -> parse[Parse]:::stage -> layout[Layered<br>layout]:::stage
+layout -> route[Route edges<br>& place labels]:::stage
+route -> tikz[TikZ]:::out
+route -> typst[Typst]:::out
+route -> svg[SVG]:::out
+group backends "Native output" { tikz; typst; svg }
+```

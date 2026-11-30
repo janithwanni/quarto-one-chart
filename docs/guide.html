@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Guide – flow</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-34d704568bd93f9a3fbf2e55ae9d1bf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d6f272dbc2868ec668b5219bdec03b8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-34d704568bd93f9a3fbf2e55ae9d1bf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+.flow-diagram{text-align:center;margin:0.5rem 0 1rem;overflow-x:auto}
+.flow-diagram svg{max-width:100%;height:auto;overflow:visible}
+.flow-label{display:flex;align-items:center;width:100%;height:100%;line-height:1.25;white-space:nowrap;text-align:center;font-family:inherit}
+.flow-label p{margin:0}
+.flow-label code{font-size:0.9em;padding:0 .15em;background:transparent}
+.flow-interactive .flow-node,.flow-interactive .flow-edge{transition:opacity .15s ease}
+.flow-interactive svg.flow-focus .flow-node,.flow-interactive svg.flow-focus .flow-edge{opacity:.22}
+.flow-interactive svg.flow-focus .flow-on{opacity:1}
+.flow-interactive .flow-node{cursor:default}
+.flow-diagram a .flow-node{cursor:pointer}
+.flow-diagram a:hover .flow-node path:first-child{filter:brightness(0.95)}
+.flow-animate{stroke-dasharray:6 4;animation:flow-dash 0.9s linear infinite}
+@keyframes flow-dash{to{stroke-dashoffset:-10}}
+@media (prefers-reduced-motion: reduce){.flow-animate{animation:none}}
+@media print{.flow-animate{animation:none}}
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">flow</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./guide.html" aria-current="page"> 
+<span class="menu-text">Guide</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./examples.html"> 
+<span class="menu-text">Examples</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/janithwanni/quarto-one-chart"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#setup" id="toc-setup" class="nav-link active" data-scroll-target="#setup">Setup</a>
+  <ul class="collapse">
+  <li><a href="#install-the-extension" id="toc-install-the-extension" class="nav-link" data-scroll-target="#install-the-extension">Install the extension</a></li>
+  <li><a href="#three-ways-to-write-a-diagram" id="toc-three-ways-to-write-a-diagram" class="nav-link" data-scroll-target="#three-ways-to-write-a-diagram">Three ways to write a diagram</a></li>
+  </ul></li>
+  <li><a href="#nodes-and-edges" id="toc-nodes-and-edges" class="nav-link" data-scroll-target="#nodes-and-edges">Nodes and edges</a></li>
+  <li><a href="#shapes" id="toc-shapes" class="nav-link" data-scroll-target="#shapes">Shapes</a></li>
+  <li><a href="#edges" id="toc-edges" class="nav-link" data-scroll-target="#edges">Edges</a></li>
+  <li><a href="#labels" id="toc-labels" class="nav-link" data-scroll-target="#labels">Labels</a></li>
+  <li><a href="#groups" id="toc-groups" class="nav-link" data-scroll-target="#groups">Groups</a></li>
+  <li><a href="#styles-and-defaults" id="toc-styles-and-defaults" class="nav-link" data-scroll-target="#styles-and-defaults">Styles and defaults</a></li>
+  <li><a href="#layout" id="toc-layout" class="nav-link" data-scroll-target="#layout">Layout</a></li>
+  <li><a href="#themes-and-colours" id="toc-themes-and-colours" class="nav-link" data-scroll-target="#themes-and-colours">Themes and colours</a></li>
+  <li><a href="#figures-and-cross-references" id="toc-figures-and-cross-references" class="nav-link" data-scroll-target="#figures-and-cross-references">Figures and cross-references</a></li>
+  <li><a href="#r-and-python" id="toc-r-and-python" class="nav-link" data-scroll-target="#r-and-python">R and Python</a></li>
+  <li><a href="#mermaid-and-graphviz-input" id="toc-mermaid-and-graphviz-input" class="nav-link" data-scroll-target="#mermaid-and-graphviz-input">Mermaid and Graphviz input</a></li>
+  <li><a href="#output-formats" id="toc-output-formats" class="nav-link" data-scroll-target="#output-formats">Output formats</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/janithwanni/quarto-one-chart/blob/main/guide.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/janithwanni/quarto-one-chart/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Guide</h1>
+<p class="subtitle lead">Everything you can write in a flow diagram, with an example for each feature.</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="setup" class="level1">
+<h1>Setup</h1>
+<section id="install-the-extension" class="level2">
+<h2 class="anchored" data-anchor-id="install-the-extension">Install the extension</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add janithwanni/quarto-one-chart</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This copies the filter into <code>_extensions/flow/</code>. Commit that folder with your project. Then enable the filter for a document:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"My report"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">filters</span><span class="kw">:</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> flow</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You can also enable it for a whole project in <code>_quarto.yml</code>. <code>flow</code> needs Quarto 1.4 or later and nothing else.</p>
+</section>
+<section id="three-ways-to-write-a-diagram" class="level2">
+<h2 class="anchored" data-anchor-id="three-ways-to-write-a-diagram">Three ways to write a diagram</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Syntax</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>```{flow}</code></td>
+<td>The usual choice. It looks like an R or Python cell, and options go in <code>#|</code> lines.</td>
+</tr>
+<tr class="even">
+<td><code>```flow</code></td>
+<td>A plain fence that execution engines never touch. Use it when R or Python <em>generates</em> the diagram (see <a href="#r-and-python">R and Python</a>).</td>
+</tr>
+<tr class="odd">
+<td><code>```{.flow #fig-x fig-cap="…"}</code></td>
+<td>Options given as Pandoc attributes.</td>
+</tr>
+</tbody>
+</table>
+<p>All three work with the knitr engine (R, and Python through reticulate), with the Jupyter engine, and with <code>engine: markdown</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Documents with no R or Python code
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If a document’s only cells are <code>{flow}</code> cells, add <code>engine: markdown</code> to its YAML header. Otherwise Quarto sees an unfamiliar cell language and tries to start Jupyter. Documents that also contain R or Python chunks need nothing extra.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="nodes-and-edges" class="level1">
+<h1>Nodes and edges</h1>
+<p>A diagram is a list of <strong>statements</strong>, one per line (or separated by <code>;</code>). Lines starting with <code>//</code>, <code>%%</code> or <code>#</code> are comments.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{flow}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="in">#| echo: fenced</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="in">// a node, with attributes in [brackets]</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="in">start [label="Start here", shape=stadium]</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="in">// an edge; nodes are created the first time they are mentioned</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="in">start -&gt; check</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="in">// a chain, with attributes that apply to each edge in it</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="in">check -&gt; fix -&gt; check [dash=dashed]</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="in">// &amp; connects several nodes at once</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="in">check -&gt; report &amp; archive</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<style>#flow-1{--flow-node-fill:#eef4ff;--flow-node-stroke:#4a6fa5;--flow-node-text:#1e293b;--flow-edge:#475569;--flow-edge-text:#334155;--flow-label-bg:#ffffff;--flow-group-fill:#f8fafc;--flow-group-stroke:#cbd5e1;--flow-group-text:#475569}body.quarto-dark #flow-1{--flow-node-fill:#1e293b;--flow-node-stroke:#7aa2e3;--flow-node-text:#e2e8f0;--flow-edge:#94a3b8;--flow-edge-text:#cbd5e1;--flow-label-bg:#1b1f24;--flow-group-fill:#161b22;--flow-group-stroke:#334155;--flow-group-text:#94a3b8}</style>
+<div id="flow-1" class="flow-diagram flow-interactive">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 208.1 180.4" width="277.47" height="240.53" role="img" aria-labelledby="flow-1-t flow-1-d" class="flow-svg">
+<title id="flow-1-t">Diagram</title><desc id="flow-1-d">Diagram, top to bottom, with 5 nodes and 5 connections: Start here → check; check → fix; fix → check; check → report; check → archive.</desc>
+<g class="flow-edge" data-from="start" data-to="check"><path d="M111.43 32.8 C111.43 50.44 96.86 50.44 96.86 68.08" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M96.86 76.8 L92.93 66.99 L100.78 66.99 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="check" data-to="fix"><path d="M89.86 103.6 C89.86 121.24 17 121.24 17 138.88" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round;stroke-dasharray:4 3"></path><path d="M17 147.6 L13.08 137.79 L20.92 137.79 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="fix" data-to="check"><path d="M31 147.6 C31 129.96 103.86 129.96 103.86 112.32" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round;stroke-dasharray:4 3"></path><path d="M103.86 103.6 L107.78 113.41 L99.93 113.41 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="check" data-to="report"><path d="M96.86 103.6 C96.86 121.24 93.26 121.24 93.26 138.88" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M93.26 147.6 L89.34 137.79 L97.18 137.79 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="check" data-to="archive"><path d="M96.86 103.6 C96.86 121.24 173.31 121.24 173.31 138.88" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M173.31 147.6 L169.39 137.79 L177.24 137.79 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-node" data-id="start"><path d="M83.44 6 L139.42 6 C146.82 6 152.82 12 152.82 19.4 L152.82 19.4 C152.82 26.8 146.82 32.8 139.42 32.8 L83.44 32.8 C76.04 32.8 70.04 26.8 70.04 19.4 L70.04 19.4 C70.04 12 76.04 6 83.44 6 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="68.74" y="11" width="85.38" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Start here</span></div></foreignobject></g>
+<g class="flow-node" data-id="check"><path d="M71.01 76.8 L122.7 76.8 L122.7 103.6 L71.01 103.6 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="63.01" y="81.8" width="67.69" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>check</span></div></foreignobject></g>
+<g class="flow-node" data-id="fix"><path d="M6 147.6 L42 147.6 L42 174.4 L6 174.4 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="-1.3" y="152.6" width="50.6" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>fix</span></div></foreignobject></g>
+<g class="flow-node" data-id="report"><path d="M68 147.6 L118.52 147.6 L118.52 174.4 L68 174.4 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="60" y="152.6" width="66.52" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>report</span></div></foreignobject></g>
+<g class="flow-node" data-id="archive"><path d="M144.52 147.6 L202.1 147.6 L202.1 174.4 L144.52 174.4 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="136.52" y="152.6" width="73.58" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>archive</span></div></foreignobject></g>
+</svg>
+</div>
+<ul>
+<li><strong>Node ids</strong> are letters, digits and <code>_</code>. Write <code>"Any text"</code> in quotes to use the text itself as both id and label.</li>
+<li><strong>Labels</strong> default to the id. Set them with <code>label="…"</code>, or with Mermaid brackets such as <code>a[Label]</code>.</li>
+<li><strong>Attributes</strong> go in <code>[key=value, key="quoted value"]</code> after a node or chain. Graphviz’s <code>[k=v; k=v]</code> and CSS’s <code>fill:#eee,stroke:#333</code> forms also work.</li>
+</ul>
+</section>
+<section id="shapes" class="level1">
+<h1>Shapes</h1>
+<p>Set a shape with <code>shape=</code> or with Mermaid’s bracket syntax:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{flow}</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="in">#| echo: fenced</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="in">direction: LR</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="in">a([Start]) --&gt; b[/Read input/] --&gt; c{Valid?}</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="in">c --&gt;|yes| d[[Process]] --&gt; e[(Store)]</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="in">c --&gt;|no| f&gt;Reject] --&gt; g(((End)))</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<style>#flow-2{--flow-node-fill:#eef4ff;--flow-node-stroke:#4a6fa5;--flow-node-text:#1e293b;--flow-edge:#475569;--flow-edge-text:#334155;--flow-label-bg:#ffffff;--flow-group-fill:#f8fafc;--flow-group-stroke:#cbd5e1;--flow-group-text:#475569}body.quarto-dark #flow-2{--flow-node-fill:#1e293b;--flow-node-stroke:#7aa2e3;--flow-node-text:#e2e8f0;--flow-edge:#94a3b8;--flow-edge-text:#cbd5e1;--flow-label-bg:#1b1f24;--flow-group-fill:#161b22;--flow-group-stroke:#334155;--flow-group-text:#94a3b8}</style>
+<div id="flow-2" class="flow-diagram flow-interactive">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 532.26 117.59" width="709.69" height="156.79" role="img" aria-labelledby="flow-2-t flow-2-d" class="flow-svg">
+<title id="flow-2-t">Diagram</title><desc id="flow-2-d">Diagram, left to right, with 7 nodes and 6 connections: Start → Read input; Read input → Valid?; Valid? → Process (yes); Process → Store; Valid? → Reject (no); Reject → End.</desc>
+<g class="flow-edge" data-from="a" data-to="b"><path d="M65.2 56.3 C83.27 56.3 83.27 56.3 101.33 56.3" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M110.05 56.3 L100.24 60.22 L100.24 52.37 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="b" data-to="c"><path d="M194.69 56.3 C212.75 56.3 212.75 56.3 230.81 56.3" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M239.53 56.3 L229.72 60.22 L229.72 52.37 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="c" data-to="d"><path d="M310.12 56.3 C328.18 56.3 328.18 29.9 346.24 29.9" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M354.96 29.9 L345.15 33.82 L345.15 25.97 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="d" data-to="e"><path d="M432.67 29.9 C450.73 29.9 450.73 23.4 468.79 23.4" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M477.51 23.4 L467.7 27.32 L467.7 19.48 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="c" data-to="f"><path d="M310.12 56.3 C332.09 56.3 332.09 82.7 354.06 82.7" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M362.78 82.7 L352.97 86.62 L352.97 78.77 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="f" data-to="g"><path d="M424.86 82.7 C447.81 82.7 447.81 89.2 470.77 89.2" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M479.49 89.2 L469.68 93.12 L469.68 85.27 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-node" data-id="a"><path d="M19.4 42.9 L51.8 42.9 C59.21 42.9 65.2 48.9 65.2 56.3 L65.2 56.3 C65.2 63.7 59.21 69.7 51.8 69.7 L19.4 69.7 C12 69.7 6 63.7 6 56.3 L6 56.3 C6 48.9 12 42.9 19.4 42.9 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="4.7" y="47.9" width="61.8" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Start</span></div></foreignobject></g>
+<g class="flow-node" data-id="b"><path d="M119.43 42.9 L194.69 42.9 L185.31 69.7 L110.05 69.7 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="106.74" y="47.9" width="91.26" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Read input</span></div></foreignobject></g>
+<g class="flow-node" data-id="c"><path d="M274.83 37.14 L310.12 56.3 L274.83 75.46 L239.53 56.3 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="240.1" y="47.9" width="69.46" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Valid?</span></div></foreignobject></g>
+<g class="flow-node" data-id="d"><path d="M354.96 16.5 L432.67 16.5 L432.67 43.3 L354.96 43.3 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><path d="M361.96 16.5 L361.96 43.3 M425.67 16.5 L425.67 43.3" style="fill:none;stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="354.96" y="21.5" width="77.7" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Process</span></div></foreignobject></g>
+<g class="flow-node" data-id="e"><path d="M477.51 10 L477.51 36.8 C477.51 39.01 488.43 40.8 501.89 40.8 C515.35 40.8 526.26 39.01 526.26 36.8 L526.26 10 C526.26 7.79 515.35 6 501.89 6 C488.43 6 477.51 7.79 477.51 10 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><path d="M477.51 10 C477.51 12.21 488.43 14 501.89 14 C515.35 14 526.26 12.21 526.26 10" style="fill:none;stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="469.51" y="18" width="64.75" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Store</span></div></foreignobject></g>
+<g class="flow-node" data-id="f"><path d="M362.78 69.3 L424.86 69.3 L424.86 96.1 L362.78 96.1 L370.82 82.7 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="358.8" y="74.3" width="70.04" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Reject</span></div></foreignobject></g>
+<g class="flow-node" data-id="g"><path d="M524.28 89.2 C524.28 101.56 514.26 111.59 501.89 111.59 C489.52 111.59 479.49 101.56 479.49 89.2 C479.49 76.83 489.52 66.8 501.89 66.8 C514.26 66.8 524.28 76.83 524.28 89.2 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><path d="M520.28 89.2 C520.28 99.36 512.05 107.59 501.89 107.59 C491.73 107.59 483.49 99.36 483.49 89.2 C483.49 79.04 491.73 70.8 501.89 70.8 C512.05 70.8 520.28 79.04 520.28 89.2 Z" style="fill:none;stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="472.46" y="80.8" width="58.86" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>End</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="c" data-to="d"><path d="M319.76 36.34 L336.6 36.34 C338.26 36.34 339.6 37.68 339.6 39.34 L339.6 46.86 C339.6 48.51 338.26 49.86 336.6 49.86 L319.76 49.86 C318.1 49.86 316.76 48.51 316.76 46.86 L316.76 39.34 C316.76 37.68 318.1 36.34 319.76 36.34 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="300.76" y="35.34" width="54.84" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>yes</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="c" data-to="f"><path d="M325.78 62.74 L338.39 62.74 C340.05 62.74 341.39 64.08 341.39 65.74 L341.39 73.26 C341.39 74.91 340.05 76.26 338.39 76.26 L325.78 76.26 C324.13 76.26 322.78 74.91 322.78 73.26 L322.78 65.74 C322.78 64.08 324.13 62.74 325.78 62.74 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="306.78" y="61.74" width="50.61" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>no</span></div></foreignobject></g>
+</svg>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Shape</th>
+<th>Mermaid</th>
+<th>Shape</th>
+<th>Mermaid</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>box</code></td>
+<td><code>a[text]</code></td>
+<td><code>diamond</code></td>
+<td><code>a{text}</code></td>
+</tr>
+<tr class="even">
+<td><code>rounded</code></td>
+<td><code>a(text)</code></td>
+<td><code>hexagon</code></td>
+<td><code>a{{text}}</code></td>
+</tr>
+<tr class="odd">
+<td><code>stadium</code></td>
+<td><code>a([text])</code></td>
+<td><code>parallelogram</code></td>
+<td><code>a[/text/]</code></td>
+</tr>
+<tr class="even">
+<td><code>subroutine</code></td>
+<td><code>a[[text]]</code></td>
+<td><code>parallelogram-alt</code></td>
+<td><code>a[\text\]</code></td>
+</tr>
+<tr class="odd">
+<td><code>cylinder</code></td>
+<td><code>a[(text)]</code></td>
+<td><code>trapezoid</code></td>
+<td><code>a[/text\]</code></td>
+</tr>
+<tr class="even">
+<td><code>circle</code></td>
+<td><code>a((text))</code></td>
+<td><code>trapezoid-alt</code></td>
+<td><code>a[\text/]</code></td>
+</tr>
+<tr class="odd">
+<td><code>doublecircle</code></td>
+<td><code>a(((text)))</code></td>
+<td><code>flag</code></td>
+<td><code>a&gt;text]</code></td>
+</tr>
+<tr class="even">
+<td><code>ellipse</code>, <code>note</code>, <code>document</code>, <code>point</code>, <code>none</code></td>
+<td>(use <code>shape=</code>)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Aliases: <code>rect</code>, <code>database</code>/<code>db</code>, <code>decision</code>, <code>terminal</code>, <code>io</code>, <code>start</code> (a dot), <code>end</code> (a double circle), <code>plaintext</code>. The <a href="./examples.html#shapes">shape gallery</a> shows them all.</p>
+</section>
+<section id="edges" class="level1">
+<h1>Edges</h1>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-&gt;</code>, <code>--&gt;</code></td>
+<td>arrow</td>
+</tr>
+<tr class="even">
+<td><code>--</code>, <code>---</code></td>
+<td>line, no arrowhead</td>
+</tr>
+<tr class="odd">
+<td><code>-.-&gt;</code>, <code>-.-</code></td>
+<td>dashed</td>
+</tr>
+<tr class="even">
+<td><code>==&gt;</code>, <code>===</code></td>
+<td>thick</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;-&gt;</code>, <code>&lt;--&gt;</code></td>
+<td>arrowheads at both ends</td>
+</tr>
+<tr class="even">
+<td><code>--o</code>, <code>--x</code></td>
+<td>circle or cross head</td>
+</tr>
+<tr class="odd">
+<td><code>--&gt;|text|</code>, <code>-- text --&gt;</code></td>
+<td>edge with a label (Mermaid style)</td>
+</tr>
+</tbody>
+</table>
+<p>Edge attributes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>label</code></td>
+<td>Markdown text</td>
+</tr>
+<tr class="even">
+<td><code>color</code>, <code>stroke-width</code>, <code>dash</code></td>
+<td>colour; width in pt; <code>dashed</code> or <code>dotted</code></td>
+</tr>
+<tr class="odd">
+<td><code>head</code>, <code>tail</code></td>
+<td><code>normal</code>, <code>open</code>, <code>circle</code>, <code>dot</code>, <code>cross</code>, <code>diamond</code>, <code>odiamond</code>, <code>tee</code>, <code>none</code></td>
+</tr>
+<tr class="even">
+<td><code>dir</code></td>
+<td><code>both</code>, <code>back</code>, <code>none</code> (Graphviz style)</td>
+</tr>
+<tr class="odd">
+<td><code>from</code>, <code>to</code></td>
+<td>ports: <code>n</code>, <code>s</code>, <code>e</code>, <code>w</code>, <code>ne</code>, <code>nw</code>, <code>se</code>, <code>sw</code></td>
+</tr>
+<tr class="even">
+<td><code>route</code></td>
+<td><code>spline</code>, <code>ortho</code>, <code>straight</code> for this edge</td>
+</tr>
+<tr class="odd">
+<td><code>minlen</code></td>
+<td>minimum number of layers the edge spans</td>
+</tr>
+<tr class="even">
+<td><code>animate</code></td>
+<td><code>true</code>: a moving dash in HTML</td>
+</tr>
+<tr class="odd">
+<td><code>style=invis</code></td>
+<td>used for layout but not drawn</td>
+</tr>
+</tbody>
+</table>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{flow}</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="in">#| echo: fenced</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="in">direction: LR</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="in">a -&gt; b [label="normal"]</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="in">a -&gt; c [head=diamond, tail=dot, label="custom heads"]</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="in">a -&gt; d [color=crimson, stroke-width=2, dash=dotted, label="styled"]</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<style>#flow-3{--flow-node-fill:#eef4ff;--flow-node-stroke:#4a6fa5;--flow-node-text:#1e293b;--flow-edge:#475569;--flow-edge-text:#334155;--flow-label-bg:#ffffff;--flow-group-fill:#f8fafc;--flow-group-stroke:#cbd5e1;--flow-group-text:#475569}body.quarto-dark #flow-3{--flow-node-fill:#1e293b;--flow-node-stroke:#7aa2e3;--flow-node-text:#e2e8f0;--flow-edge:#94a3b8;--flow-edge-text:#cbd5e1;--flow-label-bg:#1b1f24;--flow-group-fill:#161b22;--flow-group-stroke:#334155;--flow-group-text:#94a3b8}</style>
+<div id="flow-3" class="flow-diagram flow-interactive">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 173.39 144.4" width="231.18" height="192.53" role="img" aria-labelledby="flow-3-t flow-3-d" class="flow-svg">
+<title id="flow-3-t">Diagram</title><desc id="flow-3-d">Diagram, left to right, with 4 nodes and 3 connections: a → b (normal); a → c (custom heads); a → d (styled).</desc>
+<g class="flow-edge" data-from="a" data-to="b"><path d="M42 72.2 C82.33 72.2 82.33 19.4 122.67 19.4" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M131.39 19.4 L121.58 23.32 L121.58 15.48 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="a" data-to="c"><path d="M49.85 72.2 C84.08 72.2 84.08 72.2 118.31 72.2" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M131.39 72.2 L124.85 76.56 L118.31 72.2 L124.85 67.84 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path><path d="M49.85 72.2 C49.85 74.37 48.09 76.12 45.92 76.12 C43.76 76.12 42 74.37 42 72.2 C42 70.03 43.76 68.28 45.92 68.28 C48.09 68.28 49.85 70.03 49.85 72.2 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="a" data-to="d"><path d="M42 72.2 C80.89 72.2 80.89 125 119.79 125" style="fill:none;stroke:#be123c;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1 2.5;stroke-linecap:round"></path><path d="M131.39 125 L118.34 130.22 L118.34 119.78 Z" style="fill:#be123c;stroke:#be123c;stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-node" data-id="a"><path d="M6 58.8 L42 58.8 L42 85.6 L6 85.6 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="1.05" y="63.8" width="45.89" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>a</span></div></foreignobject></g>
+<g class="flow-node" data-id="b"><path d="M131.39 6 L167.39 6 L167.39 32.8 L131.39 32.8 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="126.44" y="11" width="45.89" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>b</span></div></foreignobject></g>
+<g class="flow-node" data-id="c"><path d="M131.39 58.8 L167.39 58.8 L167.39 85.6 L131.39 85.6 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="126.74" y="63.8" width="45.3" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>c</span></div></foreignobject></g>
+<g class="flow-node" data-id="d"><path d="M131.39 111.6 L167.39 111.6 L167.39 138.4 L131.39 138.4 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="126.44" y="116.6" width="45.89" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>d</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="a" data-to="b"><path d="M67.02 39.04 L97.65 39.04 C99.3 39.04 100.65 40.38 100.65 42.04 L100.65 49.56 C100.65 51.22 99.3 52.56 97.65 52.56 L67.02 52.56 C65.36 52.56 64.02 51.22 64.02 49.56 L64.02 42.04 C64.02 40.38 65.36 39.04 67.02 39.04 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="48.02" y="38.04" width="68.63" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>normal</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="a" data-to="c"><path d="M53.38 65.44 L114.77 65.44 C116.43 65.44 117.77 66.78 117.77 68.44 L117.77 75.96 C117.77 77.62 116.43 78.96 114.77 78.96 L53.38 78.96 C51.73 78.96 50.38 77.62 50.38 75.96 L50.38 68.44 C50.38 66.78 51.73 65.44 53.38 65.44 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="34.38" y="64.44" width="99.39" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>custom heads</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="a" data-to="d"><path d="M67.43 91.84 L94.35 91.84 C96.01 91.84 97.35 93.18 97.35 94.84 L97.35 102.36 C97.35 104.02 96.01 105.36 94.35 105.36 L67.43 105.36 C65.78 105.36 64.43 104.02 64.43 102.36 L64.43 94.84 C64.43 93.18 65.78 91.84 67.43 91.84 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="48.43" y="90.84" width="64.92" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>styled</span></div></foreignobject></g>
+</svg>
+</div>
+</section>
+<section id="labels" class="level1">
+<h1>Labels</h1>
+<p>Labels are <strong>Markdown</strong>. Bold, italics, <code>code</code>, links and inline math all work. Use <code>&lt;br&gt;</code> for a line break.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{flow}</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="in">#| echo: fenced</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="in">direction: LR</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="in">m[Model&lt;br&gt;$y = X\beta + \varepsilon$] --&gt;|**fit**| r["`coef()` and *CIs*"]</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div>
+<style>#flow-4{--flow-node-fill:#eef4ff;--flow-node-stroke:#4a6fa5;--flow-node-text:#1e293b;--flow-edge:#475569;--flow-edge-text:#334155;--flow-label-bg:#ffffff;--flow-group-fill:#f8fafc;--flow-group-stroke:#cbd5e1;--flow-group-text:#475569}body.quarto-dark #flow-4{--flow-node-fill:#1e293b;--flow-node-stroke:#7aa2e3;--flow-node-text:#e2e8f0;--flow-edge:#94a3b8;--flow-edge-text:#cbd5e1;--flow-label-bg:#1b1f24;--flow-group-fill:#161b22;--flow-group-stroke:#334155;--flow-group-text:#94a3b8}</style>
+<div id="flow-4" class="flow-diagram flow-interactive">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 220.64 51.6" width="294.19" height="68.8" role="img" aria-labelledby="flow-4-t flow-4-d" class="flow-svg">
+<title id="flow-4-t">Diagram</title><desc id="flow-4-d">Diagram, left to right, with 2 nodes and 1 connections: Model y = X\beta + \varepsilon → coef() and CIs (fit).</desc>
+<g class="flow-edge" data-from="m" data-to="r"><path d="M69.01 25.8 C86.65 25.8 86.65 25.8 104.29 25.8" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M113.01 25.8 L103.2 29.72 L103.2 21.88 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-node" data-id="m"><path d="M6 6 L69.01 6 L69.01 45.6 L6 45.6 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="-2" y="11" width="79.01" height="29.6"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Model<br>
+<span class="math inline"><em>y</em> = <em>X</em><em>β</em> + <em>ε</em></span></span></div></foreignobject></g>
+<g class="flow-node" data-id="r"><path d="M113.01 12.4 L214.64 12.4 L214.64 39.2 L113.01 39.2 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="105.01" y="17.4" width="117.63" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span><code>coef()</code> and <em>CIs</em></span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="m" data-to="r"><path d="M81.64 19.04 L91.66 19.04 C93.31 19.04 94.66 20.38 94.66 22.04 L94.66 29.56 C94.66 31.22 93.31 32.56 91.66 32.56 L81.64 32.56 C79.98 32.56 78.64 31.22 78.64 29.56 L78.64 22.04 C78.64 20.38 79.98 19.04 81.64 19.04 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="62.64" y="18.04" width="48.02" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span><strong>fit</strong></span></div></foreignobject></g>
+</svg>
+</div>
+<span style="display:none"><span class="math inline">\(\)</span></span>
+</div>
+<p>Math is typeset by LaTeX, by Typst (which converts the TeX), or by MathJax in HTML.</p>
+</section>
+<section id="groups" class="level1">
+<h1>Groups</h1>
+<p><code>group id "Label" { … }</code> draws a box around its members. Groups can be nested and take <code>fill</code>, <code>stroke</code>, <code>text</code>, <code>dash</code> and <code>stroke-width</code>. Mermaid’s <code>subgraph … end</code> and Graphviz’s <code>subgraph cluster_x { label="…" }</code> also work.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{flow}</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="in">#| echo: fenced</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="in">direction: LR</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="in">group app "Application" [fill=#f0f9ff, stroke=#7dd3fc] {</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="in">  group api "API" { gw[Gateway]; auth[Auth] }</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="in">  group store "Storage" { db[(Postgres)]; cache[(Redis)] }</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="in">user((User)) -&gt; gw</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="in">gw -&gt; auth</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="in">gw -&gt; db</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="in">gw -&gt; cache</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<style>#flow-5{--flow-node-fill:#eef4ff;--flow-node-stroke:#4a6fa5;--flow-node-text:#1e293b;--flow-edge:#475569;--flow-edge-text:#334155;--flow-label-bg:#ffffff;--flow-group-fill:#f8fafc;--flow-group-stroke:#cbd5e1;--flow-group-text:#475569}body.quarto-dark #flow-5{--flow-node-fill:#1e293b;--flow-node-stroke:#7aa2e3;--flow-node-text:#e2e8f0;--flow-edge:#94a3b8;--flow-edge-text:#cbd5e1;--flow-label-bg:#1b1f24;--flow-group-fill:#161b22;--flow-group-stroke:#334155;--flow-group-text:#94a3b8}</style>
+<div id="flow-5" class="flow-diagram flow-interactive">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 292.75 342.1" width="390.33" height="456.14" role="img" aria-labelledby="flow-5-t flow-5-d" class="flow-svg">
+<title id="flow-5-t">Diagram</title><desc id="flow-5-d">Diagram, left to right, with 5 nodes and 4 connections: User → Gateway; Gateway → Auth; Gateway → Postgres; Gateway → Redis.</desc>
+<g class="flow-group" data-id="app"><path d="M74.87 6 L278.75 6 C283.17 6 286.75 9.58 286.75 14 L286.75 328.1 C286.75 332.52 283.17 336.1 278.75 336.1 L74.87 336.1 C70.46 336.1 66.87 332.52 66.87 328.1 L66.87 14 C66.87 9.58 70.46 6 74.87 6 Z" style="fill:#f0f9ff;stroke:#7dd3fc;stroke-width:1;stroke-linejoin:round"></path></g>
+<g class="flow-group" data-id="api"><path d="M86.07 34.72 L257.83 34.72 C262.24 34.72 265.83 38.3 265.83 42.72 L265.83 183.29 C265.83 187.71 262.24 191.29 257.83 191.29 L86.07 191.29 C81.66 191.29 78.07 187.71 78.07 183.29 L78.07 42.72 C78.07 38.3 81.66 34.72 86.07 34.72 Z" style="fill:var(--flow-group-fill);stroke:var(--flow-group-stroke);stroke-width:1;stroke-linejoin:round"></path></g>
+<g class="flow-group" data-id="store"><path d="M195.9 186.77 L267.55 186.77 C271.97 186.77 275.55 190.35 275.55 194.77 L275.55 316.9 C275.55 321.32 271.97 324.9 267.55 324.9 L195.9 324.9 C191.48 324.9 187.9 321.32 187.9 316.9 L187.9 194.77 C187.9 190.35 191.48 186.77 195.9 186.77 Z" style="fill:var(--flow-group-fill);stroke:var(--flow-group-stroke);stroke-width:1;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="user" data-to="gw"><path d="M45.27 166.69 C62.91 166.69 62.91 166.69 80.55 166.69" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M89.27 166.69 L79.46 170.61 L79.46 162.76 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="gw" data-to="auth"><path d="M155.1 166.69 C177.6 166.69 177.6 76.84 200.1 76.84" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M208.82 76.84 L199.01 80.76 L199.01 72.92 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="gw" data-to="db"><path d="M155.1 166.69 C172.74 166.69 172.74 234.11 190.38 234.11" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M199.1 234.11 L189.29 238.03 L189.29 230.18 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="gw" data-to="cache"><path d="M155.1 166.69 C176.28 166.69 176.28 296.22 197.46 296.22" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M206.18 296.22 L196.37 300.14 L196.37 292.29 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-group-label" data-id="app"><path d="M74.87 8 L121.53 8 C123.19 8 124.53 9.34 124.53 11 L124.53 20.52 C124.53 22.18 123.19 23.52 121.53 23.52 L74.87 23.52 C73.22 23.52 71.87 22.18 71.87 20.52 L71.87 11 C71.87 9.34 73.22 8 74.87 8 Z" style="fill:#f0f9ff"></path><foreignobject x="74.87" y="8" width="86.66" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:flex-start;font-size:9px;color:var(--flow-group-text)"><span>Application</span></div></foreignobject></g>
+<g class="flow-group-label" data-id="api"><path d="M86.07 36.72 L101.45 36.72 C103.11 36.72 104.45 38.06 104.45 39.72 L104.45 49.24 C104.45 50.9 103.11 52.24 101.45 52.24 L86.07 52.24 C84.42 52.24 83.07 50.9 83.07 49.24 L83.07 39.72 C83.07 38.06 84.42 36.72 86.07 36.72 Z" style="fill:var(--flow-group-fill)"></path><foreignobject x="86.07" y="36.72" width="55.38" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:flex-start;font-size:9px;color:var(--flow-group-text)"><span>API</span></div></foreignobject></g>
+<g class="flow-group-label" data-id="store"><path d="M195.9 188.77 L228.79 188.77 C230.44 188.77 231.79 190.11 231.79 191.77 L231.79 201.29 C231.79 202.95 230.44 204.29 228.79 204.29 L195.9 204.29 C194.25 204.29 192.9 202.95 192.9 201.29 L192.9 191.77 C192.9 190.11 194.25 188.77 195.9 188.77 Z" style="fill:var(--flow-group-fill)"></path><foreignobject x="195.9" y="188.77" width="72.88" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:flex-start;font-size:9px;color:var(--flow-group-text)"><span>Storage</span></div></foreignobject></g>
+<g class="flow-node" data-id="gw"><path d="M89.27 153.29 L155.1 153.29 L155.1 180.09 L89.27 180.09 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="81.27" y="158.29" width="81.83" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Gateway</span></div></foreignobject></g>
+<g class="flow-node" data-id="auth"><path d="M208.82 63.44 L254.63 63.44 L254.63 90.24 L208.82 90.24 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="200.82" y="68.44" width="61.8" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Auth</span></div></foreignobject></g>
+<g class="flow-node" data-id="db"><path d="M199.1 220.71 L199.1 247.51 C199.1 250.39 213.71 252.73 231.72 252.73 C249.74 252.73 264.35 250.39 264.35 247.51 L264.35 220.71 C264.35 217.83 249.74 215.49 231.72 215.49 C213.71 215.49 199.1 217.83 199.1 220.71 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><path d="M199.1 220.71 C199.1 223.59 213.71 225.93 231.72 225.93 C249.74 225.93 264.35 223.59 264.35 220.71" style="fill:none;stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="191.1" y="228.71" width="81.24" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Postgres</span></div></foreignobject></g>
+<g class="flow-node" data-id="cache"><path d="M206.18 282.82 L206.18 309.62 C206.18 311.87 217.61 313.7 231.72 313.7 C245.83 313.7 257.27 311.87 257.27 309.62 L257.27 282.82 C257.27 280.56 245.83 278.73 231.72 278.73 C217.61 278.73 206.18 280.56 206.18 282.82 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><path d="M206.18 282.82 C206.18 285.07 217.61 286.9 231.72 286.9 C245.83 286.9 257.27 285.07 257.27 282.82" style="fill:none;stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="198.18" y="290.82" width="67.09" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Redis</span></div></foreignobject></g>
+<g class="flow-node" data-id="user"><path d="M45.27 166.69 C45.27 177.53 36.48 186.33 25.64 186.33 C14.79 186.33 6 177.53 6 166.69 C6 155.84 14.79 147.05 25.64 147.05 C36.48 147.05 45.27 155.84 45.27 166.69 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="-5.26" y="158.29" width="61.79" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>User</span></div></foreignobject></g>
+</svg>
+</div>
+</section>
+<section id="styles-and-defaults" class="level1">
+<h1>Styles and defaults</h1>
+<p>Define a look once and reuse it, much like a JointJS shape definition:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{flow}</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="in">#| echo: fenced</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="in">style decision [shape=diamond, fill=#fff7ed, stroke=#ea580c, text=#7c2d12]</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="in">style terminal [shape=stadium, fill=#1e293b, stroke=#1e293b, text=#ffffff]</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="in">node [shape=rounded]</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="in">start[Start]:::terminal --&gt; load[Load data] --&gt; ok{Complete?}:::decision</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="in">ok --&gt;|yes| analyse[Analyse] --&gt; done[Done]:::terminal</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="in">ok --&gt;|no| impute[Impute] --&gt; analyse</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<style>#flow-6{--flow-node-fill:#eef4ff;--flow-node-stroke:#4a6fa5;--flow-node-text:#1e293b;--flow-edge:#475569;--flow-edge-text:#334155;--flow-label-bg:#ffffff;--flow-group-fill:#f8fafc;--flow-group-stroke:#cbd5e1;--flow-group-text:#475569}body.quarto-dark #flow-6{--flow-node-fill:#1e293b;--flow-node-stroke:#7aa2e3;--flow-node-text:#e2e8f0;--flow-edge:#94a3b8;--flow-edge-text:#cbd5e1;--flow-label-bg:#1b1f24;--flow-group-fill:#161b22;--flow-group-stroke:#334155;--flow-group-text:#94a3b8}</style>
+<div id="flow-6" class="flow-diagram flow-interactive">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 129.23 404.32" width="172.31" height="539.09" role="img" aria-labelledby="flow-6-t flow-6-d" class="flow-svg">
+<title id="flow-6-t">Diagram</title><desc id="flow-6-d">Diagram, top to bottom, with 6 nodes and 6 connections: Start → Load data; Load data → Complete?; Complete? → Analyse (yes); Analyse → Done; Complete? → Impute (no); Impute → Analyse.</desc>
+<g class="flow-edge" data-from="start" data-to="load"><path d="M51.5 32.8 C51.5 50.44 52.67 50.44 52.67 68.08" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M52.67 76.8 L48.74 66.99 L56.59 66.99 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="load" data-to="ok"><path d="M52.67 103.6 C52.67 121.24 57.64 121.24 57.64 138.88" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M57.64 147.6 L53.71 137.79 L61.56 137.79 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="ok" data-to="analyse"><path d="M57.64 185.92 C57.64 214.62 48.23 214.62 48.23 243.32 C48.23 267.66 62.26 267.66 62.26 292" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M62.26 300.72 L58.33 290.91 L66.18 290.91 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="analyse" data-to="done"><path d="M62.26 327.52 C62.26 345.16 62.26 345.16 62.26 362.8" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M62.26 371.52 L58.33 361.71 L66.18 361.71 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="ok" data-to="impute"><path d="M57.64 185.92 C57.64 203.56 95.03 203.56 95.03 221.2" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M95.03 229.92 L91.11 220.11 L98.96 220.11 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="impute" data-to="analyse"><path d="M95.03 256.72 C95.03 274.36 62.26 274.36 62.26 292" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M62.26 300.72 L58.33 290.91 L66.18 290.91 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-node" data-id="start"><path d="M28.59 6 L74.4 6 L74.4 32.8 L28.59 32.8 Z" style="fill:#1e293b;stroke:#1e293b;stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="20.59" y="11" width="61.8" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:#ffffff"><span>Start</span></div></foreignobject></g>
+<g class="flow-node" data-id="load"><path d="M17.09 76.8 L88.24 76.8 L88.24 103.6 L17.09 103.6 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="9.09" y="81.8" width="87.15" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Load data</span></div></foreignobject></g>
+<g class="flow-node" data-id="ok"><path d="M57.64 147.6 L109.28 166.76 L57.64 185.92 L6 166.76 Z" style="fill:#fff7ed;stroke:#ea580c;stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="12.01" y="158.36" width="91.25" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:#7c2d12"><span>Complete?</span></div></foreignobject></g>
+<g class="flow-node" data-id="analyse"><path d="M31.41 300.72 L93.11 300.72 L93.11 327.52 L31.41 327.52 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="23.41" y="305.72" width="77.7" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Analyse</span></div></foreignobject></g>
+<g class="flow-node" data-id="done"><path d="M37.59 371.52 L86.92 371.52 L86.92 398.32 L37.59 398.32 Z" style="fill:#1e293b;stroke:#1e293b;stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="29.59" y="376.52" width="65.33" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:#ffffff"><span>Done</span></div></foreignobject></g>
+<g class="flow-node" data-id="impute"><path d="M66.83 229.92 L123.23 229.92 L123.23 256.72 L66.83 256.72 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="58.83" y="234.92" width="72.4" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Impute</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="ok" data-to="analyse"><path d="M39.88 233.02 L56.73 233.02 C58.38 233.02 59.73 234.37 59.73 236.02 L59.73 243.54 C59.73 245.2 58.38 246.54 56.73 246.54 L39.88 246.54 C38.22 246.54 36.88 245.2 36.88 243.54 L36.88 236.02 C36.88 234.37 38.22 233.02 39.88 233.02 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="20.88" y="232.02" width="54.84" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>yes</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="ok" data-to="impute"><path d="M70.03 196.8 L82.64 196.8 C84.3 196.8 85.64 198.14 85.64 199.8 L85.64 207.32 C85.64 208.98 84.3 210.32 82.64 210.32 L70.03 210.32 C68.37 210.32 67.03 208.98 67.03 207.32 L67.03 199.8 C67.03 198.14 68.37 196.8 70.03 196.8 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="51.03" y="195.8" width="50.61" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>no</span></div></foreignobject></g>
+</svg>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Statement</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>style name [attrs]</code></td>
+<td>defines a named style</td>
+</tr>
+<tr class="even">
+<td><code>node [style=name]</code>, <code>a:::name</code>, <code>class a,b name</code></td>
+<td>applies it</td>
+</tr>
+<tr class="odd">
+<td><code>classDef name fill:#…,stroke:#…</code></td>
+<td>defines a style, Mermaid syntax</td>
+</tr>
+<tr class="even">
+<td><code>style a fill:#…</code></td>
+<td>styles a single node, Mermaid syntax</td>
+</tr>
+<tr class="odd">
+<td><code>node [attrs]</code>, <code>edge [attrs]</code></td>
+<td>defaults for later nodes and edges</td>
+</tr>
+</tbody>
+</table>
+<p>Node attributes: <code>label</code>, <code>shape</code>, <code>fill</code>, <code>stroke</code>, <code>text</code> (or <code>color</code>), <code>stroke-width</code>, <code>dash</code>, <code>width</code>, <code>height</code>, <code>bold</code>, <code>link</code>, <code>tooltip</code>, <code>style</code>.</p>
+</section>
+<section id="layout" class="level1">
+<h1>Layout</h1>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>direction</code></td>
+<td><code>TB</code> (or <code>TD</code>), <code>LR</code>, <code>BT</code>, <code>RL</code></td>
+<td><code>TB</code></td>
+</tr>
+<tr class="even">
+<td><code>routing</code></td>
+<td><code>spline</code>, <code>ortho</code>, <code>straight</code></td>
+<td><code>spline</code></td>
+</tr>
+<tr class="odd">
+<td><code>ranksep</code></td>
+<td>space between layers (pt)</td>
+<td><code>44</code></td>
+</tr>
+<tr class="even">
+<td><code>nodesep</code></td>
+<td>space between nodes in a layer (pt)</td>
+<td><code>26</code></td>
+</tr>
+<tr class="odd">
+<td><code>group-padding</code></td>
+<td>padding inside groups (pt)</td>
+<td><code>14</code></td>
+</tr>
+<tr class="even">
+<td><code>font-size</code></td>
+<td>label size (pt)</td>
+<td><code>10</code></td>
+</tr>
+</tbody>
+</table>
+<p>Set them as lines in the diagram (<code>direction: LR</code>), as <code>#|</code> options, as attributes on <code>{.flow}</code>, or for the whole document under <code>flow:</code> in the YAML header.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{flow}</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="in">#| echo: fenced</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="in">direction: LR</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="in">routing: ortho</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="in">req[Request] -&gt; lb{Load&lt;br&gt;balancer}</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="in">lb -&gt; a[Server A] &amp; b[Server B] &amp; c[Server C]</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="in">a &amp; b &amp; c -&gt; db[(Database)]</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<style>#flow-7{--flow-node-fill:#eef4ff;--flow-node-stroke:#4a6fa5;--flow-node-text:#1e293b;--flow-edge:#475569;--flow-edge-text:#334155;--flow-label-bg:#ffffff;--flow-group-fill:#f8fafc;--flow-group-stroke:#cbd5e1;--flow-group-text:#475569}body.quarto-dark #flow-7{--flow-node-fill:#1e293b;--flow-node-stroke:#7aa2e3;--flow-node-text:#e2e8f0;--flow-edge:#94a3b8;--flow-edge-text:#cbd5e1;--flow-label-bg:#1b1f24;--flow-group-fill:#161b22;--flow-group-stroke:#334155;--flow-group-text:#94a3b8}</style>
+<div id="flow-7" class="flow-diagram flow-interactive">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 428 144.4" width="570.66" height="192.53" role="img" aria-labelledby="flow-7-t flow-7-d" class="flow-svg">
+<title id="flow-7-t">Diagram</title><desc id="flow-7-d">Diagram, left to right, with 6 nodes and 7 connections: Request → Load balancer; Load balancer → Server A; Load balancer → Server B; Load balancer → Server C; Server A → Database; Server B → Database; Server C → Database.</desc>
+<g class="flow-edge" data-from="req" data-to="lb"><path d="M69.47 72.2 L104.75 72.2" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M113.47 72.2 L103.66 76.12 L103.66 68.28 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="lb" data-to="a"><path d="M199.98 72.2 L215.12 72.2 C218.97 72.2 222.12 69.05 222.12 65.2 L222.12 26.11 C222.12 22.42 225.14 19.4 228.84 19.4 L235.55 19.4" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M244.27 19.4 L234.46 23.32 L234.46 15.48 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="lb" data-to="b"><path d="M199.98 72.2 L235.55 72.2" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M244.27 72.2 L234.46 76.12 L234.46 68.28 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="lb" data-to="c"><path d="M199.98 72.2 L214.98 72.2 C218.83 72.2 221.98 75.35 221.98 79.2 L221.98 118.36 C221.98 122.01 224.96 125 228.62 125 L235.26 125" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M243.98 125 L234.17 128.92 L234.17 121.08 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="a" data-to="db"><path d="M308.34 19.4 L323.48 19.4 C327.33 19.4 330.48 22.55 330.48 26.4 L330.48 65.49 C330.48 69.18 333.5 72.2 337.19 72.2 L343.91 72.2" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M352.63 72.2 L342.82 76.12 L342.82 68.28 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="b" data-to="db"><path d="M308.34 72.2 L343.91 72.2" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M352.63 72.2 L342.82 76.12 L342.82 68.28 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="c" data-to="db"><path d="M308.63 125 L323.63 125 C327.48 125 330.63 121.85 330.63 118 L330.63 78.84 C330.63 75.19 333.62 72.2 337.27 72.2 L343.91 72.2" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M352.63 72.2 L342.82 76.12 L342.82 68.28 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-node" data-id="req"><path d="M6 58.8 L69.47 58.8 L69.47 85.6 L6 85.6 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="-2" y="63.8" width="79.47" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Request</span></div></foreignobject></g>
+<g class="flow-node" data-id="lb"><path d="M156.73 40.88 L199.98 72.2 L156.73 103.52 L113.47 72.2 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="116.69" y="57.4" width="80.07" height="29.6"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Load<br>
+balancer</span></div></foreignobject></g>
+<g class="flow-node" data-id="a"><path d="M244.27 6 L308.34 6 L308.34 32.8 L244.27 32.8 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="236.27" y="11" width="80.07" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Server A</span></div></foreignobject></g>
+<g class="flow-node" data-id="b"><path d="M244.27 58.8 L308.34 58.8 L308.34 85.6 L244.27 85.6 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="236.27" y="63.8" width="80.07" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Server B</span></div></foreignobject></g>
+<g class="flow-node" data-id="c"><path d="M243.98 111.6 L308.63 111.6 L308.63 138.4 L243.98 138.4 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="235.98" y="116.6" width="80.65" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Server C</span></div></foreignobject></g>
+<g class="flow-node" data-id="db"><path d="M352.63 58.8 L352.63 85.6 C352.63 88.66 368.16 91.15 387.31 91.15 C406.47 91.15 422 88.66 422 85.6 L422 58.8 C422 55.74 406.47 53.25 387.31 53.25 C368.16 53.25 352.63 55.74 352.63 58.8 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><path d="M352.63 58.8 C352.63 61.86 368.16 64.35 387.31 64.35 C406.47 64.35 422 61.86 422 58.8" style="fill:none;stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="344.63" y="66.8" width="85.37" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Database</span></div></foreignobject></g>
+</svg>
+</div>
+<p><strong>Ports</strong> (Graphviz style) fix where an edge leaves or enters a node: <code>a:e -&gt; b:e</code>, or <code>[from=s, to=n]</code>. <strong>Cycles</strong> and <strong>self-loops</strong> (<code>a -&gt; a</code>) are laid out automatically.</p>
+</section>
+<section id="themes-and-colours" class="level1">
+<h1>Themes and colours</h1>
+<p><code>theme:</code> sets the palette: <code>default</code>, <code>neutral</code>, <code>forest</code>, <code>sunset</code>, <code>mono</code> or <code>brand</code>. The <code>brand</code> theme builds its palette from your <a href="https://quarto.org/docs/authoring/brand.html"><code>_brand.yml</code></a>.</p>
+<p>Colours can be written as <code>#rgb</code>, <code>#rrggbb</code>, <code>rgb(r, g, b)</code>, a name (<code>crimson</code>, <code>teal</code>, <code>lightblue</code>, …) or a brand colour (<code>brand.primary</code>, <code>brand.secondary</code>, …). In HTML the theme colours are CSS variables, so diagrams follow Quarto’s light/dark toggle. You can override single palette colours for a whole document:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">flow</span><span class="kw">:</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">theme</span><span class="kw">:</span><span class="at"> neutral</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">colors</span><span class="kw">:</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">node-fill</span><span class="kw">:</span><span class="at"> </span><span class="st">"#fefce8"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">edge</span><span class="kw">:</span><span class="at"> </span><span class="st">"#334155"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The palette entries are <code>node-fill</code>, <code>node-stroke</code>, <code>node-text</code>, <code>edge</code>, <code>edge-text</code>, <code>label-bg</code>, <code>group-fill</code>, <code>group-stroke</code> and <code>group-text</code>. The <a href="./examples.html#themes-and-_brand.yml">theme comparison</a> shows each palette.</p>
+</section>
+<section id="figures-and-cross-references" class="level1">
+<h1>Figures and cross-references</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cell option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>label: fig-…</code></td>
+<td>makes the diagram a numbered figure you can cite with <code>@fig-…</code></td>
+</tr>
+<tr class="even">
+<td><code>fig-cap</code></td>
+<td>caption (Markdown)</td>
+</tr>
+<tr class="odd">
+<td><code>fig-alt</code></td>
+<td>alternative text. Without it, <code>flow</code> writes a description of the nodes and connections.</td>
+</tr>
+<tr class="even">
+<td><code>echo: true</code> / <code>echo: fenced</code></td>
+<td>also show the diagram source, without or with the fences</td>
+</tr>
+<tr class="odd">
+<td><code>file: path.flow</code></td>
+<td>read the diagram from a file</td>
+</tr>
+<tr class="even">
+<td><code>flow-export: path.svg</code></td>
+<td>also save a standalone SVG, e.g.&nbsp;for a README</td>
+</tr>
+</tbody>
+</table>
+<p>Diagrams also work as sub-figures inside a <code>::: {#fig-x layout-ncol=2}</code> block.</p>
+</section>
+<section id="r-and-python" class="level1">
+<h1>R and Python</h1>
+<p><code>flow</code> runs <strong>after</strong> your code has executed, so diagrams can sit next to R and Python chunks, and code can <em>write</em> diagrams. Print a plain <code>```flow</code> block from a chunk with <code>output: asis</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>edges <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">from =</span> <span class="fu">c</span>(<span class="st">"Ingest"</span>, <span class="st">"Clean"</span>, <span class="st">"Clean"</span>),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">to   =</span> <span class="fu">c</span>(<span class="st">"Clean"</span>, <span class="st">"Model"</span>, <span class="st">"Archive"</span>))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"```flow"</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"#| label: fig-pipeline"</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"#| fig-cap: </span><span class="sc">\"</span><span class="st">Generated from a data frame.</span><span class="sc">\"</span><span class="st">"</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"direction: LR"</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sprintf</span>(<span class="st">"%s -&gt; %s"</span>, edges<span class="sc">$</span>from, edges<span class="sc">$</span>to),</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"```"</span>, <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>deps <span class="op">=</span> {<span class="st">"gateway"</span>: [<span class="st">"auth"</span>, <span class="st">"orders"</span>], <span class="st">"orders"</span>: [<span class="st">"db"</span>]}</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>.join([<span class="st">"```flow"</span>, <span class="st">"direction: LR"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>                 <span class="op">*</span>[<span class="ss">f"</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss"> -&gt; </span><span class="sc">{</span>b<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> a, bs <span class="kw">in</span> deps.items() <span class="cf">for</span> b <span class="kw">in</span> bs],</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"```"</span>]))</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Both are rendered on the <a href="./examples.html#working-alongside-r-and-python">Examples</a> page.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About <code>{flow}</code> cells under knitr
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>knitr doesn’t know a <code>flow</code> language, so it prints a harmless <em>“Unknown language engine ‘flow’”</em> warning for each <code>{flow}</code> cell. It also strips the cell’s options, and with <code>echo: false</code> it drops the cell altogether. <code>flow</code> re-reads your source <code>.qmd</code> and restores every cell with its options. To avoid the warning, use plain <code>```flow</code> fences. To show a <code>{flow}</code> cell literally inside a code block, write <code>{flow}</code>, just as with <code>{r}</code>.</p>
+</div>
+</div>
+</section>
+<section id="mermaid-and-graphviz-input" class="level1">
+<h1>Mermaid and Graphviz input</h1>
+<p>Most Mermaid <strong>flowcharts</strong> can be pasted in unchanged. This covers <code>flowchart LR</code>, bracket shapes, <code>--&gt;|text|</code>, <code>-- text --&gt;</code>, <code>&amp;</code>, <code>subgraph … end</code>, <code>classDef</code>, <code>class</code>, <code>:::</code>, <code>style</code> and <code>click</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{flow}</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="in">#| echo: fenced</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="in">flowchart LR</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="in">  A[Christmas] --&gt;|Get money| B(Go shopping)</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="in">  B --&gt; C{Let me think}</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="in">  C --&gt;|One| D[Laptop]</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="in">  C --&gt;|Two| E[iPhone]</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="in">  C --&gt;|Three| F[Car]</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<style>#flow-8{--flow-node-fill:#eef4ff;--flow-node-stroke:#4a6fa5;--flow-node-text:#1e293b;--flow-edge:#475569;--flow-edge-text:#334155;--flow-label-bg:#ffffff;--flow-group-fill:#f8fafc;--flow-group-stroke:#cbd5e1;--flow-group-text:#475569}body.quarto-dark #flow-8{--flow-node-fill:#1e293b;--flow-node-stroke:#7aa2e3;--flow-node-text:#e2e8f0;--flow-edge:#94a3b8;--flow-edge-text:#cbd5e1;--flow-label-bg:#1b1f24;--flow-group-fill:#161b22;--flow-group-stroke:#334155;--flow-group-text:#94a3b8}</style>
+<div id="flow-8" class="flow-diagram flow-interactive">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 567.2 144.4" width="756.27" height="192.53" role="img" aria-labelledby="flow-8-t flow-8-d" class="flow-svg">
+<title id="flow-8-t">Diagram</title><desc id="flow-8-d">Diagram, left to right, with 6 nodes and 5 connections: Christmas → Go shopping (Get money); Go shopping → Let me think; Let me think → Laptop (One); Let me think → iPhone (Two); Let me think → Car (Three).</desc>
+<g class="flow-edge" data-from="A" data-to="B"><path d="M77.12 72.2 C111.09 72.2 111.09 72.2 145.06 72.2" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M153.78 72.2 L143.97 76.12 L143.97 68.28 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="B" data-to="C"><path d="M237.88 72.2 C271.85 72.2 271.85 72.2 305.82 72.2" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M314.54 72.2 L304.73 76.12 L304.73 68.28 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="C" data-to="D"><path d="M427.55 72.2 C461.66 72.2 461.66 19.4 495.78 19.4" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M504.5 19.4 L494.69 23.32 L494.69 15.48 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="C" data-to="E"><path d="M427.55 72.2 C461.52 72.2 461.52 72.2 495.49 72.2" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M504.21 72.2 L494.4 76.12 L494.4 68.28 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-edge" data-from="C" data-to="F"><path d="M427.55 72.2 C465.64 72.2 465.64 125 503.74 125" style="fill:none;stroke:var(--flow-edge);stroke-width:1.2;stroke-linejoin:round"></path><path d="M512.46 125 L502.65 128.92 L502.65 121.08 Z" style="fill:var(--flow-edge);stroke:var(--flow-edge);stroke-width:0.8;stroke-linejoin:round"></path></g>
+<g class="flow-node" data-id="A"><path d="M6 58.8 L77.12 58.8 L77.12 85.6 L6 85.6 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="-2" y="63.8" width="87.12" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Christmas</span></div></foreignobject></g>
+<g class="flow-node" data-id="B"><path d="M159.78 58.8 L231.88 58.8 C235.19 58.8 237.88 61.49 237.88 64.8 L237.88 79.6 C237.88 82.91 235.19 85.6 231.88 85.6 L159.78 85.6 C156.46 85.6 153.78 82.91 153.78 79.6 L153.78 64.8 C153.78 61.49 156.46 58.8 159.78 58.8 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="145.78" y="63.8" width="100.1" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Go shopping</span></div></foreignobject></g>
+<g class="flow-node" data-id="C"><path d="M371.04 53.04 L427.55 72.2 L371.04 91.36 L314.54 72.2 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="322.17" y="63.8" width="97.74" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Let me think</span></div></foreignobject></g>
+<g class="flow-node" data-id="D"><path d="M504.5 6 L560.91 6 L560.91 32.8 L504.5 32.8 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="496.5" y="11" width="72.41" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Laptop</span></div></foreignobject></g>
+<g class="flow-node" data-id="E"><path d="M504.21 58.8 L561.2 58.8 L561.2 85.6 L504.21 85.6 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="496.21" y="63.8" width="73" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>iPhone</span></div></foreignobject></g>
+<g class="flow-node" data-id="F"><path d="M512.46 111.6 L552.95 111.6 L552.95 138.4 L512.46 138.4 Z" style="fill:var(--flow-node-fill);stroke:var(--flow-node-stroke);stroke-width:1.2;stroke-linejoin:round"></path><foreignobject x="504.46" y="116.6" width="56.49" height="16.8"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:10px;color:var(--flow-node-text)"><span>Car</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="A" data-to="B"><path d="M86.76 65.44 L135.42 65.44 C137.07 65.44 138.42 66.78 138.42 68.44 L138.42 75.96 C138.42 77.62 137.07 78.96 135.42 78.96 L86.76 78.96 C85.1 78.96 83.76 77.62 83.76 75.96 L83.76 68.44 C83.76 66.78 85.1 65.44 86.76 65.44 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="67.76" y="64.44" width="86.66" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>Get money</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="C" data-to="D"><path d="M451.65 39.04 L471.68 39.04 C473.33 39.04 474.68 40.38 474.68 42.04 L474.68 49.56 C474.68 51.22 473.33 52.56 471.68 52.56 L451.65 52.56 C449.99 52.56 448.65 51.22 448.65 49.56 L448.65 42.04 C448.65 40.38 449.99 39.04 451.65 39.04 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="432.65" y="38.04" width="58.03" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>One</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="C" data-to="E"><path d="M451.51 65.44 L471.53 65.44 C473.18 65.44 474.53 66.78 474.53 68.44 L474.53 75.96 C474.53 77.62 473.18 78.96 471.53 78.96 L451.51 78.96 C449.85 78.96 448.51 77.62 448.51 75.96 L448.51 68.44 C448.51 66.78 449.85 65.44 451.51 65.44 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="432.51" y="64.44" width="58.02" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>Two</span></div></foreignobject></g>
+<g class="flow-edge flow-edge-label" data-from="C" data-to="F"><path d="M452.45 91.84 L478.84 91.84 C480.5 91.84 481.84 93.18 481.84 94.84 L481.84 102.36 C481.84 104.02 480.5 105.36 478.84 105.36 L452.45 105.36 C450.79 105.36 449.45 104.02 449.45 102.36 L449.45 94.84 C449.45 93.18 450.79 91.84 452.45 91.84 Z" style="fill:var(--flow-label-bg)"></path><foreignobject x="433.45" y="90.84" width="64.39" height="15.52"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:center;font-size:9px;color:var(--flow-edge-text)"><span>Three</span></div></foreignobject></g>
+</svg>
+</div>
+<p>From <strong>Graphviz</strong> it reads <code>digraph { … }</code>, <code>rankdir</code>, <code>node [...]</code> and <code>edge [...]</code> defaults, <code>subgraph cluster_* { label="…" }</code>, <code>[label=…, shape=…, color=…, style=dashed]</code> and <code>a:port</code> syntax. There is an example on the <a href="./examples.html#graphviz-compatibility">Examples</a> page.</p>
+<p>Not supported: other Mermaid diagram types (sequence, gantt, …), and Graphviz’s HTML labels, <code>rank=same</code>, records and non-layered layout engines.</p>
+</section>
+<section id="output-formats" class="level1">
+<h1>Output formats</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Format</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pdf</code> (LaTeX)</td>
+<td>a <code>tikzpicture</code> with no TikZ libraries; scaled down to <code>\linewidth</code> if wider</td>
+</tr>
+<tr class="even">
+<td><code>typst</code></td>
+<td>built-in <code>curve</code> / <code>place</code> / <code>box</code> calls; no <code>@preview</code> packages, so it works offline</td>
+</tr>
+<tr class="odd">
+<td><code>html</code>, <code>revealjs</code>, websites</td>
+<td>inline SVG with hover highlighting, links, tooltips, animation and dark mode</td>
+</tr>
+<tr class="even">
+<td>everything else (<code>docx</code>, <code>gfm</code>, …)</td>
+<td>a standalone SVG image</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="limitations" class="level1">
+<h1>Limitations</h1>
+<ul>
+<li><strong>Text width:</strong> label widths are estimated from font metrics, so an unusual font can make a box slightly tight or roomy. Set <code>width=</code> on a node if needed.</li>
+<li><strong>Layout:</strong> the layered layout is a simplified Graphviz <code>dot</code>. It works well for flowcharts and pipelines, but very dense graphs may have edges passing close to unrelated nodes.</li>
+<li><strong>Word:</strong> the SVG is embedded. Install <code>rsvg-convert</code> if you also want PNG copies for older versions of Word.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Diagrams on this site are drawn by the <code>flow</code> filter itself.</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/janithwanni/quarto-one-chart/blob/main/guide.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/janithwanni/quarto-one-chart/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".flow-interactive svg").forEach(function (svg) {
+    var edges = svg.querySelectorAll(".flow-edge");
+    svg.querySelectorAll(".flow-node").forEach(function (node) {
+      var id = node.getAttribute("data-id");
+      node.addEventListener("mouseenter", function () {
+        svg.classList.add("flow-focus");
+        node.classList.add("flow-on");
+        edges.forEach(function (e) {
+          var f = e.getAttribute("data-from"), t = e.getAttribute("data-to");
+          if (f === id || t === id) {
+            e.classList.add("flow-on");
+            var other = f === id ? t : f;
+            svg.querySelectorAll(".flow-node").forEach(function (n) {
+              if (n.getAttribute("data-id") === other) n.classList.add("flow-on");
+            });
+          }
+        });
+      });
+      node.addEventListener("mouseleave", function () {
+        svg.classList.remove("flow-focus");
+        svg.querySelectorAll(".flow-on").forEach(function (x) { x.classList.remove("flow-on"); });
+      });
+    });
+  });
+});
+</script>
+
+
+
+
+</body></html>

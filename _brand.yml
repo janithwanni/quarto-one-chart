@@ -1,0 +1,6 @@
+color:
+  palette:
+    violet: "#6d28d9"
+    sky: "#0284c7"
+  primary: violet
+  secondary: sky

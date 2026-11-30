@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - .nojekyll
+  render:
+    - index.qmd
+    - guide.qmd
+    - examples.qmd
+
+website:
+  title: "flow"
+  description: "Native flowcharts and diagrams for every Quarto format."
+  repo-url: https://github.com/janithwanni/quarto-one-chart
+  repo-actions: [source, issue]
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: guide.qmd
+        text: Guide
+      - href: examples.qmd
+        text: Examples
+    right:
+      - icon: github
+        href: https://github.com/janithwanni/quarto-one-chart
+        aria-label: GitHub repository
+  page-footer:
+    center: "Diagrams on this site are drawn by the `flow` filter itself."
+
+format:
+  html:
+    theme:
+      light: [cosmo, brand]
+      dark: [darkly, brand]
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+
+filters:
+  - flow
+
+execute:
+  freeze: auto

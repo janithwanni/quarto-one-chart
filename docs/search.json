@@ -1,0 +1,79 @@
+[
+  {
+    "objectID": "examples.html",
+    "href": "examples.html",
+    "title": "Examples",
+    "section": "",
+    "text": "flow is a Quarto filter for flowcharts and node-and-edge diagrams. Every diagram in this document is produced from the same text in each output format:\nLabels are Markdown. Pandoc writes them out in each format, so math is typeset by LaTeX, Typst or MathJax, and the text uses the document’s own fonts."
+  },
+  {
+    "objectID": "examples.html#three-equivalent-ways-to-write-a-diagram",
+    "href": "examples.html#three-equivalent-ways-to-write-a-diagram",
+    "title": "Examples",
+    "section": "Three equivalent ways to write a diagram",
+    "text": "Three equivalent ways to write a diagram\n\n\n\n\n\n\n\nSyntax\nNotes\n\n\n\n\n```{flow}\nLooks like a code cell. Options go in #| lines. Works with knitr, Jupyter and engine: markdown.\n\n\n```flow\nA plain fence that engines never touch. Use it when generating diagrams from code.\n\n\n```{.flow #fig-x fig-cap=\"…\"}\nOptions as Pandoc attributes.\n\n\n\nUnder knitr a {flow} cell triggers knitr’s harmless “Unknown language engine ‘flow’” console warning. knitr also strips the cell’s options, and with echo: false it drops the cell altogether. The filter re-reads the source .qmd and restores each cell with its options. To show a {flow} cell literally inside a Markdown code block, write {flow}, just as with {r}."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "flow",
+    "section": "",
+    "text": "flow is a Quarto filter. Describe a diagram in a few lines of text and it is drawn natively in each output format: TikZ for LaTeX, Typst’s own drawing commands for Typst, inline SVG for HTML. The layout is identical everywhere, text is set in your document’s fonts, and nothing else needs to be installed. There is no Chrome, Node.js, Graphviz or internet connection involved."
+  },
+  {
+    "objectID": "index.html#why-flow",
+    "href": "index.html#why-flow",
+    "title": "flow",
+    "section": "Why flow?",
+    "text": "Why flow?\n\n\n\n\n\n\n\n\n\nflow\nQuarto’s built-in Mermaid / Graphviz\n\n\n\n\nHTML\ninline SVG, interactive\nJavaScript rendering\n\n\nPDF (LaTeX and Typst)\nvector drawing, real text\nPNG screenshot from a headless browser\n\n\nExtra software\nnone\nChrome / Chrome Headless Shell\n\n\nFonts and math in labels\nyour document’s fonts; math typeset by LaTeX, Typst or MathJax\nbrowser fonts in an image\n\n\nSame picture in every format\nyes, layout is computed once\ndepends on the renderer\n\n\nWorks next to R and Python chunks\nyes: knitr, Jupyter, engine: markdown\nyes\n\n\nSyntax\nits own short syntax, plus most Mermaid flowcharts and Graphviz digraphs\nMermaid or DOT"
+  },
+  {
+    "objectID": "index.html#install",
+    "href": "index.html#install",
+    "title": "flow",
+    "section": "Install",
+    "text": "Install\nIn your project folder, run:\nquarto add janithwanni/quarto-one-chart\nThen turn the filter on in your document or _quarto.yml:\nfilters:\n  - flow"
+  },
+  {
+    "objectID": "index.html#your-first-diagram",
+    "href": "index.html#your-first-diagram",
+    "title": "flow",
+    "section": "Your first diagram",
+    "text": "Your first diagram\n```{flow}\n#| echo: fenced\n#| label: fig-first\n#| fig-cap: \"Three lines of text become a numbered, captioned figure.\"\nidea -&gt; draft -&gt; review -&gt; publish\nreview -&gt; draft [label=\"revise\", dash=dashed]\n```\n\n\n\n\n\n\nThree lines of text become a numbered, captioned figure.Diagram, top to bottom, with 4 nodes and 4 connections: idea → draft; draft → review; review → publish; review → draft (revise).\n\n\n\n\nidea\ndraft\nreview\npublish\nrevise\n\n\n\n\nFigure 2: Three lines of text become a numbered, captioned figure.\n\n\n\nAs Figure 2 shows, a flow diagram is an ordinary Quarto figure: label, fig-cap, fig-alt and @fig- cross-references work as they do for R or Python plots."
+  },
+  {
+    "objectID": "index.html#next-steps",
+    "href": "index.html#next-steps",
+    "title": "flow",
+    "section": "Next steps",
+    "text": "Next steps\n\nThe Guide explains the syntax and every option, with examples.\nExamples shows every feature, with PDF versions made with LaTeX and with Typst for comparison."
+  },
+  {
+    "objectID": "index.html#how-it-works",
+    "href": "index.html#how-it-works",
+    "title": "flow",
+    "section": "How it works",
+    "text": "How it works\nflow does all the geometry once, in Lua, and then translates the result into each format’s own drawing language:\n\n\n\n\n\n\nThe filter pipeline, drawn by the filter.Diagram, left to right, with 7 nodes and 6 connections: Your text flow · Mermaid · DOT → Parse; Parse → Layered layout; Layered layout → Route edges & place labels; Route edges & place labels → TikZ; Route edges & place labels → Typst; Route edges & place labels → SVG.\n\n\n\n\n\n\n\nNative output\nYour text\nflow · Mermaid · DOT\nParse\nLayered\nlayout\nRoute edges\n& place labels\nTikZ\nTypst\nSVG\n\n\n\n\nFigure 3: The filter pipeline, drawn by the filter."
+  },
+  {
+    "objectID": "guide.html",
+    "href": "guide.html",
+    "title": "Guide",
+    "section": "",
+    "text": "quarto add janithwanni/quarto-one-chart\nThis copies the filter into _extensions/flow/. Commit that folder with your project. Then enable the filter for a document:\n---\ntitle: \"My report\"\nfilters:\n  - flow\n---\nYou can also enable it for a whole project in _quarto.yml. flow needs Quarto 1.4 or later and nothing else.\n\n\n\n\n\n\nSyntax\nWhen to use it\n\n\n\n\n```{flow}\nThe usual choice. It looks like an R or Python cell, and options go in #| lines.\n\n\n```flow\nA plain fence that execution engines never touch. Use it when R or Python generates the diagram (see R and Python).\n\n\n```{.flow #fig-x fig-cap=\"…\"}\nOptions given as Pandoc attributes.\n\n\n\nAll three work with the knitr engine (R, and Python through reticulate), with the Jupyter engine, and with engine: markdown.\n\n\n\n\n\n\nTipDocuments with no R or Python code\n\n\n\nIf a document’s only cells are {flow} cells, add engine: markdown to its YAML header. Otherwise Quarto sees an unfamiliar cell language and tries to start Jupyter. Documents that also contain R or Python chunks need nothing extra."
+  },
+  {
+    "objectID": "guide.html#install-the-extension",
+    "href": "guide.html#install-the-extension",
+    "title": "Guide",
+    "section": "",
+    "text": "quarto add janithwanni/quarto-one-chart\nThis copies the filter into _extensions/flow/. Commit that folder with your project. Then enable the filter for a document:\n---\ntitle: \"My report\"\nfilters:\n  - flow\n---\nYou can also enable it for a whole project in _quarto.yml. flow needs Quarto 1.4 or later and nothing else."
+  },
+  {
+    "objectID": "guide.html#three-ways-to-write-a-diagram",
+    "href": "guide.html#three-ways-to-write-a-diagram",
+    "title": "Guide",
+    "section": "",
+    "text": "Syntax\nWhen to use it\n\n\n\n\n```{flow}\nThe usual choice. It looks like an R or Python cell, and options go in #| lines.\n\n\n```flow\nA plain fence that execution engines never touch. Use it when R or Python generates the diagram (see R and Python).\n\n\n```{.flow #fig-x fig-cap=\"…\"}\nOptions given as Pandoc attributes.\n\n\n\nAll three work with the knitr engine (R, and Python through reticulate), with the Jupyter engine, and with engine: markdown.\n\n\n\n\n\n\nTipDocuments with no R or Python code\n\n\n\nIf a document’s only cells are {flow} cells, add engine: markdown to its YAML header. Otherwise Quarto sees an unfamiliar cell language and tries to start Jupyter. Documents that also contain R or Python chunks need nothing extra."
+  }
+]

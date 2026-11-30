@@ -1,0 +1,347 @@
+---
+title: "Guide"
+subtitle: "Everything you can write in a flow diagram, with an example for each feature."
+toc-depth: 2
+engine: markdown
+---
+
+# Setup
+
+## Install the extension
+
+```bash
+quarto add janithwanni/quarto-one-chart
+```
+
+This copies the filter into `_extensions/flow/`. Commit that folder with your
+project. Then enable the filter for a document:
+
+```yaml
+---
+title: "My report"
+filters:
+  - flow
+---
+```
+
+You can also enable it for a whole project in `_quarto.yml`. `flow` needs
+Quarto 1.4 or later and nothing else.
+
+## Three ways to write a diagram
+
+| Syntax | When to use it |
+|---|---|
+| ```` ```{flow} ```` | The usual choice. It looks like an R or Python cell, and options go in `#|` lines. |
+| ```` ```flow ```` | A plain fence that execution engines never touch. Use it when R or Python *generates* the diagram (see [R and Python](#r-and-python)). |
+| ```` ```{.flow #fig-x fig-cap="…"} ```` | Options given as Pandoc attributes. |
+
+All three work with the knitr engine (R, and Python through reticulate), with the
+Jupyter engine, and with `engine: markdown`.
+
+::: {.callout-tip}
+## Documents with no R or Python code
+
+If a document's only cells are `{flow}` cells, add `engine: markdown` to its YAML
+header. Otherwise Quarto sees an unfamiliar cell language and tries to start
+Jupyter. Documents that also contain R or Python chunks need nothing extra.
+:::
+
+# Nodes and edges
+
+A diagram is a list of **statements**, one per line (or separated by `;`).
+Lines starting with `//`, `%%` or `#` are comments.
+
+```{flow}
+#| echo: fenced
+// a node, with attributes in [brackets]
+start [label="Start here", shape=stadium]
+
+// an edge; nodes are created the first time they are mentioned
+start -> check
+
+// a chain, with attributes that apply to each edge in it
+check -> fix -> check [dash=dashed]
+
+// & connects several nodes at once
+check -> report & archive
+```
+
+- **Node ids** are letters, digits and `_`. Write `"Any text"` in quotes to use
+  the text itself as both id and label.
+- **Labels** default to the id. Set them with `label="…"`, or with Mermaid
+  brackets such as `a[Label]`.
+- **Attributes** go in `[key=value, key="quoted value"]` after a node or chain.
+  Graphviz's `[k=v; k=v]` and CSS's `fill:#eee,stroke:#333` forms also work.
+
+# Shapes
+
+Set a shape with `shape=` or with Mermaid's bracket syntax:
+
+```{flow}
+#| echo: fenced
+#| flow-export: images/shapes.svg
+direction: LR
+a([Start]) --> b[/Read input/] --> c{Valid?}
+c -->|yes| d[[Process]] --> e[(Store)]
+c -->|no| f>Reject] --> g(((End)))
+```
+
+| Shape | Mermaid | Shape | Mermaid |
+|---|---|---|---|
+| `box` | `a[text]` | `diamond` | `a{text}` |
+| `rounded` | `a(text)` | `hexagon` | `a{{text}}` |
+| `stadium` | `a([text])` | `parallelogram` | `a[/text/]` |
+| `subroutine` | `a[[text]]` | `parallelogram-alt` | `a[\text\]` |
+| `cylinder` | `a[(text)]` | `trapezoid` | `a[/text\]` |
+| `circle` | `a((text))` | `trapezoid-alt` | `a[\text/]` |
+| `doublecircle` | `a(((text)))` | `flag` | `a>text]` |
+| `ellipse`, `note`, `document`, `point`, `none` | (use `shape=`) | | |
+
+Aliases: `rect`, `database`/`db`, `decision`, `terminal`, `io`, `start` (a dot),
+`end` (a double circle), `plaintext`. The [shape gallery](examples.qmd#shapes)
+shows them all.
+
+# Edges
+
+| Operator | Meaning |
+|---|---|
+| `->`, `-->` | arrow |
+| `--`, `---` | line, no arrowhead |
+| `-.->`, `-.-` | dashed |
+| `==>`, `===` | thick |
+| `<->`, `<-->` | arrowheads at both ends |
+| `--o`, `--x` | circle or cross head |
+| `-->|text|`, `-- text -->` | edge with a label (Mermaid style) |
+
+Edge attributes:
+
+| Attribute | Values |
+|---|---|
+| `label` | Markdown text |
+| `color`, `stroke-width`, `dash` | colour; width in pt; `dashed` or `dotted` |
+| `head`, `tail` | `normal`, `open`, `circle`, `dot`, `cross`, `diamond`, `odiamond`, `tee`, `none` |
+| `dir` | `both`, `back`, `none` (Graphviz style) |
+| `from`, `to` | ports: `n`, `s`, `e`, `w`, `ne`, `nw`, `se`, `sw` |
+| `route` | `spline`, `ortho`, `straight` for this edge |
+| `minlen` | minimum number of layers the edge spans |
+| `animate` | `true`: a moving dash in HTML |
+| `style=invis` | used for layout but not drawn |
+
+```{flow}
+#| echo: fenced
+direction: LR
+a -> b [label="normal"]
+a -> c [head=diamond, tail=dot, label="custom heads"]
+a -> d [color=crimson, stroke-width=2, dash=dotted, label="styled"]
+```
+
+# Labels
+
+Labels are **Markdown**. Bold, italics, `code`, links and inline math all work.
+Use `<br>` for a line break.
+
+```{flow}
+#| echo: fenced
+direction: LR
+m[Model<br>$y = X\beta + \varepsilon$] -->|**fit**| r["`coef()` and *CIs*"]
+```
+
+Math is typeset by LaTeX, by Typst (which converts the TeX), or by MathJax in HTML.
+
+# Groups
+
+`group id "Label" { … }` draws a box around its members. Groups can be nested
+and take `fill`, `stroke`, `text`, `dash` and `stroke-width`. Mermaid's
+`subgraph … end` and Graphviz's `subgraph cluster_x { label="…" }` also work.
+
+```{flow}
+#| echo: fenced
+#| flow-export: images/groups.svg
+direction: LR
+group app "Application" [fill=#f0f9ff, stroke=#7dd3fc] {
+  group api "API" { gw[Gateway]; auth[Auth] }
+  group store "Storage" { db[(Postgres)]; cache[(Redis)] }
+}
+user((User)) -> gw
+gw -> auth
+gw -> db
+gw -> cache
+```
+
+# Styles and defaults
+
+Define a look once and reuse it, much like a JointJS shape definition:
+
+```{flow}
+#| echo: fenced
+#| flow-export: images/styles.svg
+style decision [shape=diamond, fill=#fff7ed, stroke=#ea580c, text=#7c2d12]
+style terminal [shape=stadium, fill=#1e293b, stroke=#1e293b, text=#ffffff]
+node [shape=rounded]
+
+start[Start]:::terminal --> load[Load data] --> ok{Complete?}:::decision
+ok -->|yes| analyse[Analyse] --> done[Done]:::terminal
+ok -->|no| impute[Impute] --> analyse
+```
+
+| Statement | Effect |
+|---|---|
+| `style name [attrs]` | defines a named style |
+| `node [style=name]`, `a:::name`, `class a,b name` | applies it |
+| `classDef name fill:#…,stroke:#…` | defines a style, Mermaid syntax |
+| `style a fill:#…` | styles a single node, Mermaid syntax |
+| `node [attrs]`, `edge [attrs]` | defaults for later nodes and edges |
+
+Node attributes: `label`, `shape`, `fill`, `stroke`, `text` (or `color`),
+`stroke-width`, `dash`, `width`, `height`, `bold`, `link`, `tooltip`, `style`.
+
+# Layout
+
+| Option | Values | Default |
+|---|---|---|
+| `direction` | `TB` (or `TD`), `LR`, `BT`, `RL` | `TB` |
+| `routing` | `spline`, `ortho`, `straight` | `spline` |
+| `ranksep` | space between layers (pt) | `44` |
+| `nodesep` | space between nodes in a layer (pt) | `26` |
+| `group-padding` | padding inside groups (pt) | `14` |
+| `font-size` | label size (pt) | `10` |
+
+Set them as lines in the diagram (`direction: LR`), as `#|` options, as attributes
+on `{.flow}`, or for the whole document under `flow:` in the YAML header.
+
+```{flow}
+#| echo: fenced
+#| flow-export: images/routing.svg
+direction: LR
+routing: ortho
+req[Request] -> lb{Load<br>balancer}
+lb -> a[Server A] & b[Server B] & c[Server C]
+a & b & c -> db[(Database)]
+```
+
+**Ports** (Graphviz style) fix where an edge leaves or enters a node:
+`a:e -> b:e`, or `[from=s, to=n]`. **Cycles** and **self-loops** (`a -> a`) are
+laid out automatically.
+
+# Themes and colours
+
+`theme:` sets the palette: `default`, `neutral`, `forest`, `sunset`, `mono` or
+`brand`. The `brand` theme builds its palette from your
+[`_brand.yml`](https://quarto.org/docs/authoring/brand.html).
+
+Colours can be written as `#rgb`, `#rrggbb`, `rgb(r, g, b)`, a name (`crimson`,
+`teal`, `lightblue`, …) or a brand colour (`brand.primary`, `brand.secondary`, …).
+In HTML the theme colours are CSS variables, so diagrams follow Quarto's light/dark
+toggle. You can override single palette colours for a whole document:
+
+```yaml
+flow:
+  theme: neutral
+  colors:
+    node-fill: "#fefce8"
+    edge: "#334155"
+```
+
+The palette entries are `node-fill`, `node-stroke`, `node-text`, `edge`,
+`edge-text`, `label-bg`, `group-fill`, `group-stroke` and `group-text`. The
+[theme comparison](examples.qmd#themes-and-_brand.yml) shows each palette.
+
+# Figures and cross-references
+
+| Cell option | Effect |
+|---|---|
+| `label: fig-…` | makes the diagram a numbered figure you can cite with `@fig-…` |
+| `fig-cap` | caption (Markdown) |
+| `fig-alt` | alternative text. Without it, `flow` writes a description of the nodes and connections. |
+| `echo: true` / `echo: fenced` | also show the diagram source, without or with the fences |
+| `file: path.flow` | read the diagram from a file |
+| `flow-export: path.svg` | also save a standalone SVG, e.g. for a README |
+
+Diagrams also work as sub-figures inside a `::: {#fig-x layout-ncol=2}` block.
+
+# R and Python
+
+`flow` runs **after** your code has executed, so diagrams can sit next to R and
+Python chunks, and code can *write* diagrams. Print a plain ```` ```flow ```` block
+from a chunk with `output: asis`:
+
+````markdown
+```{{r}}
+#| output: asis
+edges <- data.frame(from = c("Ingest", "Clean", "Clean"),
+                    to   = c("Clean", "Model", "Archive"))
+cat("```flow",
+    "#| label: fig-pipeline",
+    "#| fig-cap: \"Generated from a data frame.\"",
+    "direction: LR",
+    sprintf("%s -> %s", edges$from, edges$to),
+    "```", sep = "\n")
+```
+````
+
+````markdown
+```{{python}}
+#| output: asis
+deps = {"gateway": ["auth", "orders"], "orders": ["db"]}
+print("\n".join(["```flow", "direction: LR",
+                 *[f"{a} -> {b}" for a, bs in deps.items() for b in bs],
+                 "```"]))
+```
+````
+
+Both are rendered on the [Examples](examples.qmd#working-alongside-r-and-python) page.
+
+::: {.callout-note}
+## About `{flow}` cells under knitr
+
+knitr doesn't know a `flow` language, so it prints a harmless *"Unknown language
+engine 'flow'"* warning for each `{flow}` cell. It also strips the cell's
+options, and with `echo: false` it drops the cell altogether. `flow` re-reads your
+source `.qmd` and restores every cell with its options. To avoid the warning, use
+plain ```` ```flow ```` fences. To show a `{flow}` cell literally inside a code
+block, write `{{flow}}`, just as with `{{r}}`.
+:::
+
+# Mermaid and Graphviz input
+
+Most Mermaid **flowcharts** can be pasted in unchanged. This covers `flowchart LR`,
+bracket shapes, `-->|text|`, `-- text -->`, `&`, `subgraph … end`, `classDef`,
+`class`, `:::`, `style` and `click`.
+
+```{flow}
+#| echo: fenced
+#| flow-export: images/mermaid.svg
+flowchart LR
+  A[Christmas] -->|Get money| B(Go shopping)
+  B --> C{Let me think}
+  C -->|One| D[Laptop]
+  C -->|Two| E[iPhone]
+  C -->|Three| F[Car]
+```
+
+From **Graphviz** it reads `digraph { … }`, `rankdir`, `node [...]` and
+`edge [...]` defaults, `subgraph cluster_* { label="…" }`, `[label=…, shape=…,
+color=…, style=dashed]` and `a:port` syntax. There is an example on the
+[Examples](examples.qmd#graphviz-compatibility) page.
+
+Not supported: other Mermaid diagram types (sequence, gantt, …), and Graphviz's
+HTML labels, `rank=same`, records and non-layered layout engines.
+
+# Output formats
+
+| Format | Output |
+|---|---|
+| `pdf` (LaTeX) | a `tikzpicture` with no TikZ libraries; scaled down to `\linewidth` if wider |
+| `typst` | built-in `curve` / `place` / `box` calls; no `@preview` packages, so it works offline |
+| `html`, `revealjs`, websites | inline SVG with hover highlighting, links, tooltips, animation and dark mode |
+| everything else (`docx`, `gfm`, …) | a standalone SVG image |
+
+# Limitations
+
+- **Text width:** label widths are estimated from font metrics, so an unusual
+  font can make a box slightly tight or roomy. Set `width=` on a node if needed.
+- **Layout:** the layered layout is a simplified Graphviz `dot`. It works well for
+  flowcharts and pipelines, but very dense graphs may have edges passing close to
+  unrelated nodes.
+- **Word:** the SVG is embedded. Install `rsvg-convert` if you also want PNG
+  copies for older versions of Word.
