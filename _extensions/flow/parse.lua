@@ -245,13 +245,26 @@ local function parseOp(s, i)
   return op, j + en
 end
 
+-- Rank constraints: `same` puts nodes on one layer, `min`/`max` on the first/last
+-- layer, `source`/`sink` on a first/last layer of their own.
+local RANK_KINDS = { same = true, min = true, max = true, source = true, sink = true }
+P.RANK_KINDS = RANK_KINDS
+
 function P.parse(src)
   local G = { attrs = {}, nodes = {}, order = {}, edges = {}, groups = {}, groupOrder = {},
-    styles = {}, nodeDefaults = {}, edgeDefaults = {} }
+    styles = {}, nodeDefaults = {}, edgeDefaults = {}, ranks = {} }
   local stack, anon = {}, 0
+  local rankBlocks = {} -- stack depth → rank set opened by a `rank=…` inside that block
+  local graphDepth      -- depth of a `digraph { … }` body, where `rank=` means nothing
 
   local function curGroup()
     for i = #stack, 1, -1 do if stack[i] then return stack[i] end end
+  end
+  local function addToRank(set, id)
+    if not set.has[id] then
+      set.has[id] = true
+      table.insert(set.ids, id)
+    end
   end
   local function node(id, explicit)
     local n = G.nodes[id]
@@ -262,7 +275,15 @@ function P.parse(src)
     end
     local g = curGroup()
     if g and (explicit or not n.group) then n.group = g.id end
+    for d = #stack, 1, -1 do
+      if rankBlocks[d] then addToRank(rankBlocks[d], id); break end
+    end
     return n
+  end
+  local function newRank(kind)
+    local set = { kind = kind, ids = {}, has = {} }
+    table.insert(G.ranks, set)
+    return set
   end
   local function applyRef(ref, explicit)
     local n = node(ref.id, explicit)
@@ -359,7 +380,10 @@ function P.parse(src)
 
   local function statement(st)
     if st == "}" or st == "end" then
-      if #stack > 0 then table.remove(stack) end
+      if #stack > 0 then
+        rankBlocks[#stack] = nil
+        table.remove(stack)
+      end
       return
     end
     local opens = false
@@ -374,7 +398,10 @@ function P.parse(src)
       return
     end
     if k == "digraph" or k == "graph" or k == "strict" then
-      if opens then table.insert(stack, false) end
+      if opens then
+        table.insert(stack, false)
+        graphDepth = #stack
+      end
       return
     end
     if k == "subgraph" or k == "group" or k == "cluster" then
@@ -384,6 +411,39 @@ function P.parse(src)
     if opens and st == "" then
       table.insert(stack, false)
       return
+    end
+    -- `rank same a b c` (flow) or `{ rank=same; a; b }` (Graphviz)
+    if k == "rank" and not opens then
+      local kind, ids = rest:match('^[:=]?%s*"?(%a+)"?%s*(.-)$')
+      kind = kind and kind:lower()
+      if kind and RANK_KINDS[kind] then
+        if ids ~= "" then
+          local set = newRank(kind)
+          local i = 1
+          while true do
+            i = ids:match("^[,%s]*()", i)
+            if i > #ids then break end
+            local id
+            if ids:sub(i, i) == '"' then
+              local j = ids:find('"', i + 1, true) or (#ids + 1)
+              id, i = ids:sub(i + 1, j - 1), j + 1
+            else
+              id = ids:match("^[^,%s]+", i)
+              i = i + #id
+            end
+            node(id)
+            addToRank(set, id)
+          end
+        elseif #stack > 0 and #stack ~= graphDepth then
+          rankBlocks[#stack] = newRank(kind)
+        else
+          F.warn("'rank " .. kind .. "' needs node names, or must sit inside { … }")
+        end
+        return
+      elseif rest:match("^[:=]") or (kind and not rest:find("[%-=<>]")) then
+        F.warn("unknown rank '" .. (kind or rest) .. "' (use same, min, max, source or sink)")
+        return
+      end
     end
     if k == "direction" then
       if not curGroup() then G.attrs.direction = trim((rest:gsub("^[:=]%s*", ""))) end

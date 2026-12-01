@@ -78,8 +78,7 @@ every output format.
   mind maps and other non-flowchart types, or when the diagram must display
   directly in GitHub Markdown, which renders Mermaid natively.
 - **Graphviz:** for very large or dense graphs, non-hierarchical layouts
-  (force-directed, circular, radial), fine control over ranks (`rank=same`), and
-  record or HTML-table labels.
+  (force-directed, circular, radial), and record or HTML-table labels.
 - **JointJS:** for interactive applications where readers drag, connect and edit
   shapes in the browser.
 
@@ -160,6 +159,10 @@ Edge attributes: `label`, `color`, `stroke-width`, `dash`, `head`/`tail`
 ports `from`/`to` (`n`, `e`, `s`, `w`, …, or `a:e -> b:w`), `route`, `minlen`,
 `animate` and `style=invis`.
 
+`rank same a b` puts nodes on one layer. `rank min`/`rank max` pin them to the
+first or last layer, and `source`/`sink` do the same but keep that layer to
+themselves.
+
 ### Groups, which can be nested
 
 ````markdown
@@ -232,7 +235,7 @@ flowchart LR
 ![The classic Mermaid 'Christmas' flowchart, drawn by flow.](images/mermaid.svg)
 
 So do Graphviz `digraph { … }` blocks with `rankdir`, `node [...]`/`edge [...]`
-defaults and `subgraph cluster_* { label="…" }`.
+defaults, `subgraph cluster_* { label="…" }` and `{ rank=same; a; b }`.
 
 ### Labels are Markdown
 
@@ -493,8 +496,8 @@ Labels are parsed by Pandoc and written out in each format's own markup.
   flowcharts and pipelines, but in very dense graphs edges can pass close to
   unrelated nodes.
 - **Unsupported syntax:** only Mermaid *flowcharts* are understood (not sequence,
-  Gantt and other diagram types). From Graphviz, HTML labels, records and
-  `rank=same` aren't supported.
+  Gantt and other diagram types). From Graphviz, HTML labels and records
+  aren't supported.
 - **Brand logos** are trademarks of their owners. Simple Icons provides the
   artwork under CC0, not permission to use the marks.
 - **Word:** the SVG is embedded. Install `rsvg-convert` if you also want PNG

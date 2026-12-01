@@ -210,6 +210,25 @@ local function readFile(path, mode)
   return s
 end
 
+-- Paths from separate <path> elements are joined into one d string, so a
+-- leading relative moveto would start from the previous path's end point.
+-- Make it absolute; pairs that follow it are relative linetos, so they get an
+-- explicit `l` (after `M` they would read as absolute).
+local function absoluteStart(d)
+  local rest = d:match("^%s*m(.*)$")
+  if not rest then return d end
+  local pos = 1
+  for _ = 1, 2 do
+    local _, e = rest:find("^[,%s]*[%+%-]?%d*%.?%d+", pos)
+    if not e then return "M" .. rest end
+    local _, ex = rest:find("^[eE][%+%-]?%d+", e + 1)
+    pos = (ex or e) + 1
+  end
+  local head, tail = rest:sub(1, pos - 1), rest:sub(pos)
+  if tail:find("^[,%s]*[%+%-%.%d]") then tail = " l" .. tail:gsub("^[,%s]*", "") end
+  return "M" .. head .. tail
+end
+
 -- A single-colour SVG icon file: paths and basic shapes, no transforms.
 local function svgFileIcon(path)
   local s = readFile(path)
@@ -234,7 +253,8 @@ local function svgFileIcon(path)
   for tag in s:gmatch("<(%a+[^>]*)>") do
     local name = tag:match("^(%a+)")
     if name == "path" then
-      parts[#parts + 1] = tag:match('[%s]d%s*=%s*"([^"]+)"')
+      local d = tag:match('[%s]d%s*=%s*"([^"]+)"')
+      if d then parts[#parts + 1] = absoluteStart(d) end
     elseif name == "circle" or name == "ellipse" then
       local cx, cy = attr(tag, "cx"), attr(tag, "cy")
       local rx = name == "circle" and attr(tag, "r") or attr(tag, "rx")

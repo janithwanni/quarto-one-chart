@@ -332,6 +332,33 @@ a & b & c -> db[(Database)]
 `a:e -> b:e`, or `[from=s, to=n]`. **Cycles** and **self-loops** (`a -> a`) are
 laid out automatically.
 
+## Ranks
+
+Each node goes on the layer after its deepest predecessor. A `rank` line
+overrides this:
+
+| Line | Effect |
+|---|---|
+| `rank same a b c` | these nodes share one layer |
+| `rank min a b` | on the first layer |
+| `rank source a` | on the first layer, with no other nodes |
+| `rank max z` | on the last layer |
+| `rank sink z` | on the last layer, with no other nodes |
+
+Names may be separated by spaces or commas, and quoted if they contain spaces.
+In a Graphviz block, write `{ rank=same; a; b }` instead. An edge between two
+nodes on the same layer runs along it, or arcs round the nodes in between.
+Edges into a `min`/`source` node or out of a `max`/`sink` node are drawn
+against the flow.
+
+```{flow}
+#| echo: fenced
+draft -> review -> publish
+draft -> legal
+legal -> review [label="sign-off"]
+rank same review legal
+```
+
 # Themes and colours
 
 `theme:` sets the palette: `default`, `neutral`, `forest`, `sunset`, `mono` or
@@ -480,12 +507,13 @@ flowchart LR
 ```
 
 From **Graphviz** it reads `digraph { … }`, `rankdir`, `node [...]` and
-`edge [...]` defaults, `subgraph cluster_* { label="…" }`, `[label=…, shape=…,
-color=…, style=dashed]` and `a:port` syntax. There is an example on the
+`edge [...]` defaults, `subgraph cluster_* { label="…" }`, `{ rank=same; a; b }`
+(also `min`, `max`, `source`, `sink`), `[label=…, shape=…, color=…,
+style=dashed]` and `a:port` syntax. There is an example on the
 [Examples](examples.qmd#graphviz-compatibility) page.
 
 Not supported: other Mermaid diagram types (sequence, gantt, …), and Graphviz's
-HTML labels, `rank=same`, records and non-layered layout engines.
+HTML labels, records and non-layered layout engines.
 
 # Output formats
 

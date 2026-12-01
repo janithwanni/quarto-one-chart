@@ -181,10 +181,23 @@ function B.build(G, opts)
       e.u.loopPad = math.max(e.u.loopPad or 0, 34 + extra)
     end
   end
+  local ranks = {}
+  for _, rc in ipairs(G.ranks or {}) do
+    local list = {}
+    for _, id in ipairs(rc.ids) do if byId[id] then list[#list + 1] = byId[id] end end
+    if #list > 0 then ranks[#ranks + 1] = { kind = rc.kind, nodes = list } end
+  end
+  -- an edge between nodes on one layer runs along it: leave room for its label and arrow
+  for _, e in ipairs(edges) do
+    if not e.self then
+      e.flatPad = (e.inl and ((horiz and e.lh or e.lw) + 16) or 0) + 18
+    end
+  end
   local lay = layout.run(nodes, edges, {
     direction = dir, ranksep = ranksep, nodesep = opts.nodesep,
     dummyWidth = 6, dummySep = 10, groupPad = opts.groupPad,
     groupLead = (hasGroups and horiz) and groupLabelH or 0, iterations = 24,
+    ranks = ranks,
   })
   local rv, ov = lay.rankVec, lay.orderVec
 
@@ -257,8 +270,57 @@ function B.build(G, opts)
     return p.cmds, headItems, {}, add(c, mul(ov, hwo + 26 + lo))
   end
 
+  -- Both ends on one layer: neighbours are joined side to side; otherwise the
+  -- edge arcs over the nodes between them, through the gap before the layer.
+  local function routeFlat(e)
+    local from, to = e.u, e.v
+    local mode = e.route or opts.routing
+    local off = e.offset or 0
+    local s = sgn(dot(sub(V(to.x, to.y), V(from.x, from.y)), ov))
+    local adjacent = math.abs(e.lu.order - e.lv.order) == 1 and not e.fromPort and not e.toPort
+    local S, t0, E, t1, pts
+    if adjacent then
+      t0 = mul(ov, s)
+      S = add(geo.boundary(from, t0), mul(rv, off))
+      E = add(geo.boundary(to, mul(t0, -1)), mul(rv, off))
+      t1 = t0
+    else
+      -- go round on the side of the layer that fewer edges cross
+      local lo, hi = math.min(e.lu.order, e.lv.order), math.max(e.lu.order, e.lv.order)
+      local nUp, nDown = 0, 0
+      for _, x in ipairs(lay.layers[e.lu.rank + 1]) do
+        if x.order >= lo and x.order <= hi then nUp, nDown = nUp + #x.up, nDown + #x.down end
+      end
+      local side = nDown <= nUp and 1 or -1
+      local out = mul(rv, side)
+      t0 = e.fromPort and geo.ports[e.fromPort] or out
+      local d = e.toPort and geo.ports[e.toPort] or out
+      S, E, t1 = geo.boundary(from, t0), geo.boundary(to, d), mul(d, -1)
+      local lift = math.max(halfR(from), halfR(to)) + 18 + math.abs(off)
+      local base = dot(V(from.x, from.y), rv)
+      pts = { P(dot(S, ov), base + side * lift), P(dot(E, ov), base + side * lift) }
+      e.arc = pts
+    end
+    local headItems, hs = geo.arrow(e.head, E, t1, e.width, e.color, "@label-bg")
+    local tailItems, ts = geo.arrow(e.tail, S, mul(t0, -1), e.width, e.color, "@label-bg")
+    local S2, E2 = add(S, mul(t0, ts)), sub(E, mul(t1, hs))
+    local p = geo.path():M(S2.x, S2.y)
+    if adjacent then
+      p:L(E2.x, E2.y)
+    elseif mode == "ortho" or mode == "straight" then
+      local R = orthogonalize({ S2, pts[1], pts[2], E2 }, t0)
+      if mode == "ortho" then p = geo.roundedPolyline(R, 7)
+      else for i = 2, #R do p:L(R[i].x, R[i].y) end end
+    else
+      p:C(pts[1].x, pts[1].y, pts[2].x, pts[2].y, E2.x, E2.y)
+    end
+    local mid = geo.pointAt(geo.flatten(p.cmds), 0.5)
+    return p.cmds, headItems, tailItems, mid
+  end
+
   local function route(e)
     if e.self then return routeSelf(e) end
+    if e.flat then return routeFlat(e) end
     local mode = e.route or opts.routing
     local pts = {}
     for _, x in ipairs(e.chain) do pts[#pts + 1] = x end
@@ -419,6 +481,19 @@ function B.build(G, opts)
       local n = byId[id]
       x0, y0 = math.min(x0, n.x - n.w / 2), math.min(y0, n.y - n.h / 2)
       x1, y1 = math.max(x1, n.x + n.w / 2 + (n.loopPad or 0) * (horiz and 0 or 1)), math.max(y1, n.y + n.h / 2 + (n.loopPad or 0) * (horiz and 1 or 0))
+    end
+    -- an arc between two of the group's nodes stays inside its box
+    for _, e in ipairs(edges) do
+      if e.arc and not e.invisible then
+        local cu, cv = false, false
+        for _, gid in ipairs(e.u.chain) do if gid == g.id then cu = true end end
+        for _, gid in ipairs(e.v.chain) do if gid == g.id then cv = true end end
+        if cu and cv then
+          for _, q in ipairs(e.arc) do
+            x0, y0, x1, y1 = math.min(x0, q.x), math.min(y0, q.y), math.max(x1, q.x), math.max(y1, q.y)
+          end
+        end
+      end
     end
     for _, cid in ipairs(g.children) do
       local b = gbox[cid]

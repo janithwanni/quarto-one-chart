@@ -27,66 +27,140 @@ function L.run(nodes, edges, opt)
     n.out, n.inn, n.up, n.down = {}, {}, {}, {}
   end
 
+  -- 0. rank constraints → units ---------------------------------------------
+  -- Ranking works on units: a node, or every node pinned to one layer by a
+  -- `same` constraint. min/source nodes share one unit kept on the first layer,
+  -- max/sink nodes one kept on the last.
+  local parent = {}
+  for _, n in ipairs(nodes) do parent[n] = n end
+  local function find(n)
+    while parent[n] ~= n do parent[n] = parent[parent[n]]; n = parent[n] end
+    return n
+  end
+  local function union(a, b) a, b = find(a), find(b); if a ~= b then parent[b] = a end end
+  local top, bottom, topStrict, bottomStrict
+  for _, rc in ipairs(opt.ranks or {}) do
+    local k, list = rc.kind, rc.nodes
+    if k == "min" or k == "source" then
+      for _, n in ipairs(list) do top = top or n; union(top, n) end
+      topStrict = topStrict or k == "source"
+    elseif k == "max" or k == "sink" then
+      for _, n in ipairs(list) do bottom = bottom or n; union(bottom, n) end
+      bottomStrict = bottomStrict or k == "sink"
+    else
+      for i = 2, #list do union(list[1], list[i]) end
+    end
+  end
+  if top and bottom and find(top) == find(bottom) then
+    F.warn("a node is pinned to both the first and the last layer; ignoring its last-layer rank")
+    bottom = nil
+  end
+  local rankUnits, unitOf = {}, {}
+  for _, n in ipairs(nodes) do
+    local r = find(n)
+    if not unitOf[r] then
+      unitOf[r] = { members = {}, out = {}, inn = {} }
+      rankUnits[#rankUnits + 1] = unitOf[r]
+    end
+    unitOf[n] = unitOf[r]
+    table.insert(unitOf[r].members, n)
+  end
+  local topU, botU = top and unitOf[top], bottom and unitOf[bottom]
+
   -- 1. cycle breaking ------------------------------------------------------
+  -- Edges inside a unit are flat (same layer). Edges into the top unit or out
+  -- of the bottom unit are turned around; no cycle can pass through those two,
+  -- so the DFS skips them.
   local adj, indeg0 = {}, {}
-  for _, n in ipairs(nodes) do adj[n] = {}; indeg0[n] = 0 end
+  for _, U in ipairs(rankUnits) do adj[U] = {}; indeg0[U] = 0 end
   for _, e in ipairs(edges) do
     if not e.self then
-      table.insert(adj[e.u], e)
-      indeg0[e.v] = indeg0[e.v] + 1
+      local A, Bu = unitOf[e.u], unitOf[e.v]
+      if A == Bu then
+        e.flat = true
+      elseif Bu == topU or A == botU then
+        e.reversed = true
+        e.pinned = true
+      else
+        table.insert(adj[A], e)
+        indeg0[Bu] = indeg0[Bu] + 1
+      end
     end
   end
   local state = {}
-  local function dfs(n)
-    state[n] = 1
-    for _, e in ipairs(adj[n]) do
-      if state[e.v] == 1 then
+  local function dfs(U)
+    state[U] = 1
+    for _, e in ipairs(adj[U]) do
+      local W = unitOf[e.v]
+      if state[W] == 1 then
         e.reversed = true
-      elseif not state[e.v] then
-        dfs(e.v)
+      elseif not state[W] then
+        dfs(W)
       end
     end
-    state[n] = 2
+    state[U] = 2
   end
-  for _, n in ipairs(nodes) do if indeg0[n] == 0 and not state[n] then dfs(n) end end
-  for _, n in ipairs(nodes) do if not state[n] then dfs(n) end end
+  for _, U in ipairs(rankUnits) do if indeg0[U] == 0 and not state[U] then dfs(U) end end
+  for _, U in ipairs(rankUnits) do if not state[U] then dfs(U) end end
 
   for _, e in ipairs(edges) do
     if not e.self then
       e.lu = e.reversed and e.v or e.u
       e.lv = e.reversed and e.u or e.v
-      table.insert(e.lu.out, e)
-      table.insert(e.lv.inn, e)
+      if not e.flat then
+        table.insert(e.lu.out, e)
+        table.insert(e.lv.inn, e)
+        local c = { from = unitOf[e.lu], to = unitOf[e.lv], minlen = e.minlen }
+        table.insert(c.from.out, c)
+        table.insert(c.to.inn, c)
+      end
+    end
+  end
+  -- keep everything at or below the top unit and at or above the bottom unit
+  local realIn, realOut = {}, {}
+  for _, U in ipairs(rankUnits) do realIn[U], realOut[U] = #U.inn, #U.out end
+  for _, U in ipairs(rankUnits) do
+    if topU and U ~= topU and realIn[U] == 0 then
+      local c = { from = topU, to = U, minlen = topStrict and 1 or 0 }
+      table.insert(topU.out, c); table.insert(U.inn, c)
+    end
+    if botU and U ~= botU and realOut[U] == 0 then
+      local c = { from = U, to = botU, minlen = bottomStrict and 1 or 0 }
+      table.insert(U.out, c); table.insert(botU.inn, c)
     end
   end
 
   -- 2. ranking -------------------------------------------------------------
   local indeg, queue, topo = {}, {}, {}
-  for _, n in ipairs(nodes) do
-    indeg[n] = #n.inn
-    if indeg[n] == 0 then queue[#queue + 1] = n end
+  for _, U in ipairs(rankUnits) do
+    indeg[U] = #U.inn
+    if indeg[U] == 0 then queue[#queue + 1] = U end
   end
   local qi = 1
   while qi <= #queue do
-    local n = queue[qi]; qi = qi + 1
-    topo[#topo + 1] = n
-    for _, e in ipairs(n.out) do
-      indeg[e.lv] = indeg[e.lv] - 1
-      if indeg[e.lv] == 0 then queue[#queue + 1] = e.lv end
+    local U = queue[qi]; qi = qi + 1
+    topo[#topo + 1] = U
+    for _, c in ipairs(U.out) do
+      indeg[c.to] = indeg[c.to] - 1
+      if indeg[c.to] == 0 then queue[#queue + 1] = c.to end
     end
   end
-  for _, n in ipairs(topo) do
+  for _, U in ipairs(topo) do
     local r = 0
-    for _, e in ipairs(n.inn) do r = math.max(r, e.lu.rank + e.minlen) end
-    n.rank = r
+    for _, c in ipairs(U.inn) do r = math.max(r, c.from.rank + c.minlen) end
+    U.rank = r
   end
+  -- sources (no real in-edges) are pulled toward their successors
   for i = #topo, 1, -1 do
-    local n = topo[i]
-    if #n.inn == 0 and #n.out > 0 then
+    local U = topo[i]
+    if realIn[U] == 0 and #U.out > 0 and U ~= topU then
       local m = math.huge
-      for _, e in ipairs(n.out) do m = math.min(m, e.lv.rank - e.minlen) end
-      n.rank = math.max(n.rank, m)
+      for _, c in ipairs(U.out) do m = math.min(m, c.to.rank - c.minlen) end
+      U.rank = math.max(U.rank, m)
     end
+  end
+  for _, U in ipairs(rankUnits) do
+    for _, n in ipairs(U.members) do n.rank = U.rank end
   end
 
   -- 3. dummy nodes -----------------------------------------------------------
@@ -95,8 +169,21 @@ function L.run(nodes, edges, opt)
     table.insert(b.up, a)
   end
   local dummies = {}
+  local flats, flatPad = {}, {}
   for _, e in ipairs(edges) do
-    if not e.self then
+    if e.flat then
+      e.chain = { e.lu, e.lv }
+      flats[#flats + 1] = e
+      local a, b = e.lu, e.lv
+      flatPad[a] = flatPad[a] or {}
+      flatPad[b] = flatPad[b] or {}
+      local p = math.max(flatPad[a][b] or 0, e.flatPad or 0)
+      flatPad[a][b], flatPad[b][a] = p, p
+      a.flatNb = a.flatNb or {}
+      b.flatNb = b.flatNb or {}
+      table.insert(a.flatNb, { node = b, tail = true })
+      table.insert(b.flatNb, { node = a, tail = false })
+    elseif not e.self then
       e.chain = { e.lu }
       local prev = e.lu
       local gc = {}
@@ -197,6 +284,11 @@ function L.run(nodes, edges, opt)
         end
       end
     end
+    -- a flat edge should join neighbours, left to right
+    for _, e in ipairs(flats) do
+      local d = e.lv.order - e.lu.order
+      total = total + math.abs(d) - 1 + (d < 0 and 1 or 0)
+    end
     return total
   end
 
@@ -228,6 +320,18 @@ function L.run(nodes, edges, opt)
           if a.order > b.order then c = c + 1 end
         end
       end
+    end
+    -- flat edges, with x just left of y
+    local lo, hi = math.min(x.order, y.order), math.max(x.order, y.order)
+    for _, f in ipairs(x.flatNb or {}) do
+      if f.node == y then
+        if not f.tail then c = c + 1 end
+      elseif f.node.order > hi then
+        c = c + 1
+      end
+    end
+    for _, f in ipairs(y.flatNb or {}) do
+      if f.node ~= x and f.node.order < lo then c = c + 1 end
     end
     return c
   end
@@ -270,6 +374,8 @@ function L.run(nodes, edges, opt)
     else s = opt.nodesep end
     local c = commonLen(a.chain, b.chain)
     s = s + opt.groupPad * ((#a.chain - c) + (#b.chain - c)) + opt.groupLead * (#b.chain - c)
+    local fp = flatPad[a] and flatPad[a][b]
+    if fp then s = math.max(s, fp) end
     return a.so / 2 + b.so / 2 + s + (a.loopPad or 0)
   end
 

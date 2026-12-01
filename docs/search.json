@@ -96,5 +96,12 @@
     "title": "Guide",
     "section": "Images",
     "text": "Images\nimage= places a picture in a node: a photo, a screenshot, or a plot saved by R or Python.\n```{flow}\n#| echo: fenced\ndirection: LR\nraw [icon=sheet, label=\"faithful.csv\"]\nplot [image=media/histogram.png, label=\"Eruption times\", shape=rounded]\nbadge [image=media/badge.svg, label=\"Checks passed\", shape=none]\nraw -&gt; plot -&gt; badge\n```\n\n\n\nDiagramDiagram, left to right, with 3 nodes and 2 connections: faithful.csv → Eruption times; Eruption times → Checks passed.\n\n\nfaithful.csv\nEruption times\nChecks passed\n\n\n\n\n\n\n\n\n\n\nAttribute\nEffect\nDefault\n\n\n\n\nimage\na file path relative to the document, or an https:// URL\n\n\n\nimage-width, image-height\nsize in pt. Give one and the other follows the image’s aspect ratio.\nwidth 56 (72 without a label)\n\n\nimage-position\ntop or left\ntop\n\n\n\nUse shape=none to show the image without a box around it.\n\n\n\n\n\n\n\n\n\nImage type\nHTML\nPDF via LaTeX\nPDF via Typst\n\n\n\n\nPNG, JPEG\n✓\n✓\n✓\n\n\nSVG\n✓\n✓ drawn as TikZ paths (no gradients, text or transforms)\n✓\n\n\nGIF, WebP\n✓\n–\n✓\n\n\nPDF\n–\n✓\n✓\n\n\n\nIn HTML, images are embedded in the page, so a website needs no extra files. An image given as a URL is downloaded while rendering and cached in .flow-cache/ for the PDF formats."
+  },
+  {
+    "objectID": "guide.html#ranks",
+    "href": "guide.html#ranks",
+    "title": "Guide",
+    "section": "Ranks",
+    "text": "Ranks\nEach node goes on the layer after its deepest predecessor. A rank line overrides this:\n\n\n\nLine\nEffect\n\n\n\n\nrank same a b c\nthese nodes share one layer\n\n\nrank min a b\non the first layer\n\n\nrank source a\non the first layer, with no other nodes\n\n\nrank max z\non the last layer\n\n\nrank sink z\non the last layer, with no other nodes\n\n\n\nNames may be separated by spaces or commas, and quoted if they contain spaces. In a Graphviz block, write { rank=same; a; b } instead. An edge between two nodes on the same layer runs along it, or arcs round the nodes in between. Edges into a min/source node or out of a max/sink node are drawn against the flow.\n```{flow}\n#| echo: fenced\ndraft -&gt; review -&gt; publish\ndraft -&gt; legal\nlegal -&gt; review [label=\"sign-off\"]\nrank same review legal\n```\n\n\n\nDiagramDiagram, top to bottom, with 4 nodes and 4 connections: draft → review; review → publish; draft → legal; legal → review (sign-off).\n\n\n\n\ndraft\nreview\npublish\nlegal\nsign-off"
   }
 ]
