@@ -101,6 +101,9 @@ Aliases: `rect`, `database`/`db`, `decision`, `terminal`, `io`, `start` (a dot),
 `end` (a double circle), `plaintext`. The [shape gallery](examples.qmd#shapes)
 shows them all.
 
+`a[text]` means the default shape, which is `box` unless a `node [shape=…]` default
+or a style sets another one. The other brackets always set their shape.
+
 # Edges
 
 | Operator | Meaning |
@@ -119,7 +122,7 @@ Edge attributes:
 |---|---|
 | `label` | Markdown text |
 | `color`, `stroke-width`, `dash` | colour; width in pt; `dashed` or `dotted` |
-| `head`, `tail` | `normal`, `open`, `circle`, `dot`, `cross`, `diamond`, `odiamond`, `tee`, `none` |
+| `head`, `tail` | `normal`, `empty` (hollow triangle, for UML inheritance), `open`, `circle`, `dot`, `cross`, `diamond`, `odiamond`, `tee`, `none` |
 | `dir` | `both`, `back`, `none` (Graphviz style) |
 | `from`, `to` | ports: `n`, `s`, `e`, `w`, `ne`, `nw`, `se`, `sw` |
 | `route` | `spline`, `ortho`, `straight` for this edge |
@@ -300,7 +303,8 @@ ok -->|no| impute[Impute] --> analyse
 | `node [attrs]`, `edge [attrs]` | defaults for later nodes and edges |
 
 Node attributes: `label`, `shape`, `fill`, `stroke`, `text` (or `color`),
-`stroke-width`, `dash`, `width`, `height`, `bold`, `style`, `icon`, `icon-size`,
+`stroke-width`, `dash`, `width`, `height`, `bold`, `text-align` (`left` for
+lines such as class members), `style`, `icon`, `icon-size`,
 `icon-color`, `icon-position`, `image`, `image-width`, `image-height`,
 `image-position`, `link`, `tooltip`.
 

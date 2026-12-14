@@ -17,6 +17,12 @@ local NAMED = {
   lightpurple = "#f3e8ff", lightorange = "#ffedd5",
 }
 
+local TOKENS = { "node-fill", "node-stroke", "node-text", "edge", "edge-text", "label-bg",
+  "group-fill", "group-stroke", "group-text" }
+local TOKEN_SET = {}
+for _, t in ipairs(TOKENS) do TOKEN_SET[t] = true end
+TH.tokens = TOKENS
+
 local function brandColor(name)
   if not (quarto and quarto.brand and quarto.brand.get_color_css) then return nil end
   local ok, c = pcall(quarto.brand.get_color_css, "light", name)
@@ -29,7 +35,14 @@ function TH.color(c)
   c = tostring(c):gsub("^%s+", ""):gsub("%s+$", ""):gsub("^['\"]", ""):gsub("['\"]$", "")
   local lc = c:lower()
   if lc == "none" or lc == "transparent" then return "none" end
-  if c:sub(1, 1) == "@" then return c end
+  if c:sub(1, 1) == "@" then
+    local key = c:sub(2)
+    if not TOKEN_SET[key] then
+      F.warn("unknown colour token '" .. c .. "'")
+      return nil
+    end
+    return c
+  end
   local bname = c:match("^brand[%.%-](.+)$")
   if bname then
     local bc = brandColor(bname)
@@ -61,10 +74,6 @@ function TH.mix(a, b, t)
   local function m(x, y) return math.floor(x + (y - x) * t + 0.5) end
   return string.format("#%02x%02x%02x", m(r1, r2), m(g1, g2), m(b1, b2))
 end
-
-local TOKENS = { "node-fill", "node-stroke", "node-text", "edge", "edge-text", "label-bg",
-  "group-fill", "group-stroke", "group-text" }
-TH.tokens = TOKENS
 
 local PALETTES = {
   default = {
@@ -104,10 +113,13 @@ function TH.palette(name, overrides)
     local secondary = TH.color(brandColor("secondary") or primary) or primary
     local fg = TH.color(brandColor("foreground") or "#1f2937") or "#1f2937"
     local bg = TH.color(brandColor("background") or "#ffffff") or "#ffffff"
+    local black, white = "#000000", "#ffffff"
     pal = {
       light = toMap({ TH.mix(primary, bg, 0.88), primary, fg, TH.mix(fg, bg, 0.25), fg, bg,
         TH.mix(secondary, bg, 0.94), TH.mix(secondary, bg, 0.55), TH.mix(secondary, fg, 0.3) }),
-      dark = toMap(PALETTES.default.dark),
+      dark = toMap({ TH.mix(primary, black, 0.78), TH.mix(primary, white, 0.45), TH.mix(fg, white, 0.85),
+        TH.mix(fg, white, 0.45), TH.mix(fg, white, 0.65), TH.mix(bg, black, 0.85),
+        TH.mix(secondary, black, 0.78), TH.mix(secondary, white, 0.45), TH.mix(secondary, white, 0.5) }),
     }
   else
     local p = PALETTES[name]
@@ -120,6 +132,7 @@ function TH.palette(name, overrides)
   for k, v in pairs(overrides or {}) do
     local c = TH.color(v)
     if c and pal.light[k] then pal.light[k] = c end
+    if c and pal.dark[k] then pal.dark[k] = c end
   end
   pal.name = name
   return pal

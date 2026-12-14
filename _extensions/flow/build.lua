@@ -123,6 +123,7 @@ function B.build(G, opts)
       link = a.link or a.href or a.url,
       tooltip = a.tooltip,
       label = inl and text.plain(inl) or id,
+      align = tostring(a.align or a["text-align"] or ""):lower() == "left" and "left" or nil,
     }
     if shapeName == "none" then n.stroke = "none"; n.fill = "none" end
     nodes[#nodes + 1] = n
@@ -130,7 +131,9 @@ function B.build(G, opts)
   end
 
   -- ── edges ──────────────────────────────────────────────────────────────
-  local edges, maxLW, maxLH = {}, 0, 0
+  local dir = opts.direction
+  local horiz = dir == "LR" or dir == "RL"
+  local edges = {}
   for i, raw in ipairs(G.edges) do
     local a = resolve(G, G.edgeDefaults, raw)
     local head = a.head or a.arrowhead or "normal"
@@ -159,22 +162,15 @@ function B.build(G, opts)
     if e.toPort then e.toPort = tostring(e.toPort):lower() end
     if e.fromPort and not geo.ports[e.fromPort] then e.fromPort = nil end
     if e.toPort and not geo.ports[e.toPort] then e.toPort = nil end
-    if inl and not e.self then
-      maxLW, maxLH = math.max(maxLW, lw), math.max(maxLH, lh)
-    end
+    -- room a label needs between two layers; layout widens only the gap it sits in
+    if inl and not e.self then e.rankNeed = horiz and (lw + 30) or (lh + 26) end
     edges[#edges + 1] = e
   end
 
   -- ── layout ─────────────────────────────────────────────────────────────
-  local dir = opts.direction
-  local horiz = dir == "LR" or dir == "RL"
   local groupLabelH = fs * 0.9 * 1.3 + 6
   local hasGroups = #G.groupOrder > 0
-  local ranksep = opts.ranksep
-  if maxLW > 0 then
-    ranksep = math.max(ranksep, horiz and (maxLW + 30) or (maxLH + 26))
-  end
-  if hasGroups and not horiz then ranksep = ranksep + groupLabelH end
+  local rankExtra = (hasGroups and not horiz) and groupLabelH or 0
   for _, e in ipairs(edges) do
     if e.self then
       local extra = e.inl and ((horiz and e.lh or e.lw) + 8) or 0
@@ -194,7 +190,7 @@ function B.build(G, opts)
     end
   end
   local lay = layout.run(nodes, edges, {
-    direction = dir, ranksep = ranksep, nodesep = opts.nodesep,
+    direction = dir, ranksep = opts.ranksep, rankExtra = rankExtra, nodesep = opts.nodesep,
     dummyWidth = 6, dummySep = 10, groupPad = opts.groupPad,
     groupLead = (hasGroups and horiz) and groupLabelH or 0, iterations = 24,
     ranks = ranks,
@@ -251,6 +247,98 @@ function B.build(G, opts)
     end
     res[#res + 1] = clean[#clean]
     return res
+  end
+
+  -- chain of layout points from e.u to e.v
+  local function chainPts(e)
+    local pts = {}
+    for _, x in ipairs(e.chain) do pts[#pts + 1] = x end
+    if e.reversed then
+      local r = {}
+      for i = #pts, 1, -1 do r[#r + 1] = pts[i] end
+      pts = r
+    end
+    return pts
+  end
+  local function pos(x) return V(x.x, x.y) end
+
+  -- half the thickness of each layer, along the rank direction
+  local layerHalf = {}
+  for l, layer in ipairs(lay.layers) do
+    local m = 0
+    for _, x in ipairs(layer) do m = math.max(m, x.sr) end
+    layerHalf[l] = m / 2
+  end
+  -- the gap between the layers of a and b: its middle and its length (rank coordinates)
+  local function gapOf(a, b)
+    local s = sgn(b.r - a.r)
+    local fa, fb = a.r + s * layerHalf[a.rank + 1], b.r - s * layerHalf[b.rank + 1]
+    return (fa + fb) / 2, math.abs(fb - fa)
+  end
+
+  -- Where many edges meet one node, keep them apart:
+  --  * spline: the ends on one side of a node are spread along that side,
+  --    in the order of the points they come from, so arrowheads don't pile up;
+  --  * ortho: edges into one node share one bus line in the gap before it,
+  --    and each target in a gap gets its own line.
+  local sides, gaps = {}, {}
+  local function addEnd(n, s, e, field, o)
+    local key = n.id .. "\0" .. s
+    sides[key] = sides[key] or { node = n, list = {} }
+    table.insert(sides[key].list, { e = e, field = field, o = o })
+  end
+  for _, e in ipairs(edges) do
+    if not e.self and not e.flat and not e.invisible then
+      local mode = e.route or opts.routing
+      local pts = chainPts(e)
+      local n = #pts
+      if mode == "ortho" then
+        local a, b = pts[n - 1], pts[n]
+        local g = math.min(a.rank, b.rank)
+        gaps[g] = gaps[g] or { list = {}, byNode = {} }
+        local T = gaps[g]
+        if not T.byNode[b] then
+          T.byNode[b] = { node = b }
+          table.insert(T.list, T.byNode[b])
+        end
+        e.track = T.byNode[b]
+      elseif mode ~= "straight" then
+        if not e.fromPort then
+          addEnd(pts[1], sgn(pts[2].r - pts[1].r), e, "startOff", dot(pos(pts[2]), ov))
+        end
+        if not e.toPort then
+          addEnd(pts[n], sgn(pts[n - 1].r - pts[n].r), e, "endOff", dot(pos(pts[n - 1]), ov))
+        end
+      end
+    end
+  end
+  for _, S in pairs(sides) do
+    local list, k = S.list, #S.list
+    if k > 1 then
+      table.sort(list, function(p, q)
+        if math.abs(p.o - q.o) > 1e-6 then return p.o < q.o end
+        local po, qo = p.e.offset or 0, q.e.offset or 0
+        if po ~= qo then return po < qo end
+        return p.e.id < q.e.id
+      end)
+      local face = horiz and S.node.h or S.node.w
+      local step = math.min(14, face * 0.7 / (k - 1))
+      for i, p in ipairs(list) do p.e[p.field] = (i - (k + 1) / 2) * step end
+    end
+  end
+  for _, T in pairs(gaps) do
+    table.sort(T.list, function(p, q) return dot(pos(p.node), ov) < dot(pos(q.node), ov) end)
+    for i, t in ipairs(T.list) do t.i, t.k = i, #T.list end
+  end
+
+  -- point on side s (+1/-1 along the rank direction) of node n, o along the side from its centre
+  local function faceAt(n, s, o)
+    local hO, hR = horiz and n.h / 2 or n.w / 2, horiz and n.w / 2 or n.h / 2
+    o = math.max(-0.8 * hO, math.min(0.8 * hO, o))
+    local depth = hR
+    if n.boundary == "ellipse" then depth = hR * math.sqrt(1 - (o / hO) ^ 2)
+    elseif n.boundary == "diamond" then depth = hR * (1 - math.abs(o) / hO) end
+    return add(add(V(n.x, n.y), mul(ov, o)), mul(rv, s * depth))
   end
 
   local function routeSelf(e)
@@ -322,13 +410,7 @@ function B.build(G, opts)
     if e.self then return routeSelf(e) end
     if e.flat then return routeFlat(e) end
     local mode = e.route or opts.routing
-    local pts = {}
-    for _, x in ipairs(e.chain) do pts[#pts + 1] = x end
-    if e.reversed then
-      local r = {}
-      for i = #pts, 1, -1 do r[#r + 1] = pts[i] end
-      pts = r
-    end
+    local pts = chainPts(e)
     local from, to = e.u, e.v
     local n = #pts
     local off = e.offset or 0
@@ -340,6 +422,8 @@ function B.build(G, opts)
       t0 = geo.ports[e.fromPort]; S = geo.boundary(from, t0)
     elseif mode == "straight" then
       t0 = unit(sub(V(pts[2].x, pts[2].y), V(from.x, from.y))); S = add(geo.boundary(from, t0), mul(ov, off))
+    elseif e.startOff then
+      t0 = tS; S = faceAt(from, dot(tS, rv), e.startOff)
     else
       t0 = tS; S = add(geo.boundary(from, tS), mul(ov, off))
     end
@@ -348,6 +432,8 @@ function B.build(G, opts)
     elseif mode == "straight" then
       local d = unit(sub(V(pts[n - 1].x, pts[n - 1].y), V(to.x, to.y)))
       E = add(geo.boundary(to, d), mul(ov, off)); t1 = mul(d, -1)
+    elseif e.endOff then
+      E = faceAt(to, -dot(tE, rv), e.endOff); t1 = tE
     else
       E = add(geo.boundary(to, mul(tE, -1)), mul(ov, off)); t1 = tE
     end
@@ -372,10 +458,14 @@ function B.build(G, opts)
       if e.toPort then endAnchor = sub(E, mul(t1, 14)) end
       for i = 1, n - 1 do
         local a, b = pts[i], pts[i + 1]
-        local s = sgn(dot(sub(V(b.x, b.y), V(a.x, a.y)), rv))
-        local fa = dot(V(a.x, a.y), rv) + s * halfR(a)
-        local fb = dot(V(b.x, b.y), rv) - s * halfR(b)
-        local m = (fa + fb) / 2 + off * 0.4
+        -- a line across the gap between the two layers: the same for every edge
+        -- there, except that the last leg takes its target's own track
+        local mid, glen = gapOf(a, b)
+        local m = mid + off * 0.4
+        local t = (i == n - 1) and e.track
+        if t and t.k > 1 then
+          m = mid + (t.i - (t.k + 1) / 2) * math.min(10, glen * 0.5 / (t.k - 1)) + off * 0.4
+        end
         local oa = (i == 1) and dot(startAnchor, ov) or (dot(V(a.x, a.y), ov) + off)
         local ob = (i == n - 1) and dot(endAnchor, ov) or (dot(V(b.x, b.y), ov) + off)
         R[#R + 1] = P(oa, m)
@@ -463,7 +553,7 @@ function B.build(G, opts)
       end
     end
     if n.inl then
-      items[#items + 1] = { type = "text", x = tx, y = ty, w = n.tw, h = n.th,
+      items[#items + 1] = { type = "text", x = tx, y = ty, w = n.tw, h = n.th, align = n.align,
         inl = n.inl, color = n.textColor, size = fs }
     end
     nodeEls[#nodeEls + 1] = { kind = "node", id = n.id, items = items, link = n.link, tooltip = n.tooltip, label = n.label }

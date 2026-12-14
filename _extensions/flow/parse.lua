@@ -288,7 +288,9 @@ function P.parse(src)
   local function applyRef(ref, explicit)
     local n = node(ref.id, explicit)
     if ref.label and not ref.quoted then n.attrs.label = ref.label end
-    if ref.shape then n.attrs.shape = ref.shape end
+    -- `a[text]` is the plain box, which is already the default: it sets no shape,
+    -- so `node [shape=…]` still applies
+    if ref.shape and ref.shape ~= "box" then n.attrs.shape = ref.shape end
     for _, c in ipairs(ref.classes) do table.insert(n.classes, c) end
     return n
   end
@@ -369,7 +371,11 @@ function P.parse(src)
     for k, op in ipairs(ops) do
       for _, ra in ipairs(segs[k]) do
         for _, rb in ipairs(segs[k + 1]) do
-          local ea = { head = op.head, tail = op.tail, dash = op.dash, label = op.label }
+          -- a plain `->` implies only the defaults (head=normal, tail=none): leave those
+          -- out so `edge [head=…, tail=…]` can still apply
+          local ea = { dash = op.dash, label = op.label }
+          if op.head ~= "normal" then ea.head = op.head end
+          if op.tail ~= "none" then ea.tail = op.tail end
           if op.thick then ea["stroke-width"] = "2.2" end
           merge(ea, attrs)
           table.insert(G.edges, { from = ra.id, to = rb.id, fromPort = ra.port, toPort = rb.port, attrs = ea })

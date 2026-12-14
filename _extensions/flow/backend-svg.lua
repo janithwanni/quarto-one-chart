@@ -57,7 +57,9 @@ return function(scene, ctx)
     if c == nil or c == "none" then return "none" end
     if c:sub(1, 1) == "@" then
       if standalone then return pal.light[c:sub(2)] end
-      return "var(--flow-" .. c:sub(2) .. ")"
+      -- the light value as fallback, so an SVG copied out of the page still has colours
+      local fb = pal.light[c:sub(2)]
+      return "var(--flow-" .. c:sub(2) .. (fb and (", " .. fb) or "") .. ")"
     end
     return c
   end
@@ -102,7 +104,7 @@ return function(scene, ctx)
     local slack = 40
     local bw = it.w + slack
     local x = it.align == "left" and (it.x - it.w / 2) or (it.x - bw / 2)
-    local justify = it.align == "left" and "flex-start" or "center"
+    local justify = it.align == "left" and "flex-start;text-align:left" or "center"
     return string.format('<foreignObject x="%s" y="%s" width="%s" height="%s"><div xmlns="http://www.w3.org/1999/xhtml" class="flow-label" style="justify-content:%s;font-size:%spx;color:%s"><span>%s</span></div></foreignObject>',
       fmt(x), fmt(it.y - it.h / 2 - 2), fmt(bw), fmt(it.h + 4), justify, fmt(it.size), col(it.color), text.render(it.inl, "html"))
   end

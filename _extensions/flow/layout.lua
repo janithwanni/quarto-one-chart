@@ -434,7 +434,10 @@ function L.run(nodes, edges, opt)
     for l = 1, #layers do place(layers[l], true, true) end
   end
 
-  -- 6. sibling groups must not overlap across layers: push the right one away
+  -- 6. sibling boxes must not overlap across layers: push the right one away.
+  -- A box is a group, or a node that is not in it but sits beside it (same
+  -- parent group): a group's box spans all its layers, so a node on one layer
+  -- can be clear of the members there and still be inside the border.
   for _ = 1, 8 do
     local info, list = {}, {}
     for l, layer in ipairs(layers) do
@@ -442,15 +445,24 @@ function L.run(nodes, edges, opt)
         for d, g in ipairs(x.chain) do
           local I = info[g]
           if not I then
-            I = { depth = d, parent = x.chain[d - 1] or "", lo = math.huge, hi = -math.huge, rmin = l, rmax = l, members = {} }
+            I = { depth = d, parent = x.chain[d - 1] or "", lo = math.huge, hi = -math.huge, rmin = l, rmax = l,
+              members = {}, ord = {} }
             info[g] = I
             list[#list + 1] = I
           end
-          local pad = opt.groupPad * 0.8 * (#x.chain - d + 1)
-          I.lo = math.min(I.lo, x.pos - x.so / 2 - pad)
+          local levels = #x.chain - d + 1
+          local pad = opt.groupPad * 0.8 * levels
+          I.lo = math.min(I.lo, x.pos - x.so / 2 - pad - opt.groupLead * levels)
           I.hi = math.max(I.hi, x.pos + x.so / 2 + pad + (x.loopPad or 0))
           I.rmin, I.rmax = math.min(I.rmin, l), math.max(I.rmax, l)
+          I.ord[l] = math.min(I.ord[l] or math.huge, x.order)
           table.insert(I.members, x)
+        end
+        if not x.dummy then
+          local d = #x.chain + 1
+          list[#list + 1] = { node = true, depth = d, parent = x.chain[d - 1] or "",
+            lo = x.pos - x.so / 2, hi = x.pos + x.so / 2 + (x.loopPad or 0), rmin = l, rmax = l,
+            members = { x }, ord = { [l] = x.order } }
         end
       end
     end
@@ -458,9 +470,20 @@ function L.run(nodes, edges, opt)
     for i = 1, #list do
       for j = i + 1, #list do
         local A, Bg = list[i], list[j]
-        if A.depth == Bg.depth and A.parent == Bg.parent and A.rmin <= Bg.rmax and Bg.rmin <= A.rmax then
-          local Lg, Rg = A, Bg
-          if A.lo + A.hi > Bg.lo + Bg.hi then Lg, Rg = Bg, A end
+        if not (A.node and Bg.node) and A.depth == Bg.depth and A.parent == Bg.parent
+            and A.rmin <= Bg.rmax and Bg.rmin <= A.rmax then
+          -- which is on the left: their order on a layer they share, else their centres
+          local Lg, Rg
+          for l = math.max(A.rmin, Bg.rmin), math.min(A.rmax, Bg.rmax) do
+            if A.ord[l] and Bg.ord[l] then
+              if A.ord[l] < Bg.ord[l] then Lg, Rg = A, Bg else Lg, Rg = Bg, A end
+              break
+            end
+          end
+          if not Lg then
+            Lg, Rg = A, Bg
+            if A.lo + A.hi > Bg.lo + Bg.hi then Lg, Rg = Bg, A end
+          end
           local overlap = Lg.hi + opt.nodesep * 0.5 - Rg.lo
           if overlap > 0.5 then
             local from = {}
@@ -480,12 +503,30 @@ function L.run(nodes, edges, opt)
     if not moved then break end
   end
 
-  -- rank coordinates
+  -- rank coordinates. A labelled edge widens only the gap its label sits in:
+  -- need[l] is the room wanted between layer l - 1 and layer l.
+  local need = {}
+  local function want(l, v) if v > (need[l] or 0) then need[l] = v end end
+  for _, e in ipairs(edges) do
+    if e.rankNeed and not e.flat and not e.self then
+      local lo, hi = math.min(e.u.rank, e.v.rank), math.max(e.u.rank, e.v.rank)
+      local span = hi - lo
+      if span % 2 == 1 then
+        want(lo + (span - 1) / 2 + 2, e.rankNeed)
+      elseif span > 0 then
+        -- the midpoint is on a layer: share the room between the gaps either side
+        local mid = lo + span / 2 + 1
+        want(mid, e.rankNeed / 2 + 10)
+        want(mid + 1, e.rankNeed / 2 + 10)
+      end
+    end
+  end
   local r, prevMax = 0, 0
   for l, layer in ipairs(layers) do
     local m = 0
     for _, x in ipairs(layer) do m = math.max(m, x.sr) end
-    if l == 1 then r = m / 2 else r = r + prevMax / 2 + opt.ranksep + m / 2 end
+    local sep = math.max(opt.ranksep, need[l] or 0) + (opt.rankExtra or 0)
+    if l == 1 then r = m / 2 else r = r + prevMax / 2 + sep + m / 2 end
     for _, x in ipairs(layer) do x.r = r end
     prevMax = m
   end

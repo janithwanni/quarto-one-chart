@@ -265,6 +265,7 @@ G.ports = {
 G.arrowAliases = {
   arrow = "normal", triangle = "normal", [">"] = "normal", filled = "normal",
   vee = "open", ["open-arrow"] = "open",
+  onormal = "empty", hollow = "empty", ["open-triangle"] = "empty", inheritance = "empty",
   o = "circle", odot = "circle", ["empty-circle"] = "circle",
   x = "cross", bar = "tee", diamondfilled = "diamond", ["open-diamond"] = "odiamond",
 }
@@ -274,15 +275,18 @@ function G.arrow(kind, tip, dir, sw, color, bg)
   local s = 1 + (sw - 1) * 0.45
   local pp = perp(dir)
   local function pt(along, side) return add(add(tip, mul(dir, -along * s)), mul(pp, side * s)) end
-  local function fillPoly(pts, fill)
+  local function fillPoly(pts, fill, w)
     local p = G.path()
     p:M(pts[1].x, pts[1].y)
     for i = 2, #pts do p:L(pts[i].x, pts[i].y) end
     p:Z()
-    return { type = "path", cmds = p.cmds, fill = fill, stroke = color, width = 0.8 }
+    return { type = "path", cmds = p.cmds, fill = fill, stroke = color, width = w or 0.8 }
   end
   if kind == "normal" then
     return { fillPoly({ tip, pt(9, 3.6), pt(9, -3.6) }, color) }, 8 * s
+  elseif kind == "empty" then
+    -- hollow triangle (UML inheritance): the line stops at its base
+    return { fillPoly({ tip, pt(10, 5), pt(10, -5) }, bg, sw) }, 10 * s
   elseif kind == "open" then
     local a, b = pt(8, 4), pt(8, -4)
     local p = G.path():M(a.x, a.y):L(tip.x, tip.y):L(b.x, b.y)
