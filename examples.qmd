@@ -199,6 +199,7 @@ a7 --x b7 [label="`--x`"]
 a8 -> b8 [head=diamond, tail=odiamond, label="`head=diamond`"]
 a9 -> b9 [head=open, tail=tee, label="`head=open, tail=tee`"]
 a10 -> b10 [color=crimson, stroke-width=2, dash=dotted, label="`color, dash=dotted`"]
+a11 -> b11 [head=empty, label="`head=empty`"]
 ```
 
 # Directions
@@ -283,6 +284,9 @@ d -> e
 The same graph in three routing styles. `&` fans out to, or in from, several nodes at once.
 :::
 
+Where several edges meet one node, `spline` spreads their ends along its side so
+each arrowhead stays visible, and `ortho` gathers them onto one shared line.
+
 # Groups and nesting
 
 Groups (Graphviz clusters, Mermaid subgraphs) can be nested and styled. The layout
@@ -305,6 +309,24 @@ mobile -> gw
 gw -> auth
 gw -> db
 gw -> cache
+```
+
+A node next to a group stays clear of the group's box, even when it sits beside
+a narrow row of a wide group. A long edge label widens only the gap it sits in,
+not every gap in the diagram.
+
+```{flow}
+#| echo: fenced
+#| label: fig-request
+#| fig-cap: "A request flow: the error node sits beside the group, and only the first gap makes room for the URL."
+direction: LR
+client[Browser] -->|`GET /api/v1/regions.geojson?bbox=…`| parse
+group api "/geojson" {
+  parse[Parse query] --> geom[Validate geometry]
+  parse --> cache[(Cache)]
+  geom --> db[(PostGIS)]
+}
+parse --> e422[422 error] [color=crimson, dash=dashed]
 ```
 
 # Reusable styles
@@ -330,6 +352,35 @@ work --> more{More?}:::decision
 more -->|yes| read
 more -->|no| stop[Done]:::terminal
 ```
+
+# Class diagrams
+
+`flow` has no class-diagram syntax, but its parts get close. `edge [head=empty]`
+gives every edge a hollow (UML inheritance) arrowhead, `text-align=left` lines up
+attributes and methods, and `routing: ortho` joins the edges into one trunk.
+
+```{flow}
+#| echo: fenced
+#| label: fig-classes
+#| fig-cap: "A class hierarchy: edge defaults, hollow arrowheads, left-aligned members."
+routing: ortho
+node [text-align=left]
+edge [head=empty]
+
+base["**BaseProvider**<br>+ name: str<br>+ fetch(url)<br>+ parse(raw)"]
+osm["**OSMProvider**<br>+ fetch(url)"]
+census["**CensusProvider**<br>+ year: int<br>+ fetch(url)"]
+local["**LocalProvider**<br>+ path: str<br>+ fetch(url)"]
+cached["**CachedProvider**<br>+ ttl: int"]
+osm -> base
+census -> base
+local -> base
+cached -> base
+cached -> store["**Cache**<br>+ get(key)<br>+ put(key, value)"] [head=none, tail=odiamond]
+```
+
+The `[head=none, tail=odiamond]` on the last line overrides the default for that
+edge only: a UML aggregation, with the diamond on the owning class.
 
 # Themes and `_brand.yml`
 

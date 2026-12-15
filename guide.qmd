@@ -138,6 +138,22 @@ a -> c [head=diamond, tail=dot, label="custom heads"]
 a -> d [color=crimson, stroke-width=2, dash=dotted, label="styled"]
 ```
 
+`edge [attrs]` sets defaults, including `head` and `tail`. A plain `->` keeps
+them; an operator that says something about its ends (`--`, `<-`, `--o`) or
+attributes on the edge itself win. Together with `head=empty` and
+`text-align=left` this is enough for a small UML-style class diagram:
+
+```{flow}
+#| echo: fenced
+routing: ortho
+node [text-align=left]
+edge [head=empty]
+shape["**Shape**<br>+ area()"]
+circle["**Circle**<br>+ r: float"] -> shape
+square["**Square**<br>+ side: float"] -> shape
+poly["**Polygon**<br>+ points: list"] -> shape
+```
+
 # Labels
 
 Labels are **Markdown**. Bold, italics, `code`, links and inline math all work.
@@ -332,6 +348,16 @@ lb -> a[Server A] & b[Server B] & c[Server C]
 a & b & c -> db[(Database)]
 ```
 
+Where several edges meet one side of a node, `spline` spreads their ends along
+that side so no arrowhead hides another; `ortho` joins edges into the same node
+onto one shared line. An edge label widens only the gap between the layers it
+sits in, and nodes outside a group are kept clear of its box.
+
+```{flow}
+#| echo: fenced
+a[Parser] & b[Validator] & c[Geocoder] & d[Tiler] & e[Exporter] --> log[Audit log]
+```
+
 **Ports** (Graphviz style) fix where an edge leaves or enters a node:
 `a:e -> b:e`, or `[from=s, to=n]`. **Cycles** and **self-loops** (`a -> a`) are
 laid out automatically.
@@ -488,7 +514,9 @@ Both are rendered on the [Examples](examples.qmd#working-alongside-r-and-python)
 knitr doesn't know a `flow` language, so it prints a harmless *"Unknown language
 engine 'flow'"* warning for each `{flow}` cell. It also strips the cell's
 options, and with `echo: false` it drops the cell altogether. `flow` re-reads your
-source `.qmd` and restores every cell with its options. To avoid the warning, use
+source `.qmd` and restores every cell with its options. In a book rendered to a
+single file (PDF, Typst, Word, EPUB) it reads every chapter of the book. To avoid
+the warning, use
 plain ```` ```flow ```` fences. To show a `{flow}` cell literally inside a code
 block, write `{{flow}}`, just as with `{{r}}`.
 :::

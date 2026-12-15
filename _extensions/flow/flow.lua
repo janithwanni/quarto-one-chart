@@ -239,11 +239,10 @@ local function hasEchoedFlow(d)
   return false
 end
 
-function F.recoverKnitrCells(doc)
-  local input = quarto.doc.input_file
-  if not input then return nil end
-  local src = readSource(input)
-  if not src or not src:find("{flow", 1, true) then return nil end
+-- Executable chunks of one source file, minus those that leave no `.cell` Div
+local function sourceChunks(path)
+  local src = readSource(path)
+  if not src then return {}, {} end
   local exec, flows = {}, {}
   for _, c in ipairs(scanChunks(src)) do
     if not c.excluded then
@@ -251,7 +250,74 @@ function F.recoverKnitrCells(doc)
       if c.lang == "flow" then flows[#flows + 1] = c end
     end
   end
-  if #flows == 0 then return nil end
+  return exec, flows
+end
+
+-- In a book, formats that produce one file (pdf, typst, docx, epub) are rendered
+-- as a single document built from every chapter, but `quarto.doc.input_file` is
+-- only the first chapter (usually index.qmd). The chapter list in the book
+-- metadata gives the other source files, in the order their cells appear.
+local function bookSourceFiles(meta)
+  local book = meta and meta.book
+  if type(book) ~= "table" then return nil end
+  local stringify = pandoc.utils.stringify
+  local files = {}
+  local function addFile(f)
+    f = stringify(f)
+    local ext = f:lower():match("%.(%w+)$")
+    if ext == "qmd" or ext == "rmd" then files[#files + 1] = f end
+  end
+  local function addList(list)
+    if type(list) ~= "table" then return end
+    for _, item in ipairs(list) do
+      if type(item) == "table" and item.chapters ~= nil then
+        -- `- part: file.qmd` (or a title) with its own chapters
+        if item.part ~= nil then addFile(item.part) end
+        addList(item.chapters)
+      elseif type(item) == "table" and item.file ~= nil then
+        addFile(item.file)  -- `- text: ... file: ...`
+      else
+        addFile(item)
+      end
+    end
+  end
+  addList(book.chapters)
+  addList(book.appendices)
+  if #files == 0 then return nil end
+  local dir = quarto.project and quarto.project.directory
+  if not dir or dir == "" then dir = pandoc.path.directory(quarto.doc.input_file) end
+  for k, f in ipairs(files) do
+    if not pandoc.path.is_absolute(f) then files[k] = pandoc.path.join({ dir, f }) end
+  end
+  return files
+end
+
+local function bookChunks(meta)
+  local files = bookSourceFiles(meta)
+  if not files then return nil end
+  local exec, flows = {}, {}
+  for _, f in ipairs(files) do
+    local e, fl = sourceChunks(f)
+    for _, c in ipairs(e) do exec[#exec + 1] = c end
+    for _, c in ipairs(fl) do flows[#flows + 1] = c end
+  end
+  return exec, flows
+end
+
+-- Do the cell Divs line up one-to-one with these source chunks?
+local function alignsWith(cells, exec)
+  if #cells ~= #exec then return false end
+  for k, c in ipairs(exec) do
+    local ok
+    if c.lang == "flow" then ok = looksLikeFlowCell(cells[k]) else ok = not hasEchoedFlow(cells[k]) end
+    if not ok then return false end
+  end
+  return true
+end
+
+function F.recoverKnitrCells(doc)
+  local input = quarto.doc.input_file
+  if not input then return nil end
 
   -- Jupyter and `engine: markdown` pass ```{flow} through intact (class "{flow}")
   local intact = 0
@@ -261,17 +327,22 @@ function F.recoverKnitrCells(doc)
   -- ① collect cell Divs in document order
   local cells = {}
   doc:walk({ Div = function(d) if isCell(d) then cells[#cells + 1] = d end end })
-  if #cells == 0 then return nil end
 
-  -- ② align by position, validating every pair
-  local aligned = #cells == #exec
-  if aligned then
-    for k, c in ipairs(exec) do
-      local ok
-      if c.lang == "flow" then ok = looksLikeFlowCell(cells[k]) else ok = not hasEchoedFlow(cells[k]) end
-      if not ok then aligned = false break end
+  -- ② the chunks these cells came from: the input file's or, when the cells
+  --    are a whole book's, every chapter's in book order
+  local exec, flows = sourceChunks(input)
+  local aligned = alignsWith(cells, exec)
+  if not aligned and #cells > #exec then
+    local bexec, bflows = bookChunks(doc.meta)
+    if bexec and #bflows > 0 then
+      if alignsWith(cells, bexec) then
+        exec, flows, aligned = bexec, bflows, true
+      elseif #flows == 0 then
+        exec, flows = bexec, bflows  -- for the fallback and its warning
+      end
     end
   end
+  if #flows == 0 or #cells == 0 then return nil end
 
   local i, restored = 0, 0
   if aligned then

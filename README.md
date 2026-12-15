@@ -155,7 +155,7 @@ There are 18 shapes: `box`, `rounded`, `stadium`, `subroutine`, `cylinder`,
 | `a -> b & c` | fan out to several nodes |
 
 Edge attributes: `label`, `color`, `stroke-width`, `dash`, `head`/`tail`
-(`normal`, `open`, `circle`, `dot`, `cross`, `diamond`, `odiamond`, `tee`, `none`),
+(`normal`, `empty`, `open`, `circle`, `dot`, `cross`, `diamond`, `odiamond`, `tee`, `none`),
 ports `from`/`to` (`n`, `e`, `s`, `w`, …, or `a:e -> b:w`), `route`, `minlen`,
 `animate` and `style=invis`.
 
@@ -381,7 +381,9 @@ knitr doesn't know a `flow` language. It prints a harmless *"Unknown language
 engine 'flow'"* warning, strips the cell's `#|` options, and with `echo: false`
 drops the cell altogether. `flow` re-reads your source `.qmd`, lines its chunks up
 with the placeholders knitr leaves behind (allowing for `include: false` and
-`output: asis` chunks), and restores each cell with its options. If the alignment
+`output: asis` chunks), and restores each cell with its options. In a book
+rendered to a single file (PDF, Typst, Word, EPUB) it reads every chapter listed
+in `book.chapters` and `book.appendices`, in order. If the alignment
 can't be verified, it falls back to matching echoed code and warns about any cell
 it couldn't place. To avoid the warning entirely, use ```` ```flow ```` fences. To
 show a `{flow}` cell literally inside a code block, write `{{flow}}`, as with
